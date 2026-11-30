@@ -853,7 +853,12 @@ table#plannerTable tr.unassigned-row td{color:var(--amber);}
                 <option value="xlsx">XLSX</option>
                 <option value="csv">CSV</option>
               </select>
+              <select id="eamEnvironment" title="EAM environment - selects the tenant code used on the login URL">
+                <option value="TST">TST (Test)</option>
+                <option value="PRD">PRD (Production)</option>
+              </select>
               <input type="text" id="eamBaseUrl" placeholder="EAM base URL" style="max-width:400px;" value="https://se2.eam.hxgnsmartcloud.com">
+              <input type="text" id="eamTenant" placeholder="Tenant code" style="max-width:260px;" value="QVMKX1703101517_TST">
               <input type="text" id="eamCdpEndpoint" placeholder="CDP Endpoint (e.g., http://localhost:9222)" style="max-width:300px;display:inline-block;" value="http://localhost:9222">
             </div>
             
@@ -1341,6 +1346,39 @@ document.getElementById('resetBtn').addEventListener('click', async ()=>{
 let eamWindow = null;
 let eamSessionAlive = false;
 
+// EAM environments. The host is the same for both; only the tenant code on
+// the login URL differs. PRD exposes many more grid columns than TST, so the
+// exporter keeps unknown headers instead of dropping them.
+const EAM_ENVIRONMENTS = {
+  TST: { label: 'Test',       tenant: 'QVMKX1703101517_TST' },
+  PRD: { label: 'Production', tenant: 'QVMKX1703101517_PRD' }
+};
+const EAM_DEFAULT_ENVIRONMENT = 'TST';
+
+function eamEnvironmentConfig(env, tenant){
+  const key = String(env || EAM_DEFAULT_ENVIRONMENT).trim().toUpperCase();
+  const cfg = EAM_ENVIRONMENTS[key];
+  if(!cfg) return null;
+  const baseUrl = (document.getElementById('eamBaseUrl').value || '').trim().replace(/\/+$/, '')
+    || 'https://se2.eam.hxgnsmartcloud.com';
+  const tenantCode = (tenant || document.getElementById('eamTenant').value || '').trim() || cfg.tenant;
+  return {
+    environment: key,
+    label: cfg.label,
+    baseUrl,
+    tenant: tenantCode,
+    loginUrl: `${baseUrl}/web/base/logindisp?tenant=${tenantCode}`
+  };
+}
+
+// Keep the tenant field in sync with the selected environment, but let the
+// user override it (some sites are provisioned with a different code).
+function applyEamEnvironment(env){
+  const cfg = EAM_ENVIRONMENTS[String(env || '').trim().toUpperCase()];
+  if(!cfg) return;
+  document.getElementById('eamTenant').value = cfg.tenant;
+}
+
 function eamLog(msg){
   const el = document.getElementById('eamLog');
   const line = document.createElement('div');
@@ -1414,8 +1452,13 @@ async function refreshCdpStatus(){
 
 // Connect to EAM - opens a persistent window that keeps the session alive
 document.getElementById('eamConnectBtn').addEventListener('click', ()=>{
-  const baseUrl = document.getElementById('eamBaseUrl').value.trim() || 'https://se2.eam.hxgnsmartcloud.com';
-  const loginUrl = `${baseUrl}/web/base/logindisp?tenant=QVMKX1703101517_TST`;
+  const env = document.getElementById('eamEnvironment').value;
+  const cfg = eamEnvironmentConfig(env);
+  if(!cfg){
+    eamLog(`Error: Unknown environment "${env}"`);
+    return;
+  }
+  const loginUrl = cfg.loginUrl;
   
   // Open EAM in a new window with specific features to keep session alive
   eamWindow = window.open(loginUrl, 'eamSession', 'width=1400,height=900,menubar=yes,toolbar=yes,location=yes,status=yes,resizable=yes,scrollbars=yes');
@@ -1426,7 +1469,7 @@ document.getElementById('eamConnectBtn').addEventListener('click', ()=>{
   }
   
   eamSessionAlive = true;
-  eamLog(`Opened EAM session window: ${loginUrl}`);
+  eamLog(`Opened EAM session window (${cfg.environment}): ${loginUrl}`);
   eamLog('Sign in with your Microsoft credentials. The window will stay open to keep your session alive.');
   eamLog('You can now use "Run Playwright Export" which will use this session.');
   
@@ -1457,9 +1500,14 @@ document.getElementById('eamDisconnectBtn').addEventListener('click', ()=>{
 
 // Launch Interactive Mapper (Playwright Codegen)
 document.getElementById('eamLaunchMapperBtn').addEventListener('click', ()=>{
-  const baseUrl = document.getElementById('eamBaseUrl').value.trim() || 'https://se2.eam.hxgnsmartcloud.com';
-  const loginUrl = `${baseUrl}/web/base/logindisp?tenant=QVMKX1703101517_TST`;
-  eamLog(`Opening Playwright Codegen for: ${loginUrl}`);
+  const env = document.getElementById('eamEnvironment').value;
+  const cfg = eamEnvironmentConfig(env);
+  if(!cfg){
+    eamLog(`Error: Unknown environment "${env}"`);
+    return;
+  }
+  const loginUrl = cfg.loginUrl;
+  eamLog(`Opening Playwright Codegen for ${cfg.environment}: ${loginUrl}`);
   eamLog('Run this in your terminal:');
   eamLog(`  cd browser_automation && .venv/bin/playwright codegen --target=python --browser=chromium "${loginUrl}"`);
   eamLog('After mapping, copy the generated locators into browser_automation/eam_locators.py');
@@ -1494,7 +1542,8 @@ function pollEamExport(serverBase){
       if(state.status === 'done'){
         stopEamExportPolling();
         setEamLoading('eamRunExportBtn', false);
-        eamLog(`✅ Export complete (${state.workOrderCount || 0} work orders, ${state.assetCount || 0} assets).`);
+        const envLabel = state.environment ? ` [${state.environment}]` : '';
+        eamLog(`✅ Export complete${envLabel} (${state.workOrderCount || 0} work orders, ${state.assetCount || 0} assets).`);
         await downloadAndImportEamExport(serverBase, state.fileName || 'eam_export.xlsx');
         return;
       }
@@ -1567,7 +1616,14 @@ document.getElementById('eamRunExportBtn').addEventListener('click', async ()=>{
   const format = document.getElementById('eamExportFormat').value;
   const headless = document.getElementById('eamHeadless').checked;
   const useExistingSession = document.getElementById('eamUseExistingSession').checked;
-  const baseUrl = document.getElementById('eamBaseUrl').value.trim() || 'https://se2.eam.hxgnsmartcloud.com';
+  const envCfg = eamEnvironmentConfig(document.getElementById('eamEnvironment').value);
+  if(!envCfg){
+    eamLog('Error: Unknown EAM environment');
+    setEamLoading('eamRunExportBtn', false);
+    return;
+  }
+  const baseUrl = envCfg.baseUrl;
+  const tenant = envCfg.tenant;
   const cdpEndpoint = document.getElementById('eamCdpEndpoint').value.trim() || 'http://localhost:9222';
   const serverBase = 'http://localhost:8765'; // Local EAM export server
   const serverUrl = `${serverBase}/export`;
@@ -1582,6 +1638,8 @@ document.getElementById('eamRunExportBtn').addEventListener('click', async ()=>{
     // Try to call the local server first
     const payload = {
       baseUrl,
+      environment: envCfg.environment,
+      tenant,
       includeWorkOrders,
       includeAssets,
       output: `eam_export.${format}`,
@@ -1592,7 +1650,7 @@ document.getElementById('eamRunExportBtn').addEventListener('click', async ()=>{
       // User must have signed in via the "Connect to EAM" window if using existing session
     };
     
-    eamLog('Attempting to trigger export via local server...');
+    eamLog(`Attempting to trigger export via local server (${envCfg.environment} / ${tenant})...`);
     eamLog(`POST ${serverUrl}`);
     
     try {
@@ -1620,6 +1678,8 @@ document.getElementById('eamRunExportBtn').addEventListener('click', async ()=>{
     // Fallback: show manual command
     let cmd = `cd browser_automation && .venv/bin/python eam_export.py`;
     cmd += ` --base-url "${baseUrl}"`;
+    cmd += ` --environment ${envCfg.environment}`;
+    cmd += ` --tenant "${tenant}"`;
     if(includeWorkOrders) cmd += ` --include-workorders`;
     if(includeAssets) cmd += ` --include-assets`;
     cmd += ` --output "eam_export.${format}"`;
@@ -1662,6 +1722,16 @@ document.getElementById('eamRunExportBtn').addEventListener('click', async ()=>{
 document.getElementById('eamUseExistingSession').addEventListener('change', (e) => {
   const cdpField = document.getElementById('eamCdpEndpoint');
   cdpField.style.display = e.target.checked ? 'inline-block' : 'none';
+});
+
+// Environment switcher - TST / PRD. Only the tenant code changes.
+document.getElementById('eamEnvironment').addEventListener('change', (e) => {
+  applyEamEnvironment(e.target.value);
+  const cfg = eamEnvironmentConfig(e.target.value);
+  if(cfg){
+    eamLog(`Environment set to ${cfg.environment} (${cfg.label}) - tenant ${cfg.tenant}`);
+    eamLog(`Login URL: ${cfg.loginUrl}`);
+  }
 });
 
 document.getElementById('eamImportXlsxBtn').addEventListener('click', ()=>{

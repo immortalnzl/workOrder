@@ -34,10 +34,12 @@ Launch Playwright Codegen with the EAM login page:
   "https://se2.eam.hxgnsmartcloud.com/web/base/logindisp?tenant=QVMKX1703101517_TST"
 ```
 
-Or use the launch script:
+Or use the launch script (accepts `TST` or `PRD`, plus an optional tenant code):
 
 ```sh
-./launch_codegen.sh
+./launch_codegen.sh          # TST (default)
+./launch_codegen.sh PRD      # Production
+./launch_codegen.sh TST MY_TENANT
 ```
 
 Codegen opens a browser and the Playwright Inspector. Sign in manually, then
@@ -68,6 +70,44 @@ This follows the actual workflow:
 
 > **Note:** the export button is `#button-1133` (not `#button-1131`). The Dataspy
 > dropdown step is no longer needed because "My Work Monitor" is now the default view.
+
+## Environments (TST / PRD)
+
+The EAM host is the same for every environment — only the tenant code on the
+login URL differs:
+
+| Environment | Tenant code |
+| ----------- | ----------- |
+| `TST`       | `QVMKX1703101517_TST` |
+| `PRD`       | `QVMKX1703101517_PRD` |
+
+Select one with `--environment` (or `--env`):
+
+```sh
+python eam_export.py --environment PRD --include-workorders --use-download --output prd.xlsx
+python eam_export.py --env TST --include-workorders --use-download --output tst.xlsx
+```
+
+A site provisioned with a different tenant code can be targeted directly:
+
+```sh
+python eam_export.py --environment PRD --tenant MY_TENANT --include-workorders --use-download
+```
+
+The Work Order Monitor exposes the same switch in the **EAM Interactive Export**
+panel (an environment dropdown plus an editable tenant field). The local server
+also publishes the resolved configuration:
+
+```sh
+curl http://localhost:8765/environments
+```
+
+### PRD field differences
+
+PRD exposes many more columns than TST. Unknown headers are **preserved**
+rather than dropped: they are slugified into internal field names
+(`Purchase Order Number` → `purchase_order_number`) and written back out with
+a readable label. Known fields keep their original EAM labels.
 
 ## Session Reuse (Connect to Existing Browser)
 

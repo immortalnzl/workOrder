@@ -27,6 +27,7 @@ import asyncio
 import argparse
 import sys
 import os
+import re
 from datetime import datetime
 from pathlib import Path
 from typing import List, Dict, Any, Optional
@@ -50,7 +51,14 @@ except ImportError:
 
 # Import locators template
 try:
-    from eam_locators import WO_LOCATORS, ASSET_LOCATORS, COMMON_LOCATORS
+    from eam_locators import (
+        WO_LOCATORS,
+        ASSET_LOCATORS,
+        COMMON_LOCATORS,
+        EAM_ENVIRONMENTS,
+        DEFAULT_ENVIRONMENT,
+        get_environment_config,
+    )
 except ImportError:
     print("eam_locators.py not found. Copy from template and fill in locators from Codegen.")
     sys.exit(1)
@@ -189,14 +197,45 @@ EAM_OUTPUT_HEADERS = {
 }
 
 
-def map_eam_headers(headers: List[Any]) -> List[Optional[str]]:
+def slugify_header(text: str) -> str:
+    """Turn an arbitrary EAM column header into a safe internal field name.
+
+    Used for headers that are not in the known maps (PRD has many more
+    columns than TST).  Keeping them means no PRD data is silently lost.
+    """
+    slug = re.sub(r'[^a-z0-9]+', '_', str(text).strip().lower()).strip('_')
+    return slug or 'field'
+
+
+def label_for_field(field: str) -> str:
+    """Human-readable column label for an internal field name.
+
+    Known fields use EAM's own labels; PRD-only fields get a title-cased
+    version of their slug (e.g. 'purchase_order_number' -> 'Purchase Order Number').
+    """
+    if field in EAM_OUTPUT_HEADERS:
+        return EAM_OUTPUT_HEADERS[field]
+    return ' '.join(word.capitalize() for word in field.split('_') if word)
+
+
+def map_eam_headers(headers: List[Any], header_map: Optional[Dict[str, str]] = None,
+                    known_fields: Optional[set] = None) -> List[Optional[str]]:
     """Translate EAM export column headers into internal field names.
 
     Headers that are already internal field names (e.g. 'wo', 'equipDesc')
     are passed through unchanged so a round-trip through write_xlsx() works.
+    Headers that are not recognised are kept under a slugified name so
+    environment-specific columns (e.g. PRD-only fields) survive the export.
+
+    ``known_fields`` limits which names are treated as already-internal.
+    It should be scoped to the dataset being read so a work-order column
+    does not collide with an asset-only field.
     """
-    known_fields = set(WorkOrderRecord().__annotations__) | set(AssetRecord().__annotations__)
+    header_map = header_map or EAM_HEADER_MAP
+    if known_fields is None:
+        known_fields = set(WorkOrderRecord().__annotations__) | set(AssetRecord().__annotations__)
     mapped = []
+    used = set()
     for h in headers:
         if h is None:
             mapped.append(None)
@@ -204,16 +243,31 @@ def map_eam_headers(headers: List[Any]) -> List[Optional[str]]:
         text = str(h).strip()
         if text in known_fields:
             mapped.append(text)
+            used.add(text)
             continue
-        mapped.append(EAM_HEADER_MAP.get(text.lower()))
+        key = header_map.get(text.lower())
+        if key is None:
+            key = slugify_header(text)
+            # Avoid colliding with a known field or an earlier slug.
+            if key in known_fields or key in used:
+                suffix = 2
+                while f'{key}_{suffix}' in known_fields or f'{key}_{suffix}' in used:
+                    suffix += 1
+                key = f'{key}_{suffix}'
+        mapped.append(key)
+        used.add(key)
     return mapped
 
 
-def read_eam_xlsx(path: str, header_map: Optional[Dict[str, str]] = None) -> List[Dict[str, Any]]:
+def read_eam_xlsx(path: str, header_map: Optional[Dict[str, str]] = None,
+                  known_fields: Optional[set] = None) -> List[Dict[str, Any]]:
     """Read an EAM-exported XLSX into a list of dicts keyed by internal field names.
 
     ``header_map`` selects which EAM header translation table to use
     (work orders vs assets).  Defaults to the combined map.
+
+    Unrecognised columns (PRD has many more fields than TST) are preserved
+    under a slugified key rather than being dropped.
     """
     header_map = header_map or EAM_HEADER_MAP
     wb = openpyxl.load_workbook(path, data_only=True)
@@ -222,17 +276,7 @@ def read_eam_xlsx(path: str, header_map: Optional[Dict[str, str]] = None) -> Lis
     if not rows:
         return []
     headers = list(rows[0])
-    known_fields = set(WorkOrderRecord().__annotations__) | set(AssetRecord().__annotations__)
-    col_map = []
-    for h in headers:
-        if h is None:
-            col_map.append(None)
-            continue
-        text = str(h).strip()
-        if text in known_fields:
-            col_map.append(text)
-        else:
-            col_map.append(header_map.get(text.lower()))
+    col_map = map_eam_headers(headers, header_map, known_fields)
     records = []
     for row in rows[1:]:
         if row is None or all(v is None or str(v).strip() == '' for v in row):
@@ -278,8 +322,17 @@ class AssetRecord:
 
 
 class EAMExporter:
-    def __init__(self, base_url: str, headless: bool = False, cdp_endpoint: Optional[str] = None):
-        self.base_url = base_url.rstrip('/')
+    def __init__(self, base_url: str, headless: bool = False, cdp_endpoint: Optional[str] = None,
+                 environment: str = DEFAULT_ENVIRONMENT, tenant: Optional[str] = None):
+        self.environment = str(environment or DEFAULT_ENVIRONMENT).strip().upper()
+        self.env_config = get_environment_config(
+            environment=self.environment,
+            tenant=tenant,
+            base_url=base_url or COMMON_LOCATORS["eam_base_url"],
+        )
+        self.base_url = self.env_config["base_url"]
+        self.tenant = self.env_config["tenant"]
+        self.login_url = self.env_config["login_url"]
         self.headless = headless
         self.cdp_endpoint = cdp_endpoint
         self.context: Optional[BrowserContext] = None
@@ -327,10 +380,9 @@ class EAMExporter:
     
     async def login_sso(self, username: str, password: str):
         """Handle Microsoft Entra ID SSO login."""
-        print("Navigating to EAM login page...")
-        # Use the direct login URL from the recording
-        login_url = COMMON_LOCATORS["eam_login_url"]
-        await self.page.goto(login_url, wait_until='networkidle')
+        print(f"Navigating to EAM login page ({self.environment})...")
+        # Use the environment-specific login URL (tenant code differs TST/PRD)
+        await self.page.goto(self.login_url, wait_until='networkidle')
         
         # Wait for Microsoft login page
         await self.page.wait_for_selector(COMMON_LOCATORS["sso_username"], timeout=30000)
@@ -438,8 +490,8 @@ class EAMExporter:
         before landing on /web/base/COMMON.  Waiting for 'domcontentloaded'
         catches the intermediate SSO page, so poll until the URL settles.
         """
-        print("Navigating to login URL to establish session...")
-        await self.page.goto(COMMON_LOCATORS["eam_login_url"], wait_until='domcontentloaded')
+        print(f"Navigating to login URL to establish session ({self.environment})...")
+        await self.page.goto(self.login_url, wait_until='domcontentloaded')
 
         deadline_ms = 60000
         waited = 0
@@ -675,11 +727,55 @@ class EAMExporter:
         return records
 
 
+def _collect_fields(records: List[Dict], base_fields: List[str]) -> List[str]:
+    """Return the base fields plus any extra fields present in the records.
+
+    PRD exposes many more columns than TST.  Rather than dropping them, the
+    extra fields are appended to the sheet so no data is lost.
+    """
+    fields = list(base_fields)
+    seen = set(fields)
+    for record in records:
+        for key in record.keys():
+            if key and key not in seen:
+                seen.add(key)
+                fields.append(key)
+    return fields
+
+
+def _write_sheet(ws, records: List[Dict], fields: List[str]):
+    """Write a styled sheet with the given field order."""
+    headers = [label_for_field(f) for f in fields]
+    for col, header in enumerate(headers, 1):
+        cell = ws.cell(row=1, column=col, value=header)
+        cell.font = Font(bold=True, color="FFFFFF")
+        cell.fill = PatternFill(start_color="4472C4", end_color="4472C4", fill_type="solid")
+        cell.alignment = Alignment(horizontal="center", wrap_text=True)
+
+    for row_idx, record in enumerate(records, 2):
+        for col_idx, field in enumerate(fields, 1):
+            ws.cell(row=row_idx, column=col_idx, value=record.get(field, ""))
+
+    for col in ws.columns:
+        max_length = 0
+        column = col[0].column_letter
+        for cell in col:
+            try:
+                if len(str(cell.value)) > max_length:
+                    max_length = len(str(cell.value))
+            except Exception:
+                pass
+        ws.column_dimensions[column].width = min(max_length + 2, 50)
+
+
 def write_xlsx(work_orders: List[Dict], assets: List[Dict], output_path: str):
     """Write work orders and assets to XLSX with formatting.
 
     Column headers use the same human-readable labels EAM uses in its own
     export, so the Work Order Monitor can import the file directly.
+
+    Any fields beyond the known set (PRD has many more columns than TST)
+    are appended to the relevant sheet instead of being discarded.
     """
     wb = openpyxl.Workbook()
     
@@ -687,34 +783,8 @@ def write_xlsx(work_orders: List[Dict], assets: List[Dict], output_path: str):
     if work_orders:
         ws_wo = wb.active
         ws_wo.title = "Work Orders"
-        
-        # Headers - use EAM's own labels so the monitor can import them
-        wo_fields = list(WorkOrderRecord().__annotations__.keys())
-        wo_headers = [EAM_OUTPUT_HEADERS.get(f, f) for f in wo_fields]
-        for col, header in enumerate(wo_headers, 1):
-            cell = ws_wo.cell(row=1, column=col, value=header)
-            cell.font = Font(bold=True)
-            cell.fill = PatternFill(start_color="4472C4", end_color="4472C4", fill_type="solid")
-            cell.font = Font(bold=True, color="FFFFFF")
-            cell.alignment = Alignment(horizontal="center", wrap_text=True)
-        
-        # Data
-        for row_idx, record in enumerate(work_orders, 2):
-            for col_idx, field in enumerate(wo_fields, 1):
-                ws_wo.cell(row=row_idx, column=col_idx, value=record.get(field, ""))
-        
-        # Auto-fit columns
-        for col in ws_wo.columns:
-            max_length = 0
-            column = col[0].column_letter
-            for cell in col:
-                try:
-                    if len(str(cell.value)) > max_length:
-                        max_length = len(str(cell.value))
-                except:
-                    pass
-            adjusted_width = min(max_length + 2, 50)
-            ws_wo.column_dimensions[column].width = adjusted_width
+        wo_fields = _collect_fields(work_orders, list(WorkOrderRecord().__annotations__.keys()))
+        _write_sheet(ws_wo, work_orders, wo_fields)
     
     # Assets sheet
     if assets:
@@ -723,30 +793,8 @@ def write_xlsx(work_orders: List[Dict], assets: List[Dict], output_path: str):
         else:
             ws_asset = wb.active
             ws_asset.title = "Assets"
-        
-        asset_fields = list(AssetRecord().__annotations__.keys())
-        asset_headers = [EAM_OUTPUT_HEADERS.get(f, f) for f in asset_fields]
-        for col, header in enumerate(asset_headers, 1):
-            cell = ws_asset.cell(row=1, column=col, value=header)
-            cell.font = Font(bold=True, color="FFFFFF")
-            cell.fill = PatternFill(start_color="4472C4", end_color="4472C4", fill_type="solid")
-            cell.alignment = Alignment(horizontal="center", wrap_text=True)
-        
-        for row_idx, record in enumerate(assets, 2):
-            for col_idx, field in enumerate(asset_fields, 1):
-                ws_asset.cell(row=row_idx, column=col_idx, value=record.get(field, ""))
-        
-        for col in ws_asset.columns:
-            max_length = 0
-            column = col[0].column_letter
-            for cell in col:
-                try:
-                    if len(str(cell.value)) > max_length:
-                        max_length = len(str(cell.value))
-                except:
-                    pass
-            adjusted_width = min(max_length + 2, 50)
-            ws_asset.column_dimensions[column].width = adjusted_width
+        asset_fields = _collect_fields(assets, list(AssetRecord().__annotations__.keys()))
+        _write_sheet(ws_asset, assets, asset_fields)
     
     wb.save(output_path)
     print(f"\nXLSX saved to: {output_path}")
@@ -755,6 +803,10 @@ def write_xlsx(work_orders: List[Dict], assets: List[Dict], output_path: str):
 async def main():
     parser = argparse.ArgumentParser(description="Export EAM Work Orders and Assets to XLSX")
     parser.add_argument("--base-url", default="https://se2.eam.hxgnsmartcloud.com", help="EAM base URL")
+    parser.add_argument("--environment", "--env", dest="environment", default=DEFAULT_ENVIRONMENT,
+                        choices=sorted(EAM_ENVIRONMENTS),
+                        help="EAM environment (TST or PRD) - selects the tenant code")
+    parser.add_argument("--tenant", help="Override the tenant code for the chosen environment")
     parser.add_argument("--username", help="SSO username (email)")
     parser.add_argument("--password", help="SSO password")
     parser.add_argument("--include-workorders", action="store_true", help="Export Work Orders")
@@ -779,7 +831,8 @@ async def main():
         print("Error: Username and password required (unless using --cdp-endpoint). Use --username/--password or set EAM_USERNAME/EAM_PASSWORD env vars")
         sys.exit(1)
     
-    async with EAMExporter(args.base_url, headless=args.headless, cdp_endpoint=args.cdp_endpoint) as exporter:
+    async with EAMExporter(args.base_url, headless=args.headless, cdp_endpoint=args.cdp_endpoint,
+                           environment=args.environment, tenant=args.tenant) as exporter:
         if not args.cdp_endpoint:
             await exporter.login_sso(username, password)
         else:
@@ -795,7 +848,9 @@ async def main():
                     Path(args.output).stem + '_workorders.xlsx'))
                 await exporter.export_work_orders_via_download(wo_output)
                 # Read the downloaded file, translating EAM headers to internal names
-                work_orders = read_eam_xlsx(wo_output, EAM_WO_HEADER_MAP)
+                work_orders = read_eam_xlsx(
+                    wo_output, EAM_WO_HEADER_MAP,
+                    known_fields=set(WorkOrderRecord().__annotations__))
             else:
                 work_orders = await exporter.export_work_orders(args.max_records)
 
@@ -804,7 +859,9 @@ async def main():
                 asset_output = str(Path(args.output).with_name(
                     Path(args.output).stem + '_assets.xlsx'))
                 await exporter.export_assets_via_download(asset_output)
-                assets = read_eam_xlsx(asset_output, EAM_ASSET_HEADER_MAP)
+                assets = read_eam_xlsx(
+                    asset_output, EAM_ASSET_HEADER_MAP,
+                    known_fields=set(AssetRecord().__annotations__))
             else:
                 assets = await exporter.export_assets(args.max_records)
 

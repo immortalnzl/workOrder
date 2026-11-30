@@ -14,7 +14,14 @@ below, which are derived from stable attributes:
 * ``uft-id-menuitem-<sfn>-<sfn>`` - menu item -> SYSTEM_FUNCTION_NAME mapping
 
 Verified live against the running EAM session (2026-12-01).
+
+ENVIRONMENTS
+------------
+The EAM host is the same for every environment; only the tenant code on the
+login URL differs (TST vs PRD).  See :data:`EAM_ENVIRONMENTS` below.
 """
+
+from urllib.parse import quote
 
 # ============================================================
 # WORK ORDERS (WSJOBS) LOCATORS - Based on actual Codegen recording
@@ -196,6 +203,69 @@ COMMON_LOCATORS = {
     "menu_item_text": "span.x-menu-item-text",
     "menu_item_sfn_class": "uft-id-menuitem-",
 }
+
+# ============================================================
+# ENVIRONMENTS (TST / PRD)
+# ============================================================
+# The EAM host is identical for both environments - only the tenant code
+# appended to the login URL differs:
+#
+#   TST -> https://se2.eam.hxgnsmartcloud.com/web/base/logindisp?tenant=QVMKX1703101517_TST
+#   PRD -> https://se2.eam.hxgnsmartcloud.com/web/base/logindisp?tenant=QVMKX1703101517_PRD
+#
+# The tenant code is overridable at runtime (CLI ``--tenant``, the export
+# server's ``tenant`` parameter, or the monitor's tenant field) because a
+# site may have been provisioned with a different code than the default.
+EAM_ENVIRONMENTS = {
+    "TST": {
+        "label": "Test",
+        "tenant": "QVMKX1703101517_TST",
+    },
+    "PRD": {
+        "label": "Production",
+        "tenant": "QVMKX1703101517_PRD",
+    },
+}
+
+DEFAULT_ENVIRONMENT = "TST"
+
+
+def get_environment_config(environment=None, tenant=None, base_url=None):
+    """Resolve the URLs for an EAM environment.
+
+    Returns a dict with ``environment``, ``label``, ``base_url``, ``tenant``,
+    ``login_url``, ``sso_url`` and ``common_url``.
+    """
+    env_key = str(environment or DEFAULT_ENVIRONMENT).strip().upper()
+    cfg = EAM_ENVIRONMENTS.get(env_key)
+    if cfg is None:
+        raise ValueError(
+            f"Unknown EAM environment {environment!r}. "
+            f"Valid options: {', '.join(sorted(EAM_ENVIRONMENTS))}"
+        )
+
+    base = str(base_url or COMMON_LOCATORS["eam_base_url"]).rstrip('/')
+    tenant_code = str(tenant or cfg["tenant"]).strip()
+    if not tenant_code:
+        raise ValueError(f"No tenant code supplied for environment {env_key}")
+
+    login_url = f"{base}/web/base/logindisp?tenant={tenant_code}"
+    sso_url = (
+        f"{base}/sso/samlconnect?service="
+        + quote(f"{base}:443/web/base/ssoservlet?tenant={tenant_code}", safe="")
+    )
+    common_url = f"{base}/web/base/COMMON"
+
+    return {
+        "environment": env_key,
+        "label": cfg["label"],
+        "base_url": base,
+        "tenant": tenant_code,
+        "login_url": login_url,
+        "sso_url": sso_url,
+        "common_url": common_url,
+    }
+
 
 # ============================================================
 # SYSTEM_FUNCTION_NAME (SFN) MAP

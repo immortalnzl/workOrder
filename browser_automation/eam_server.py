@@ -29,6 +29,7 @@ sys.path.insert(0, str(BASE_DIR))
 
 try:
     from eam_export import EAMExporter
+    from eam_locators import EAM_ENVIRONMENTS, DEFAULT_ENVIRONMENT, get_environment_config
 except ImportError:
     print("Could not import EAMExporter. Make sure eam_export.py is in the same directory.")
     sys.exit(1)
@@ -45,6 +46,8 @@ EXPORT_STATE = {
     'finishedAt': None,
     'workOrderCount': 0,
     'assetCount': 0,
+    'environment': DEFAULT_ENVIRONMENT,
+    'tenant': None,
 }
 STATE_LOCK = threading.Lock()
 
@@ -107,6 +110,18 @@ class EAMExportHandler(BaseHTTPRequestHandler):
             endpoint = parse_qs(urlparse(self.path).query).get('endpoint', ['http://127.0.0.1:9222'])[0]
             reachable, detail = check_cdp(endpoint)
             self._send_json(200, {'reachable': reachable, 'endpoint': endpoint, 'detail': detail})
+            return
+
+        if route == '/environments':
+            # List the selectable EAM environments (TST / PRD) and their
+            # resolved login URLs so the monitor can populate its picker.
+            self._send_json(200, {
+                'default': DEFAULT_ENVIRONMENT,
+                'environments': {
+                    key: get_environment_config(environment=key)
+                    for key in sorted(EAM_ENVIRONMENTS)
+                },
+            })
             return
 
         if route == '/download':
@@ -180,6 +195,8 @@ class EAMExportHandler(BaseHTTPRequestHandler):
     
     async def async_export(self, params):
         base_url = params.get('baseUrl', 'https://se2.eam.hxgnsmartcloud.com')
+        environment = params.get('environment', DEFAULT_ENVIRONMENT)
+        tenant = params.get('tenant')
         include_workorders = params.get('includeWorkOrders', True)
         include_assets = params.get('includeAssets', False)
         output = params.get('output', 'eam_export.xlsx')
@@ -189,6 +206,16 @@ class EAMExportHandler(BaseHTTPRequestHandler):
         username = params.get('username')
         password = params.get('password')
 
+        # Resolve the environment (TST / PRD) up front so an invalid
+        # environment fails fast with a clear message.
+        try:
+            env_config = get_environment_config(
+                environment=environment, tenant=tenant, base_url=base_url)
+        except ValueError as exc:
+            set_export_state(status='failed', error=str(exc), finishedAt=time.time())
+            print(f"Export FAILED: {exc}", flush=True)
+            return
+
         # Resolve every output path against BASE_DIR up front so the file the
         # browser downloads is the same file we just wrote, regardless of the
         # server's working directory.
@@ -197,9 +224,13 @@ class EAMExportHandler(BaseHTTPRequestHandler):
             output_path = BASE_DIR / output_path
         output = str(output_path)
 
-        print(f"Starting export: workorders={include_workorders}, assets={include_assets}")
+        print(f"Starting export: environment={env_config['environment']} "
+              f"tenant={env_config['tenant']} "
+              f"workorders={include_workorders}, assets={include_assets}")
 
-        async with EAMExporter(base_url, headless=headless, cdp_endpoint=cdp_endpoint) as exporter:
+        async with EAMExporter(base_url, headless=headless, cdp_endpoint=cdp_endpoint,
+                               environment=env_config['environment'],
+                               tenant=env_config['tenant']) as exporter:
             if not cdp_endpoint and username and password:
                 await exporter.login_sso(username, password)
             elif cdp_endpoint:
@@ -219,8 +250,10 @@ class EAMExportHandler(BaseHTTPRequestHandler):
                     wo_output = str(output_path.with_name(output_path.stem + '_workorders.xlsx'))
                     await exporter.export_work_orders_via_download(wo_output)
                     # Read the downloaded file, mapping EAM headers to internal keys
-                    from eam_export import read_eam_xlsx, EAM_WO_HEADER_MAP
-                    work_orders = read_eam_xlsx(wo_output, EAM_WO_HEADER_MAP)
+                    from eam_export import read_eam_xlsx, EAM_WO_HEADER_MAP, WorkOrderRecord
+                    work_orders = read_eam_xlsx(
+                        wo_output, EAM_WO_HEADER_MAP,
+                        known_fields=set(WorkOrderRecord().__annotations__))
                     print(f"Read {len(work_orders)} work orders from {wo_output}")
                 else:
                     work_orders = await exporter.export_work_orders(0)
@@ -229,8 +262,10 @@ class EAMExportHandler(BaseHTTPRequestHandler):
                 if use_download:
                     asset_output = str(output_path.with_name(output_path.stem + '_assets.xlsx'))
                     await exporter.export_assets_via_download(asset_output)
-                    from eam_export import read_eam_xlsx, EAM_ASSET_HEADER_MAP
-                    assets = read_eam_xlsx(asset_output, EAM_ASSET_HEADER_MAP)
+                    from eam_export import read_eam_xlsx, EAM_ASSET_HEADER_MAP, AssetRecord
+                    assets = read_eam_xlsx(
+                        asset_output, EAM_ASSET_HEADER_MAP,
+                        known_fields=set(AssetRecord().__annotations__))
                     print(f"Read {len(assets)} assets from {asset_output}")
                 else:
                     assets = await exporter.export_assets(0)
@@ -246,6 +281,8 @@ class EAMExportHandler(BaseHTTPRequestHandler):
                 fileName=output_path.name,
                 workOrderCount=len(work_orders),
                 assetCount=len(assets),
+                environment=env_config['environment'],
+                tenant=env_config['tenant'],
                 finishedAt=time.time(),
             )
             print(f"Export ready for download: {output_path}", flush=True)

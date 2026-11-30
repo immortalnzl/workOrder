@@ -1,13 +1,33 @@
 #!/bin/bash
 # Launch Playwright Codegen for EAM interactive mapping
+#
+# Usage: ./launch_codegen.sh [TST|PRD] [TENANT_CODE]
+#   ./launch_codegen.sh                 # TST (default)
+#   ./launch_codegen.sh PRD             # Production
+#   ./launch_codegen.sh TST MY_TENANT   # custom tenant code
 
 # Activate venv
 source .venv/bin/activate
 
-# EAM Login URL (direct login page)
-EAM_URL="https://se2.eam.hxgnsmartcloud.com/web/base/logindisp?tenant=QVMKX1703101517_TST"
+# EAM environment. The host is the same for every environment; only the
+# tenant code on the login URL differs.
+ENVIRONMENT="${1:-TST}"
+case "$ENVIRONMENT" in
+  TST|PRD) ;;
+  *) echo "Unknown environment '$ENVIRONMENT' (expected TST or PRD)" >&2; exit 1 ;;
+esac
+
+if [ "$ENVIRONMENT" = "PRD" ]; then
+  DEFAULT_TENANT="QVMKX1703101517_PRD"
+else
+  DEFAULT_TENANT="QVMKX1703101517_TST"
+fi
+TENANT="${2:-$DEFAULT_TENANT}"
+
+EAM_URL="https://se2.eam.hxgnsmartcloud.com/web/base/logindisp?tenant=${TENANT}"
 
 echo "Launching Playwright Codegen for EAM..."
+echo "Environment: $ENVIRONMENT"
 echo "URL: $EAM_URL"
 echo ""
 echo "Instructions:"
