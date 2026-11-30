@@ -1,0 +1,2646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Order Monitor — CT-CHCMAIN</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2312171b'/%3E%3Ccircle cx='50' cy='50' r='13' fill='%2339d98a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12171b;
+  --panel:#1a2126;
+  --panel-2:#212a30;
+  --line:#2c363c;
+  --ink:#e9eef0;
+  --ink-dim:#93a3ab;
+  --ink-faint:#5c6a71;
+  --trace:#39d98a;
+  --amber:#f2a93b;
+  --red:#f2545b;
+  --blue:#4e9be0;
+  --grey:#5c7a99;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Consolas,monospace;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
+  --radius:10px;
+  /* Density variables (controlled by JS) */
+  --row-padding-y: 8px;
+  --row-padding-x: 10px;
+  --cell-font-size: 12.5px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--trace);color:#0a0f12;}
+a{color:var(--blue);}
+
+.app-shell{display:flex;width:100%;min-height:100vh;align-items:stretch;}
+
+.sidebar{
+  width:230px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;gap:22px;padding:22px 16px;position:sticky;top:0;
+  height:100vh;overflow-y:auto;
+}
+.sidebar-brand .brand-title{font-family:var(--mono);font-weight:600;font-size:15px;color:var(--ink);margin-top:4px;}
+.sidebar-vitals{
+  display:flex;flex-direction:column;gap:9px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:16px 2px;
+}
+.mini-vital{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);}
+.mini-vital .mv-label{color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;font-size:9.5px;}
+.mini-vital .mv-num{font-weight:600;font-size:14px;}
+.mini-vital.open .mv-num{color:var(--trace);}
+.mini-vital.overdue .mv-num{color:var(--red);}
+.mini-vital.waiting .mv-num{color:var(--amber);}
+.mini-vital.closed .mv-num{color:var(--blue);}
+.sidebar-nav{display:flex;flex-direction:column;gap:3px;flex:1;}
+.nav-item{
+  text-align:left;background:none;border:none;color:var(--ink-dim);font-family:var(--sans);font-size:13.5px;
+  padding:10px 12px;border-radius:8px;cursor:pointer;transition:.12s;
+}
+.nav-item:hover{background:var(--panel-2);color:var(--ink);}
+.nav-item.active{background:rgba(57,217,138,.13);color:var(--trace);font-weight:600;}
+.sidebar-footer{font-size:10.5px;color:var(--ink-faint);font-family:var(--mono);line-height:1.5;}
+
+.main-content{flex:1;min-width:0;padding:28px 32px 80px;overflow-x:hidden;}
+.main-inner{max-width:1200px;}
+
+@media (max-width:880px){
+  .app-shell{flex-direction:column;}
+  .sidebar{
+    width:100%;height:auto;position:relative;flex-direction:row;align-items:center;
+    flex-wrap:wrap;gap:14px 20px;padding:14px 16px;
+  }
+  .sidebar-vitals{flex-direction:row;flex-wrap:wrap;border:none;padding:0;gap:14px 18px;}
+  .sidebar-nav{flex-direction:row;flex-wrap:wrap;flex:none;}
+  .sidebar-footer{display:none;}
+  .main-content{padding:20px 16px 60px;}
+}
+
+/* ---------- HEADER / VITALS ---------- */
+header.top{
+  display:flex;flex-direction:column;gap:18px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:22px;margin-bottom:22px;
+  position:relative;
+}
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--trace);display:flex;align-items:center;gap:8px;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--trace);box-shadow:0 0 8px var(--trace);animation:blink 2.2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+h1{
+  font-family:var(--mono);font-weight:600;font-size:26px;letter-spacing:-.01em;margin:0;
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+}
+h1 small{font-family:var(--sans);font-weight:400;font-size:14px;color:var(--ink-dim);}
+
+.trace-line{width:100%;height:34px;overflow:hidden;}
+.trace-line svg{width:100%;height:100%;display:block;}
+.trace-path{
+  fill:none;stroke:var(--trace);stroke-width:1.6;
+  stroke-dasharray:900;stroke-dashoffset:900;
+  animation:draw 3.2s linear infinite;
+  filter:drop-shadow(0 0 3px rgba(57,217,138,.5));
+}
+@keyframes draw{
+  0%{stroke-dashoffset:900;}
+  70%{stroke-dashoffset:0;}
+  100%{stroke-dashoffset:-40;}
+}
+
+.vitals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.vital{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 16px;position:relative;overflow:hidden;
+}
+.vital .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);}
+.vital .num{font-family:var(--mono);font-size:30px;font-weight:600;margin-top:4px;line-height:1;}
+.vital.open .num{color:var(--trace);}
+.vital.overdue .num{color:var(--red);}
+.vital.waiting .num{color:var(--amber);}
+.vital.closed .num{color:var(--blue);}
+.vital.clickable{cursor:pointer;transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease;}
+.vital.clickable:hover{transform:translateY(-1px);border-color:var(--trace);box-shadow:0 0 0 1px rgba(57,217,138,.14) inset;}
+.vital.clickable:focus-visible{outline:none;border-color:var(--trace);box-shadow:0 0 0 2px rgba(57,217,138,.18);}
+.vital::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:100%;opacity:.5;}
+.vital.open::after{background:var(--trace);}
+.vital.overdue::after{background:var(--red);}
+.vital.waiting::after{background:var(--amber);}
+.vital.closed::after{background:var(--blue);}
+
+/* ---------- PANELS ---------- */
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;margin-bottom:16px;
+}
+.panel h2{
+  font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-dim);margin:0 0 14px;display:flex;align-items:center;justify-content:space-between;
+}
+.panel h2 .hint{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:12px;color:var(--ink-faint);font-weight:400;}
+
+/* ---------- IMPORT ---------- */
+.import-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;}
+@media(max-width:880px){.import-grid{grid-template-columns:1fr;}}
+.dropzone{
+  border:1.5px dashed var(--line);border-radius:var(--radius);
+  padding:22px;text-align:center;cursor:pointer;transition:.15s;
+  background:var(--panel-2);
+}
+.dropzone:hover,.dropzone.drag{border-color:var(--trace);background:#1c2b25;}
+.dropzone .ic{font-family:var(--mono);font-size:22px;color:var(--trace);}
+.dropzone p{margin:8px 0 2px;font-size:13.5px;color:var(--ink-dim);}
+.dropzone .sub{font-size:11.5px;color:var(--ink-faint);}
+input[type=file]{display:none;}
+
+textarea.pastebox{
+  width:100%;min-height:96px;resize:vertical;
+  background:var(--panel-2);border:1px solid var(--line);border-radius:8px;
+  color:var(--ink);font-family:var(--mono);font-size:12px;padding:10px 12px;
+}
+textarea.pastebox:focus{outline:none;border-color:var(--trace);}
+
+.btn{
+  font-family:var(--mono);font-size:12px;letter-spacing:.03em;
+  background:var(--panel-2);color:var(--ink);border:1px solid var(--line);
+  border-radius:7px;padding:9px 14px;cursor:pointer;transition:.12s;
+}
+.btn:hover{border-color:var(--ink-dim);}
+.btn.primary{background:var(--trace);color:#0a0f12;border-color:var(--trace);font-weight:600;}
+.btn.primary:hover{filter:brightness(1.08);}
+.btn.danger{color:var(--red);}
+.btn.danger:hover{border-color:var(--red);}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+.btn-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center;}
+
+.import-log{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);margin-top:10px;max-height:110px;overflow-y:auto;}
+.import-log div{padding:3px 0;border-bottom:1px dotted var(--line);}
+.import-log span.tag{color:var(--trace);}
+
+/* ---------- FILTER BAR ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+.filters input[type=search]{
+  flex:1;min-width:200px;background:var(--panel-2);border:1px solid var(--line);
+  border-radius:7px;padding:9px 12px;color:var(--ink);font-family:var(--sans);font-size:13px;
+}
+.filters input[type=search]:focus{outline:none;border-color:var(--trace);}
+select{
+  background:var(--panel-2);border:1px solid var(--line);border-radius:7px;
+  color:var(--ink);font-family:var(--sans);font-size:12.5px;padding:8px 10px;
+}
+select[multiple]{
+  min-height: 80px;
+}
+.chip-toggle{
+  display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-dim);
+  background:var(--panel-2);border:1px solid var(--line);border-radius:20px;padding:7px 12px;cursor:pointer;user-select:none;
+}
+.chip-toggle input{accent-color:var(--trace);}
+.chip-toggle.active{border-color:var(--trace);color:var(--trace);}
+
+/* ---------- TABLE ---------- */
+.table-scroll{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;}
+thead th{
+  text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-faint);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;position:sticky;top:0;background:var(--panel);
+}
+thead th:hover{color:var(--ink-dim);}
+thead th.sorted{color:var(--trace);}
+tbody tr{border-bottom:1px solid #202a2f;cursor:pointer;transition:background .1s;}
+tbody tr:hover{background:var(--panel-2);}
+tbody tr.is-closed{opacity:.45;}
+tbody td{padding:var(--row-padding-y) var(--row-padding-x);white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis;font-size:var(--cell-font-size);}
+td.wo{font-family:var(--mono);color:var(--ink);}
+td.desc{white-space:normal;max-width:280px;}
+
+.pill{
+  display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10.5px;
+  padding:3px 8px;border-radius:20px;letter-spacing:.02em;white-space:nowrap;
+}
+.pill .led{width:6px;height:6px;border-radius:50%;}
+.pill.released{background:rgba(57,217,138,.12);color:var(--trace);}
+.pill.released .led{background:var(--trace);box-shadow:0 0 6px var(--trace);}
+.pill.progress{background:rgba(78,155,224,.12);color:var(--blue);}
+.pill.progress .led{background:var(--blue);}
+.pill.waiting{background:rgba(242,169,59,.14);color:var(--amber);}
+.pill.waiting .led{background:var(--amber);box-shadow:0 0 6px var(--amber);}
+.pill.closed{background:rgba(92,122,153,.14);color:var(--grey);}
+.pill.closed .led{background:var(--grey);}
+.pill.overdue-flag{background:rgba(242,84,91,.14);color:var(--red);margin-left:4px;}
+
+.empty-state{padding:40px 20px;text-align:center;color:var(--ink-faint);}
+.empty-state .big{font-family:var(--mono);font-size:14px;color:var(--ink-dim);margin-bottom:6px;}
+
+.pager{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--ink-faint);font-family:var(--mono);}
+.pager .btn{padding:6px 10px;}
+
+/* ---------- DRAWER ---------- */
+.overlay{
+  position:fixed;inset:0;background:rgba(8,11,13,.6);backdrop-filter:blur(2px);
+  display:none;align-items:stretch;justify-content:flex-end;z-index:50;
+}
+.overlay.show{display:flex;}
+.drawer{
+  width:min(460px,92vw);background:var(--panel);border-left:1px solid var(--line);
+  height:100%;overflow-y:auto;padding:22px;position:relative;
+  animation:slidein .18s ease-out;
+}
+@keyframes slidein{from{transform:translateX(24px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+.drawer .close{position:absolute;top:18px;right:18px;background:none;border:none;color:var(--ink-faint);font-size:18px;cursor:pointer;font-family:var(--mono);}
+.drawer .close:hover{color:var(--ink);}
+.drawer h3{font-family:var(--mono);font-size:17px;margin:0 0 2px;padding-right:30px;}
+.drawer .sub{color:var(--ink-dim);font-size:12.5px;margin-bottom:16px;}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-bottom:18px;}
+.field{border-top:1px solid #232d33;padding-top:6px;}
+.field label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:2px;}
+.field .v{font-size:12.5px;color:var(--ink);word-break:break-word;}
+.drawer textarea{
+  width:100%;min-height:70px;background:var(--panel-2);border:1px solid var(--line);
+  border-radius:7px;color:var(--ink);font-family:var(--sans);font-size:12.5px;padding:9px 10px;resize:vertical;
+}
+.drawer textarea:focus{outline:none;border-color:var(--trace);}
+.history{margin-top:14px;border-left:1px solid var(--line);padding-left:14px;}
+.history .ev{position:relative;padding-bottom:14px;font-size:11.5px;color:var(--ink-dim);}
+.history .ev::before{content:'';position:absolute;left:-18px;top:3px;width:6px;height:6px;border-radius:50%;background:var(--ink-faint);}
+.history .ev .when{font-family:var(--mono);color:var(--ink-faint);font-size:10.5px;}
+
+/* ---------- RECONCILE MODAL ---------- */
+.modal-overlay{position:fixed;inset:0;background:rgba(8,11,13,.7);display:none;align-items:center;justify-content:center;z-index:60;padding:20px;}
+.modal-overlay.show{display:flex;}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);max-width:560px;width:100%;padding:22px;max-height:82vh;display:flex;flex-direction:column;}
+.modal h3{font-family:var(--mono);font-size:15px;margin:0 0 6px;color:var(--amber);}
+.modal p.desc{font-size:13px;color:var(--ink-dim);margin:0 0 14px;line-height:1.5;}
+.modal .list{overflow-y:auto;border:1px solid var(--line);border-radius:8px;margin-bottom:14px;}
+.modal .row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #202a2f;font-size:12.5px;}
+.modal .row:last-child{border-bottom:none;}
+.modal .row .wo{font-family:var(--mono);color:var(--trace);width:90px;flex-shrink:0;}
+.modal .row .d{color:var(--ink-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;}
+.modal input[type=checkbox]{accent-color:var(--trace);width:15px;height:15px;}
+
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+  background:var(--panel-2);border:1px solid var(--trace);color:var(--trace);
+  font-family:var(--mono);font-size:12.5px;padding:10px 18px;border-radius:8px;
+  opacity:0;pointer-events:none;transition:.25s;z-index:80;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-6px);}
+
+footer{margin-top:24px;text-align:center;font-size:11px;color:var(--ink-faint);font-family:var(--mono);}
+
+/* ---------- CHARTS ---------- */
+.chart-wrap{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:14px 16px 6px;}
+.chart-wrap svg{width:100%;height:auto;display:block;overflow:visible;}
+.chart-empty{padding:30px;text-align:center;color:var(--ink-faint);font-size:12.5px;}
+.chart-axis-label{font-family:var(--mono);font-size:9.5px;fill:var(--ink-faint);}
+.chart-total-line{stroke:var(--amber);stroke-width:1.2;stroke-dasharray:4 3;fill:none;}
+.chart-closed-area{fill:rgba(57,217,138,.12);}
+.chart-closed-line{stroke:var(--trace);stroke-width:1.8;fill:none;filter:drop-shadow(0 0 3px rgba(57,217,138,.4));}
+.chart-point{fill:var(--trace);}
+.chart-point:hover{fill:#fff;}
+.chart-legend{display:flex;gap:16px;font-family:var(--mono);font-size:10.5px;color:var(--ink-dim);margin-top:6px;padding-bottom:8px;}
+.chart-legend span{display:inline-flex;align-items:center;gap:5px;}
+.chart-legend i{width:10px;height:2px;display:inline-block;}
+.bar-chart-row{display:flex;align-items:flex-end;gap:6px;height:150px;padding:4px 2px 0;overflow-x:auto;}
+.bar-col{flex:1 0 auto;width:44px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:44px;}
+.bar-stack{width:100%;max-width:34px;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative;}
+.bar-seg{width:100%;border-radius:2px 2px 0 0;}
+.bar-seg.closed{background:var(--trace);}
+.bar-seg.open{background:#33424a;}
+.bar-label{font-family:var(--mono);font-size:9px;color:var(--ink-faint);margin-top:6px;writing-mode:vertical-rl;transform:rotate(180deg);height:52px;white-space:nowrap;}
+.bar-count{font-family:var(--mono);font-size:9.5px;color:var(--ink-dim);margin-bottom:3px;}
+
+/* ---------- STAFF & PLANNING ---------- */
+.staff-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.staff-chip{
+  display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;
+  background:var(--panel-2);border:1px solid var(--line);border-radius:20px;padding:6px 8px 6px 12px;color:var(--ink);
+}
+.staff-chip button{
+  background:none;border:none;color:var(--ink-faint);cursor:pointer;font-size:13px;line-height:1;padding:2px 4px;
+}
+.staff-chip button:hover{color:var(--red);}
+.staff-check-group{display:flex;flex-wrap:wrap;gap:8px;}
+.staff-check-group label{
+  display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;color:var(--ink-dim);
+  background:var(--panel-2);border:1px solid var(--line);border-radius:20px;padding:6px 12px;cursor:pointer;user-select:none;
+}
+.staff-check-group input{accent-color:var(--trace);}
+.staff-check-group label:has(input:checked){border-color:var(--trace);color:var(--trace);}
+table#plannerTable{width:100%;border-collapse:collapse;font-size:12.5px;}
+table#plannerTable th{
+  text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-faint);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;
+}
+table#plannerTable td{padding:7px 10px;border-bottom:1px solid #202a2f;white-space:nowrap;}
+table#plannerTable td.staff-name{font-family:var(--mono);color:var(--ink);}
+table#plannerTable td.num-cell{font-family:var(--mono);text-align:right;color:var(--ink-dim);}
+table#plannerTable tr.total-row td{font-weight:600;color:var(--ink);border-top:1px solid var(--line);border-bottom:none;}
+table#plannerTable tr.unassigned-row td{color:var(--amber);}
+#buildingTable tr.is-active-building{background:rgba(57,217,138,.1);}
+#buildingTable tr.is-active-building td.wo{color:var(--trace);}
+#buildingTable tr.site-row{background:var(--panel-2);font-weight:600;}
+#buildingTable tr.site-row td{color:var(--ink);}
+#buildingTable tr.site-row:hover{background:#222c32;}
+#buildingTable .expand-arrow{display:inline-block;width:14px;color:var(--ink-faint);font-size:10px;}
+#buildingTable tr.building-row td.building-cell{padding-left:28px;color:var(--ink-dim);font-weight:400;}
+#buildingTable tr.building-row{background:transparent;}
+
+/* ---------- DASHBOARD: NEEDS ATTENTION ---------- */
+.attn-row{
+  display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #202a2f;
+}
+.attn-row:last-child{border-bottom:none;}
+.attn-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.attn-dot.open{background:var(--trace);box-shadow:0 0 6px var(--trace);}
+.attn-dot.overdue{background:var(--red);box-shadow:0 0 6px var(--red);}
+.attn-dot.waiting{background:var(--amber);box-shadow:0 0 6px var(--amber);}
+.attn-dot.closed{background:var(--blue);}
+.attn-text{flex:1;font-size:13px;color:var(--ink);}
+.attn-row .btn{flex-shrink:0;}
+
+/* ---------- PHONE (≤640px) ---------- */
+@media (max-width:640px){
+  .main-content{padding:14px 12px 50px;}
+  .panel{padding:14px 14px;}
+  h1{font-size:20px;}
+  h1 small{display:block;margin-top:2px;}
+
+  .vitals{grid-template-columns:repeat(2,1fr);}
+  .vital .num{font-size:24px;}
+
+  .sidebar-vitals{gap:10px 16px;}
+  .sidebar-nav{gap:6px;}
+  .nav-item{padding:8px 10px;font-size:13px;}
+
+  /* filters stack full-width and get touch-friendly sizing; 16px font
+     stops iOS Safari auto-zooming the page when a field is focused */
+  .filters{gap:8px;}
+  .filters input[type=search],
+  .filters input[type=text],
+  select,
+  .btn{
+    font-size:16px;
+    padding:11px 12px;
+  }
+  .filters input[type=search],
+  .filters select,
+  #tableMonthFilter, #statusFilter, #rcFilter, #rcExcludeFilter, #contactFilter,
+  #closedByFilter, #plannedStaffFilter{
+    flex:1 1 100%;width:100%;
+  }
+  .chip-toggle{flex:1 1 calc(50% - 4px);justify-content:center;padding:10px 12px;}
+
+  /* Work Orders + Awaiting Parts tables -> stacked cards. Each <td> already
+     carries a data-label attribute (set in JS) used here as the row's field label. */
+  #woTable thead, #awaitingTable thead, #monthWorkOrdersTable thead{display:none;}
+  #woTable, #woTable tbody, #woTable tr, #woTable td,
+  #awaitingTable, #awaitingTable tbody, #awaitingTable tr, #awaitingTable td,
+  #monthWorkOrdersTable, #monthWorkOrdersTable tbody, #monthWorkOrdersTable tr, #monthWorkOrdersTable td{display:block;width:100%;}
+  #woTable{border-collapse:separate;border-spacing:0 10px;}
+  #awaitingTable{border-collapse:separate;border-spacing:0 10px;}
+  #monthWorkOrdersTable{border-collapse:separate;border-spacing:0 10px;}
+  #woTable tr, #awaitingTable tr, #monthWorkOrdersTable tr{
+    border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel-2);
+  }
+  #woTable td, #awaitingTable td, #monthWorkOrdersTable td{
+    border:none;padding:6px 0;white-space:normal;max-width:none;
+    display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:right;
+  }
+  #woTable td::before, #awaitingTable td::before, #monthWorkOrdersTable td::before{
+    content:attr(data-label);font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--ink-faint);flex-shrink:0;text-align:left;
+  }
+  #woTable td.wo, #awaitingTable td.wo, #monthWorkOrdersTable td.wo{font-size:14px;font-weight:600;}
+
+  .drawer{padding:18px;}
+  .field-grid{grid-template-columns:1fr;}
+
+  .btn-row{gap:8px;}
+  .btn-row .btn{flex:1 1 auto;}
+}
+
+/* ===== FEATURE FLAGS - Set to false to disable any feature ===== */
+:root {
+  --feat-density: 1;      /* Density toggle (compact/comfortable/spacious) */
+  --feat-columns: 1;      /* Column visibility dropdown */
+  --feat-sticky-filter: 1; /* Sticky filter bar */
+}
+
+/* ===== DENSITY TOGGLE ===== */
+@media (min-width: 641px) {
+  body:not([data-density]) { /* default = comfortable */ }
+  body[data-density="compact"] {
+    --row-padding-y: 4px;
+    --row-padding-x: 8px;
+    --cell-font-size: 11.5px;
+  }
+  body[data-density="spacious"] {
+    --row-padding-y: 12px;
+    --row-padding-x: 16px;
+    --cell-font-size: 13.5px;
+  }
+  /* Density affects all tables */
+  thead th { padding: var(--row-padding-y) var(--row-padding-x); font-size: var(--cell-font-size); }
+  .vital { padding: calc(var(--row-padding-y) * 1.5) calc(var(--row-padding-x) * 1.5); }
+  .vital .num { font-size: calc(30px * (var(--row-padding-y) / 8px)); }
+  .panel { padding: calc(var(--row-padding-y) * 2.25) calc(var(--row-padding-x) * 2); }
+}
+
+.density-toggle {
+  display: inline-flex;
+  gap: 2px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 2px;
+}
+.density-toggle .btn {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  border: none;
+  background: transparent;
+  color: var(--ink-dim);
+}
+.density-toggle .btn:hover { color: var(--ink); background: var(--panel); }
+.density-toggle .btn.active { color: var(--trace); background: rgba(57,217,138,.13); }
+
+/* ===== COLUMN VISIBILITY DROPDOWN ===== */
+.column-toggle-wrap { position: relative; }
+.column-dropdown {
+  position: absolute;
+  top: 100%; right: 0;
+  margin-top: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  min-width: 180px;
+  z-index: 100;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.3);
+}
+.column-dropdown.show { display: flex; }
+.column-dropdown label {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--sans); font-size: 12.5px; color: var(--ink);
+  cursor: pointer; padding: 4px 8px; border-radius: 4px;
+}
+.column-dropdown label:hover { background: var(--panel-2); }
+.column-dropdown input[type=checkbox] { accent-color: var(--trace); width: 14px; height: 14px; }
+
+/* ===== STICKY FILTER BAR ===== */
+@media (min-width: 881px) {
+  body[data-sticky-filter="true"] #filterBarWrap {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px -4px rgba(0,0,0,.4);
+  }
+}
+
+/* ===== LOADING STATE FOR BUTTONS ===== */
+.btn.loading { position: relative; color: transparent; pointer-events: none; }
+.btn.loading::after {
+  content: ''; position: absolute; left: 50%; top: 50%;
+  width: 14px; height: 14px; margin: -7px 0 0 -7px;
+  border: 2px solid currentColor; border-right-color: transparent;
+  border-radius: 50%; animation: spin 0.6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  .sidebar, .filters, .btn, .pager, .drawer, .overlay, .modal-overlay, .toast,
+  .density-toggle, .column-toggle-wrap, .chip-toggle { display: none !important; }
+  .main-content { padding: 0; max-width: 100%; }
+  .panel { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+  .vital { border: 1px solid #ddd; }
+  .pill { border: 1px solid currentColor; }
+  table { font-size: 10px; }
+  thead th { background: #f0f0f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  tbody tr { border-bottom: 1px solid #ddd !important; }
+  .app-shell { display: block; }
+  .main-content { padding: 0; }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="eyebrow"><span class="dot"></span> CT-CHCMAIN</div>
+      <div class="brand-title">Work Order Monitor</div>
+    </div>
+
+    <div class="sidebar-vitals">
+      <div class="mini-vital open"><span class="mv-label">Open</span><span class="mv-num" id="sidebarVitalOpen">0</span></div>
+      <div class="mini-vital overdue"><span class="mv-label">Overdue</span><span class="mv-num" id="sidebarVitalOverdue">0</span></div>
+      <div class="mini-vital waiting"><span class="mv-label">Awaiting Parts</span><span class="mv-num" id="sidebarVitalWaiting">0</span></div>
+      <div class="mini-vital closed"><span class="mv-label">Closed</span><span class="mv-num" id="sidebarVitalClosed">0</span></div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item" data-view="dashboard">Dashboard</button>
+      <button class="nav-item" data-view="workorders">Work Orders</button>
+      <button class="nav-item" data-view="monthtracker">Month Tracker</button>
+      <button class="nav-item" data-view="bylocation">By Location</button>
+      <button class="nav-item" data-view="awaitingparts">Awaiting Parts</button>
+      <button class="nav-item" data-view="staffplanning">Staff &amp; Planning</button>
+      <button class="nav-item" data-view="importdata">Import &amp; Data</button>
+    </nav>
+
+    <div class="sidebar-footer">Data lives in this browser's local storage only &mdash; nothing leaves this machine. Back up regularly with the JSON export.</div>
+  </aside>
+
+  <main class="main-content">
+    <div class="main-inner">
+
+      <div id="filterBarWrap">
+        <section class="panel">
+          <h2>Filter
+            <!-- Column Visibility Toggle -->
+            <div class="column-toggle-wrap" id="columnToggleWrap" style="margin-left:auto;display:none;" data-feats="columns">
+              <button class="btn" id="columnToggleBtn" type="button" aria-haspopup="true" aria-expanded="false" title="Show/hide columns">👁 Columns</button>
+              <div class="column-dropdown" id="columnDropdown" role="menu"></div>
+            </div>
+            <!-- Sticky Filter Toggle -->
+            <label class="chip-toggle" id="stickyFilterToggle" style="margin-left:8px;display:none;" data-feats="sticky-filter">
+              <input type="checkbox" id="stickyFilterCheck">Sticky Filters
+            </label>
+          </h2>
+          <div class="filters">
+            <input type="search" id="searchInput" placeholder="Search work order #, equipment, room, description&hellip;">
+            <select id="statusFilter"><option value="">All statuses</option></select>
+            <select id="tableMonthFilter"><option value="">All months</option></select>
+            <select id="rcFilter"><option value="">All service lines</option></select>
+            <select id="rcExcludeFilter" multiple title="Hold Ctrl/Cmd to select multiple"><option value="">Exclude service lines…</option></select>
+            <select id="buildingFilter"><option value="">All buildings</option></select>
+            <select id="contactFilter"><option value="">All contacts</option></select>
+            <select id="closedByFilter"><option value="">All closed by</option></select>
+            <select id="plannedStaffFilter"><option value="">All planned staff</option></select>
+            <label class="chip-toggle" id="overdueToggle"><input type="checkbox" id="overdueCheck">Overdue only</label>
+            <label class="chip-toggle" id="closedToggleWrap"><input type="checkbox" id="closedCheck">Show closed</label>
+          </div>
+        </section>
+      </div>
+
+      <div data-view-panel="dashboard" class="view-panel">
+        <header class="top">
+          <div class="eyebrow"><span class="dot"></span> CLINICAL ENGINEERING &mdash; CT-CHCMAIN</div>
+          <h1>Work Order Monitor <small>local, offline, yours &mdash; nothing leaves this browser</small></h1>
+          <div class="trace-line">
+            <svg viewBox="0 0 600 34" preserveAspectRatio="none">
+              <path class="trace-path" d="M0,17 L60,17 L72,17 L80,3 L90,31 L100,17 L160,17 L172,17 L180,7 L188,27 L196,17 L260,17 L272,17 L280,3 L290,31 L300,17 L360,17 L372,17 L380,7 L388,27 L396,17 L460,17 L472,17 L480,3 L490,31 L500,17 L560,17 L572,17 L580,7 L588,27 L596,17 L600,17"/>
+            </svg>
+          </div>
+          <div class="vitals">
+            <div class="vital open"><div class="label">Open</div><div class="num" id="vitalOpen">0</div></div>
+            <div class="vital overdue"><div class="label">Overdue</div><div class="num" id="vitalOverdue">0</div></div>
+            <div class="vital waiting"><div class="label">Awaiting Parts</div><div class="num" id="vitalWaiting">0</div></div>
+            <div class="vital closed"><div class="label">Closed</div><div class="num" id="vitalClosed">0</div></div>
+          </div>
+        </header>
+
+        <section class="panel">
+          <h2>Needs Attention</h2>
+          <div id="attnGrid"></div>
+        </section>
+      </div>
+
+      <div data-view-panel="workorders" class="view-panel" style="display:none;">
+        <section class="panel">
+          <h2>Work Orders <span class="hint" id="resultCount"></span>
+            <!-- Density Toggle -->
+            <div class="density-toggle" id="densityToggle" title="Row density" style="margin-left:auto;display:none;" data-feats="density">
+              <button class="btn" data-density="compact" title="Compact (more rows)">☰</button>
+              <button class="btn" data-density="comfortable" title="Comfortable (default)">≡</button>
+              <button class="btn" data-density="spacious" title="Spacious (fewer rows)">≣</button>
+            </div>
+          </h2>
+          <div class="table-scroll">
+            <table id="woTable">
+              <thead>
+                <tr>
+                  <th data-key="wo">WO #</th>
+                  <th data-key="equipDesc">Equipment</th>
+                  <th data-key="room">Location</th>
+                  <th data-key="status">Status</th>
+                  <th data-key="rcName">Service Line</th>
+                  <th data-key="serviceContact">Contact</th>
+                  <th data-key="closedBy">Closed By</th>
+                  <th data-key="schedStart">Sched. Start</th>
+                </tr>
+              </thead>
+              <tbody id="tbody"></tbody>
+            </table>
+            <div class="empty-state" id="emptyState" style="display:none;">
+              <div class="big">No work orders match these filters</div>
+              <div>Try clearing search or filters above.</div>
+            </div>
+          </div>
+          <div class="pager">
+            <div id="pagerInfo"></div>
+            <div class="btn-row" style="margin:0;">
+              <button class="btn" id="prevPage">&larr; Prev</button>
+              <button class="btn" id="nextPage">Next &rarr;</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div data-view-panel="monthtracker" class="view-panel" style="display:none;">
+        <section class="panel">
+          <h2>Scheduled Month Tracker <span class="hint">follows the Month + other filters above — pick a month up there to see its burndown</span></h2>
+          <div class="vitals" id="monthVitals" style="margin-bottom:18px;">
+            <div class="vital open"><div class="label">Scheduled</div><div class="num" id="monthTotal">0</div></div>
+            <div class="vital closed"><div class="label">Closed</div><div class="num" id="monthClosed">0</div></div>
+            <div class="vital overdue"><div class="label">Still Open</div><div class="num" id="monthOpen">0</div></div>
+            <div class="vital waiting"><div class="label">Closed Rate</div><div class="num" id="monthPct">0%</div></div>
+          </div>
+          <div class="chart-wrap" id="cohortChartWrap"></div>
+          <h2 style="margin-top:22px;">All Months at a Glance <span class="hint">respects every filter above except Month</span></h2>
+          <div class="chart-wrap" id="overviewChartWrap"></div>
+        </section>
+      </div>
+
+      <div data-view-panel="bylocation" class="view-panel" style="display:none;">
+        <section class="panel">
+          <h2>Buildings <span class="hint">grouped by site — click a site to expand its buildings, click a building to focus the filter on it</span></h2>
+          <div class="table-scroll">
+            <table id="buildingTable">
+              <thead>
+                <tr>
+                  <th data-bkey="building">Building</th>
+                  <th data-bkey="total">Total</th>
+                  <th data-bkey="open">Open</th>
+                  <th data-bkey="overdue">Overdue</th>
+                  <th data-bkey="closed">Closed</th>
+                  <th data-bkey="topLine">Top Service Line</th>
+                </tr>
+              </thead>
+              <tbody id="buildingTbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Service Lines <span class="hint" id="buildingBreakdownTitle">— pick a building above to break it down</span></h2>
+          <div class="chart-wrap" id="buildingChartWrap"></div>
+        </section>
+      </div>
+
+      <div data-view-panel="awaitingparts" class="view-panel" style="display:none;">
+        <section class="panel">
+          <h2>Awaiting Parts / Awaiting Customer <span class="hint">everything currently blocked waiting on something external, with how long it's been sitting there</span></h2>
+          <div class="vitals" id="awaitingVitals" style="margin-bottom:18px;"></div>
+          <div class="table-scroll">
+            <table id="awaitingTable">
+              <thead>
+                <tr>
+                  <th data-akey="wo">WO #</th>
+                  <th data-akey="equipDesc">Equipment</th>
+                  <th data-akey="room">Location</th>
+                  <th data-akey="status">Status</th>
+                  <th data-akey="rcName">Service Line</th>
+                  <th data-akey="serviceContact">Contact</th>
+                  <th data-akey="lastChange">Last Status Change</th>
+                  <th data-akey="daysWaiting">Days Waiting</th>
+                </tr>
+              </thead>
+              <tbody id="awaitingTbody"></tbody>
+            </table>
+            <div class="empty-state" id="awaitingEmptyState" style="display:none;">
+              <div class="big">Nothing is currently awaiting parts or a customer</div>
+              <div>Try clearing search or filters above.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div data-view-panel="staffplanning" class="view-panel" style="display:none;">
+        <section class="panel">
+          <h2>Staff &amp; Planning <span class="hint">allocate staff to whatever the filters above are showing, then compare workload by staff and location</span></h2>
+          <div class="filters" style="margin-bottom:14px;">
+            <div class="staff-chips" id="staffChips"></div>
+            <input type="text" id="newStaffInput" placeholder="Add staff initials&hellip;" style="max-width:160px;">
+            <button class="btn" id="addStaffBtn">Add Staff</button>
+          </div>
+          <div class="filters" style="margin-bottom:18px;">
+            <span class="hint" id="bulkAssignHint">Set the team for all <strong id="bulkAssignCount">0</strong> currently filtered work orders:</span>
+            <div class="staff-check-group" id="bulkAssignChecks"></div>
+            <button class="btn primary" id="bulkAssignBtn">Set Team for Filtered</button>
+            <button class="btn" id="bulkClearBtn">Clear Team for Filtered</button>
+          </div>
+          <div class="vitals" id="plannerVitals" style="margin-bottom:18px;"></div>
+          <div class="chart-wrap" id="plannerChartWrap"></div>
+          <div class="table-scroll" style="margin-top:16px;">
+            <table id="plannerTable"></table>
+          </div>
+          <div class="hint" id="plannerMatrixHint" style="display:block;margin-top:8px;"></div>
+
+          <!-- Work Orders in Selected Month -->
+          <section class="panel" id="monthWorkOrdersPanel" style="margin-top:18px;">
+            <h2>Work Orders in Selected Month <span class="hint" id="monthWorkOrdersHint">— shows all work orders scheduled for the month selected in the filter bar above</span></h2>
+            <div class="table-scroll">
+              <table id="monthWorkOrdersTable">
+                <thead>
+                  <tr>
+                    <th data-mwokey="wo">WO #</th>
+                    <th data-mwokey="equipDesc">Equipment</th>
+                    <th data-mwokey="room">Location</th>
+                    <th data-mwokey="status">Status</th>
+                    <th data-mwokey="rcName">Service Line</th>
+                    <th data-mwokey="serviceContact">Contact</th>
+                    <th data-mwokey="schedStart">Sched. Start</th>
+                    <th data-mwokey="plannedAssignees">Planned Staff</th>
+                  </tr>
+                </thead>
+                <tbody id="monthWorkOrdersTbody"></tbody>
+              </table>
+              <div class="empty-state" id="monthWorkOrdersEmptyState" style="display:none;">
+                <div class="big">No work orders scheduled for this month</div>
+                <div>Try selecting a different month in the filter bar above.</div>
+              </div>
+            </div>
+            <div class="pager" id="monthWorkOrdersPager" style="display:none;">
+              <div id="monthWorkOrdersPagerInfo"></div>
+              <div class="btn-row" style="margin:0;">
+                <button class="btn" id="monthWorkOrdersPrevPage">&larr; Prev</button>
+                <button class="btn" id="monthWorkOrdersNextPage">Next &rarr;</button>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel">
+          <h2>Transfer Planner Data <span class="hint">move your staff list + assignments to another computer — this is separate from the EAM import/backup</span></h2>
+          <div class="btn-row" style="margin-top:0;">
+            <button class="btn primary" id="exportPlannerBtn">Export Planner Data</button>
+            <button class="btn" id="importPlannerBtn">Import Planner Data&hellip;</button>
+            <input type="file" id="plannerFileInput" accept=".json" style="display:none;">
+          </div>
+          <div class="import-log" id="plannerImportLog"></div>
+        </section>
+
+      </div>
+
+      <div data-view-panel="importdata" class="view-panel" style="display:none;">
+        <section class="panel">
+          <h2>Import from EAM <span class="hint">upload the export file, or paste rows copied from Excel</span></h2>
+          <div class="import-grid">
+            <div>
+              <div class="dropzone" id="dropzone">
+                <div class="ic">&#8595;</div>
+                <p>Drop your EAM export here, or click to choose a file</p>
+                <div class="sub">.xlsx &middot; .csv &middot; .tsv</div>
+                <input type="file" id="fileInput" accept=".xlsx,.xls,.csv,.tsv,.txt">
+              </div>
+            </div>
+            <div>
+              <textarea class="pastebox" id="pasteBox" placeholder="...or paste rows copied straight from your EAM spreadsheet (including the header row) here, then click Import Pasted Data."></textarea>
+              <div class="btn-row">
+                <button class="btn primary" id="importPasteBtn">Import Pasted Data</button>
+                <button class="btn" id="downloadJsonBtn">Backup (JSON)</button>
+                <button class="btn" id="downloadCsvBtn">Export CSV</button>
+                <button class="btn danger" id="resetBtn">Reset All Data</button>
+              </div>
+            </div>
+          </div>
+          <div class="import-log" id="importLog"></div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+</div>
+</div>
+
+<div class="overlay" id="drawerOverlay">
+  <div class="drawer" id="drawer"></div>
+</div>
+
+<div class="modal-overlay" id="reconcileOverlay">
+  <div class="modal">
+    <h3>&#9888; Work orders missing from this import</h3>
+    <p class="desc">These work orders were open before but don't appear in the file you just imported. That usually means they were closed in your EAM system. Tick the ones to mark as closed here too.</p>
+    <div class="list" id="reconcileList"></div>
+    <div class="btn-row">
+      <button class="btn primary" id="reconcileConfirm">Mark Selected as Closed</button>
+      <button class="btn" id="reconcileSkip">Skip, Leave Open</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+/* ============================================================
+   WORK ORDER MONITOR — local single-file app
+   Data persists in localStorage. No network calls except the
+   optional CDN libraries (font + xlsx parser) on first load.
+   ============================================================ */
+
+const STORAGE_KEY = 'wom_db_v1';
+const FIELD_KEYS = ['wo','equipDesc','equipment','room','assignedTo','model','serial','status',
+  'serviceContact','rcCode','ipmSchedule','schedStart','elecClass','description',
+  'location','org','priority','rcName','hs','oem'];
+
+const HEADER_MAP = {
+  'work order':'wo','wo':'wo','workorder':'wo','wo #':'wo','wo#':'wo',
+  'equip custom descript':'equipDesc','equipment description':'equipDesc','equip description':'equipDesc',
+  'equipment':'equipment','equip #':'equipment','equip no':'equipment',
+  'room#':'room','room':'room','room #':'room',
+  'assigned to':'assignedTo',
+  'equip model':'model','model':'model',
+  'equip serial#':'serial','serial#':'serial','serial':'serial',
+  'status':'status',
+  'service contact':'serviceContact',
+  'rc code':'rcCode',
+  'ipm schedule':'ipmSchedule',
+  'sched. start date':'schedStart','sched start date':'schedStart','scheduled start date':'schedStart',
+  'elect. class/type':'elecClass','elect class/type':'elecClass',
+  'description':'description',
+  'location':'location',
+  'organization':'org',
+  'priority':'priority',
+  'responsibility centre name':'rcName','responsibility center name':'rcName',
+  'equip h&s impact':'hs','equip h&amp;s impact':'hs',
+  'oem site/system id':'oem'
+};
+
+let db = { records:{}, imports:[] };
+let sortKey = 'wo', sortDir = 1;
+let page = 1;
+const PAGE_SIZE = 60;
+
+const SEED_VERSION = 'seed-2026-07-03-v3';
+
+function isClosedStatus(status){
+  if(!status) return false;
+  const s = String(status).toLowerCase();
+  return s.includes('complet') || s.includes('closed');
+}
+
+// ---------- timezone-safe date helpers ----------
+// All scheduled/closed dates are stored as plain 'YYYY-MM-DD' strings and
+// parsed/compared using UTC-safe helpers below, so a browser's local
+// timezone can never shift a date backward or forward by a day.
+function pad2(n){ return String(n).padStart(2,'0'); }
+function excelSerialToISO(serial){
+  // Excel/SheetJS date serial (days since 1899-12-30) -> 'YYYY-MM-DD'
+  const utcDays = Math.floor(serial) - 25569; // 25569 = days from Excel epoch to Unix epoch
+  const d = new Date(utcDays * 86400 * 1000);
+  return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth()+1)}-${pad2(d.getUTCDate())}`;
+}
+function normalizeDateStr(v){
+  if(v===undefined || v===null || v==='') return '';
+  if(v instanceof Date) return `${v.getFullYear()}-${pad2(v.getMonth()+1)}-${pad2(v.getDate())}`;
+  if(typeof v === 'number' && isFinite(v)) return excelSerialToISO(v);
+  const s = String(v).trim();
+  if(!s) return '';
+  if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10);
+  // NZ-style d/m/yyyy or dd-mm-yyyy from pasted spreadsheet text
+  let m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+  if(m) return `${m[3]}-${pad2(m[2])}-${pad2(m[1])}`;
+  return s;
+}
+function parseISODateUTC(dateStr){
+  if(!dateStr) return null;
+  const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(!m) return null;
+  return new Date(Date.UTC(+m[1], +m[2]-1, +m[3]));
+}
+
+// ---------- persistence ----------
+// Storage moved from localStorage (hard ~5-10MB quota per origin, was the
+// direct cause of the crash described in requirements.md) to IndexedDB,
+// which typically allows storage in the hundreds of MB to low GB range
+// (browser-dependent, generally a percentage of free disk space) — needed
+// to comfortably hold the FULL work order history rather than a rolling
+// snapshot. IndexedDB also stores the JS object directly (structured
+// clone), skipping the JSON.stringify/parse round-trip localStorage needed.
+//
+// The rest of the app is unchanged: `db` is still a single synchronous
+// in-memory object that every function reads/writes directly, and
+// saveDb() is still called synchronously everywhere without `await` —
+// it fires the IndexedDB write in the background and handles errors
+// (including quota) asynchronously via toast/alert, exactly as the old
+// synchronous version did. Only loadDb() (boot-time only) is genuinely
+// async, since nothing can render before the initial load completes.
+const DEFAULT_STAFF = ['KUMAW','MANDEEPK','ZEAN','CRAIGC','MICHAELSC','BENL','ZHAOJINGL','BENNETB','JASMINJ'];
+const IDB_NAME = 'wom_idb';
+const IDB_STORE = 'kv';
+let _idbOpenPromise = null;
+function idbOpen(){
+  if(_idbOpenPromise) return _idbOpenPromise;
+  _idbOpenPromise = new Promise((resolve, reject)=>{
+    if(!window.indexedDB){ reject(new Error('IndexedDB not available in this browser')); return; }
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => { req.result.createObjectStore(IDB_STORE); };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+  return _idbOpenPromise;
+}
+function idbGet(key){
+  return idbOpen().then(idb => new Promise((resolve, reject)=>{
+    const tx = idb.transaction(IDB_STORE, 'readonly');
+    const req = tx.objectStore(IDB_STORE).get(key);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  }));
+}
+function idbSet(key, value){
+  return idbOpen().then(idb => new Promise((resolve, reject)=>{
+    const tx = idb.transaction(IDB_STORE, 'readwrite');
+    tx.objectStore(IDB_STORE).put(value, key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  }));
+}
+
+async function loadDb(){
+  let loaded = null;
+  try{
+    loaded = await idbGet(STORAGE_KEY);
+  }catch(err){
+    console.warn('IndexedDB read failed, will try legacy localStorage instead', err);
+  }
+  if(loaded){
+    db = loaded;
+  } else {
+    // First run after upgrading from the old localStorage-based version —
+    // migrate whatever's there once, then leave the old key alone (harmless
+    // if it lingers; it's tiny compared to the IndexedDB quota now).
+    let legacyRaw = null;
+    try{ legacyRaw = localStorage.getItem(STORAGE_KEY); }catch(e){}
+    if(legacyRaw){
+      try{ db = JSON.parse(legacyRaw); }catch(e){ console.warn('corrupt legacy db, starting fresh'); }
+    }
+  }
+  if(!Array.isArray(db.staff)) db.staff = DEFAULT_STAFF.slice();
+  // migrate old single-assignee records (pre multi-assign) to the array form,
+  // and trim any history arrays that grew large in earlier versions (a bug —
+  // see requirements.md §7a — used to push a no-op "seen in import" entry for
+  // every record on every import, which could blow past the old localStorage
+  // quota after enough weekly imports). Trimming here self-heals existing
+  // browsers that already hit that, in addition to it no longer happening.
+  Object.values(db.records||{}).forEach(r=>{
+    if(!Array.isArray(r.plannedAssignees)){
+      r.plannedAssignees = r.plannedAssignee ? [r.plannedAssignee] : [];
+    }
+    delete r.plannedAssignee;
+    trimHistory(r, 40);
+  });
+  const alreadySeeded = (db.imports||[]).some(im=>im.seedVersion===SEED_VERSION);
+  if(typeof SEED_DATA !== 'undefined' && SEED_DATA.length && !alreadySeeded){
+    // Merges the data bundled into this HTML file into whatever is already
+    // in this browser's storage — corrects stale fields (like scheduled
+    // dates) on existing records without touching notes or manual closures.
+    runImport(SEED_DATA, `Bundled EAM data (${SEED_VERSION})`, {silent:true, seedVersion:SEED_VERSION});
+  }
+  saveDb();
+}
+function saveDb(){
+  idbSet(STORAGE_KEY, db).then(()=>{
+    // migration cleanup: once a save to IndexedDB succeeds, the old
+    // localStorage copy (if any) is no longer needed
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+  }).catch(err=>{
+    if(err && err.name === 'QuotaExceededError'){
+      // Even IndexedDB's much larger quota can theoretically fill up —
+      // same trim-and-retry safety net as before, just async now.
+      Object.values(db.records||{}).forEach(r=>trimHistory(r, 8));
+      idbSet(STORAGE_KEY, db).then(()=>{
+        toast('Storage was nearly full — trimmed older history entries to make room. Your data saved OK.');
+      }).catch(()=>{
+        alert('This browser\'s storage is full and the data could not be saved, even after trimming history.\n\n' +
+              'Please use "Backup (JSON)" now to save your data to a file, then use "Reset All Data" and re-import to start fresh.');
+      });
+    } else {
+      console.error('Failed to save data', err);
+      alert('Could not save your changes to this browser\'s storage:\n\n' + (err && err.message ? err.message : err) +
+            '\n\nYour changes are still visible on screen but were NOT saved — please use "Backup (JSON)" to protect them, then try reloading the page.');
+    }
+  });
+}
+function trimHistory(rec, maxLen){
+  if(!Array.isArray(rec.history)) { rec.history = []; return; }
+  const limit = maxLen || 40;
+  if(rec.history.length > limit) rec.history = rec.history.slice(rec.history.length - limit);
+}
+function todayStr(){
+  const d = new Date();
+  return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+}
+function cryptoId(){ return Math.random().toString(36).slice(2,10); }
+
+// ---------- parsing ----------
+function normalizeHeader(h){ return String(h||'').trim().toLowerCase(); }
+
+function rowsFromAOA(aoa){
+  if(!aoa.length) return [];
+  let headerRowIdx = 0;
+  for(let i=0;i<Math.min(aoa.length,5);i++){
+    const cells = aoa[i].map(normalizeHeader);
+    if(cells.includes('work order') || cells.includes('wo')){ headerRowIdx = i; break; }
+  }
+  const headers = aoa[headerRowIdx].map(normalizeHeader);
+  const colMap = headers.map(h=>HEADER_MAP[h] || null);
+  const out = [];
+  for(let r=headerRowIdx+1;r<aoa.length;r++){
+    const row = aoa[r];
+    if(!row || !row.length) continue;
+    const rec = {};
+    colMap.forEach((key,idx)=>{
+      if(!key) return;
+      let v = row[idx];
+      if(v === undefined || v === null) v = '';
+      if(key === 'schedStart'){
+        v = normalizeDateStr(v);
+      } else if(v instanceof Date){
+        v = normalizeDateStr(v);
+      }
+      rec[key] = String(v).trim();
+    });
+    if(rec.wo) out.push(rec);
+  }
+  return out;
+}
+
+function parseDelimited(text){
+  const delim = text.includes('\t') ? '\t' : ',';
+  const lines = text.split(/\r?\n/).filter(l=>l.trim().length);
+  const aoa = lines.map(l=>l.split(delim));
+  return rowsFromAOA(aoa);
+}
+
+function parseWorkbook(arrayBuffer){
+  // cellDates is intentionally OFF: SheetJS's cellDates:true constructs JS Date
+  // objects using local-timezone components, which then reads back a day early
+  // (e.g. Jul 1 -> Jun 30) for any user ahead of UTC once we extract UTC parts.
+  // Keeping raw numeric Excel serials and converting them ourselves via
+  // excelSerialToISO() sidesteps timezone ambiguity entirely.
+  const wb = XLSX.read(arrayBuffer, {type:'array', cellDates:false});
+  const sheetName = wb.SheetNames.find(n=>/raw ?data/i.test(n)) || wb.SheetNames[0];
+  const ws = wb.Sheets[sheetName];
+  const aoa = XLSX.utils.sheet_to_json(ws, {header:1, raw:true});
+  return rowsFromAOA(aoa);
+}
+
+// ---------- import + reconcile ----------
+let pendingReconcile = [];
+
+function runImport(newRecords, sourceLabel, opts={}){
+  if(!newRecords.length){ if(!opts.silent) toast('No recognizable rows found in that data.'); return; }
+  const today = todayStr();
+  const seenWOs = new Set();
+  let newCount=0, updatedCount=0;
+
+  newRecords.forEach(r=>{
+    seenWOs.add(r.wo);
+    const existing = db.records[r.wo];
+    const nowClosedStatus = isClosedStatus(r.status);
+    if(existing){
+      const statusChanged = existing.status !== r.status && r.status;
+      const wasClosed = existing.closed;
+      let closed, closedAt, closedBy, closedManually;
+      if(nowClosedStatus){
+        closed = true;
+        closedAt = (wasClosed && existing.closedAt) ? existing.closedAt : today;
+        closedBy = r.assignedTo || existing.closedBy || 'Unknown';
+        closedManually = false;
+      } else if(wasClosed && existing.closedManually){
+        closed = true; closedAt = existing.closedAt; closedBy = existing.closedBy; closedManually = true;
+      } else {
+        closed = false; closedAt = null; closedBy = null; closedManually = false;
+      }
+      const merged = Object.assign({}, existing, r, {
+        lastSeen: today, closed, closedAt, closedBy, closedManually
+      });
+      merged.history = existing.history.slice();
+      if(statusChanged){
+        merged.history.push({when:today, action:`Status changed: ${existing.status||'—'} → ${r.status||'—'}`});
+      }
+      if(nowClosedStatus && !wasClosed){
+        merged.history.push({when:today, action:`Closed — ${r.status} (closed by ${closedBy})`});
+      }
+      if(!nowClosedStatus && wasClosed && !existing.closedManually){
+        merged.history.push({when:today, action:'Reopened — status changed back in EAM'});
+      }
+      trimHistory(merged);
+      db.records[r.wo] = merged;
+      updatedCount++;
+    } else {
+      const closed = nowClosedStatus;
+      db.records[r.wo] = Object.assign({}, r, {
+        closed, closedAt: closed ? today : null, closedBy: closed ? (r.assignedTo || 'Unknown') : null,
+        closedManually:false, notes:'', plannedAssignees:[],
+        firstSeen:today, lastSeen:today,
+        history:[{when:today, action: closed ? `New — imported already ${r.status} (${sourceLabel})` : `New — imported (${sourceLabel})`}]
+      });
+      newCount++;
+    }
+  });
+
+  // find open records missing from this import (skipped for silent background merges,
+  // since a bundled seed refresh is a partial snapshot, not a full EAM export)
+  const missing = opts.silent ? [] : Object.values(db.records).filter(r=>!r.closed && !seenWOs.has(r.wo));
+
+  db.imports.push({id:cryptoId(), date:today, fileName:sourceLabel,
+    newCount, updatedCount, closedCandidates:missing.length, seedVersion:opts.seedVersion||null});
+  saveDb();
+  renderImportLog();
+  refresh();
+  if(!opts.silent) toast(`Imported ${newCount} new, updated ${updatedCount} existing.`);
+
+  if(missing.length){
+    pendingReconcile = missing;
+    openReconcileModal(missing);
+  }
+}
+
+function openReconcileModal(missing){
+  const list = document.getElementById('reconcileList');
+  list.innerHTML = missing.map(r=>`
+    <label class="row">
+      <input type="checkbox" checked data-wo="${escAttr(r.wo)}">
+      <span class="wo">${esc(r.wo)}</span>
+      <span class="d">${esc(r.equipDesc||r.equipment||'')} &mdash; ${esc(r.room||'')}</span>
+    </label>`).join('');
+  document.getElementById('reconcileOverlay').classList.add('show');
+}
+document.getElementById('reconcileConfirm').addEventListener('click', ()=>{
+  const checks = document.querySelectorAll('#reconcileList input[type=checkbox]');
+  const today = todayStr();
+  let count=0;
+  checks.forEach(c=>{
+    if(c.checked){
+      const wo = c.dataset.wo;
+      const rec = db.records[wo];
+      if(rec){
+        rec.closed = true; rec.closedAt = today; rec.closedManually=false;
+        rec.closedBy = rec.assignedTo || rec.closedBy || 'Unknown';
+        rec.history.push({when:today, action:`Closed — missing from latest import (closed by ${rec.closedBy})`});
+        trimHistory(rec);
+        count++;
+      }
+    }
+  });
+  saveDb(); refresh();
+  document.getElementById('reconcileOverlay').classList.remove('show');
+  toast(`Marked ${count} work order${count===1?'':'s'} as closed.`);
+});
+document.getElementById('reconcileSkip').addEventListener('click', ()=>{
+  document.getElementById('reconcileOverlay').classList.remove('show');
+});
+
+function renderImportLog(){
+  const el = document.getElementById('importLog');
+  el.innerHTML = db.imports.slice().reverse().map(im=>
+    `<div><span class="tag">${im.date}</span> — ${esc(im.fileName)} · +${im.newCount} new · ${im.updatedCount} updated${im.closedCandidates?` · ${im.closedCandidates} flagged`:''}</div>`
+  ).join('') || '<div>No imports yet.</div>';
+}
+
+// ---------- UI wiring: import ----------
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('fileInput');
+dropzone.addEventListener('click', ()=>fileInput.click());
+dropzone.addEventListener('dragover', e=>{e.preventDefault(); dropzone.classList.add('drag');});
+dropzone.addEventListener('dragleave', ()=>dropzone.classList.remove('drag'));
+dropzone.addEventListener('drop', e=>{
+  e.preventDefault(); dropzone.classList.remove('drag');
+  if(e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener('change', e=>{
+  if(e.target.files.length) handleFile(e.target.files[0]);
+  fileInput.value='';
+});
+function handleFile(file){
+  const name = file.name;
+  if(/\.(csv|tsv|txt)$/i.test(name)){
+    file.text().then(text=>runImport(parseDelimited(text), name));
+  } else {
+    if(typeof XLSX === 'undefined'){ toast('Excel parser failed to load — try CSV or paste instead.'); return; }
+    file.arrayBuffer().then(buf=>runImport(parseWorkbook(buf), name));
+  }
+}
+document.getElementById('importPasteBtn').addEventListener('click', ()=>{
+  const box = document.getElementById('pasteBox');
+  const text = box.value;
+  if(!text.trim()){ toast('Paste some rows first.'); return; }
+  runImport(parseDelimited(text), 'pasted data');
+  box.value='';
+});
+
+// ---------- export ----------
+document.getElementById('downloadJsonBtn').addEventListener('click', ()=>{
+  downloadBlob(JSON.stringify(db, null, 2), 'application/json', `workorders-backup-${todayStr()}.json`);
+});
+document.getElementById('downloadCsvBtn').addEventListener('click', ()=>{
+  const recs = Object.values(db.records);
+  const cols = FIELD_KEYS.concat(['building','closed','closedAt','closedBy','plannedAssignees','notes']);
+  const lines = [cols.join(',')];
+  recs.forEach(r=>{
+    lines.push(cols.map(c=>{
+      if(c==='plannedAssignees') return csvCell((r.plannedAssignees||[]).join('; '));
+      if(c==='building') return csvCell(buildingOf(r));
+      return csvCell(r[c]);
+    }).join(','));
+  });
+  downloadBlob(lines.join('\n'), 'text/csv', `workorders-${todayStr()}.csv`);
+});
+function csvCell(v){
+  if(v===undefined||v===null) v='';
+  v = String(v);
+  if(/[",\n]/.test(v)) v = '"'+v.replace(/"/g,'""')+'"';
+  return v;
+}
+function downloadBlob(content, type, filename){
+  const blob = new Blob([content], {type});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+document.getElementById('resetBtn').addEventListener('click', async ()=>{
+  if(!confirm('This clears every work order tracked in this browser. Back up first with the JSON export. Continue?')) return;
+  if(!confirm('Really sure? This cannot be undone.')) return;
+  try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+  db = {records:{}, imports:[]};
+  try{ await idbSet(STORAGE_KEY, db); }catch(e){ console.warn('Could not clear IndexedDB store', e); }
+  await loadDb();
+  renderImportLog();
+  populateFilterOptions();
+  refresh();
+  toast('All data cleared.');
+});
+
+// ---------- planner transfer (staff list + assignments only, portable between computers) ----------
+function plannerLog(msg){
+  const el = document.getElementById('plannerImportLog');
+  const line = document.createElement('div');
+  line.textContent = msg;
+  el.prepend(line);
+}
+document.getElementById('exportPlannerBtn').addEventListener('click', ()=>{
+  const assignments = {};
+  Object.values(db.records).forEach(r=>{
+    if((r.plannedAssignees||[]).length) assignments[r.wo] = r.plannedAssignees.slice();
+  });
+  const payload = {
+    type: 'wom-planner-export',
+    version: 1,
+    exportedAt: todayStr(),
+    staff: (db.staff||[]).slice(),
+    assignments
+  };
+  downloadBlob(JSON.stringify(payload, null, 2), 'application/json', `planner-data-${todayStr()}.json`);
+  plannerLog(`${todayStr()} — exported ${Object.keys(assignments).length} assignment(s) and ${payload.staff.length} staff.`);
+});
+document.getElementById('importPlannerBtn').addEventListener('click', ()=>{
+  document.getElementById('plannerFileInput').click();
+});
+document.getElementById('plannerFileInput').addEventListener('change', e=>{
+  const file = e.target.files[0];
+  e.target.value = '';
+  if(!file) return;
+  file.text().then(text=>{
+    let payload;
+    try{ payload = JSON.parse(text); }catch(err){ toast('That file is not valid JSON.'); return; }
+    if(!payload || payload.type !== 'wom-planner-export'){
+      toast("That doesn't look like a planner export file.");
+      return;
+    }
+    const today = todayStr();
+    if(!Array.isArray(db.staff)) db.staff = [];
+    let staffAdded = 0;
+    (payload.staff||[]).forEach(s=>{
+      if(!db.staff.includes(s)){ db.staff.push(s); staffAdded++; }
+    });
+    let matched = 0, skipped = 0;
+    Object.entries(payload.assignments||{}).forEach(([wo, assignees])=>{
+      const rec = db.records[wo];
+      if(!rec){ skipped++; return; }
+      rec.plannedAssignees = Array.isArray(assignees) ? assignees.slice() : [];
+      rec.history.push({when:today, action:`Planned team imported from planner transfer file: ${rec.plannedAssignees.join(', ')||'—'}`});
+      trimHistory(rec);
+      matched++;
+    });
+    saveDb();
+    populateFilterOptions();
+    refresh();
+    plannerLog(`${today} — imported from ${file.name}: ${matched} work order(s) updated, ${staffAdded} new staff added${skipped?`, ${skipped} skipped (not in this dataset)`:''}.`);
+    toast(`Planner data imported: ${matched} updated${skipped?`, ${skipped} skipped`:''}.`);
+  });
+});
+
+// ---------- filters ----------
+const searchInput = document.getElementById('searchInput');
+const statusFilter = document.getElementById('statusFilter');
+const tableMonthFilter = document.getElementById('tableMonthFilter');
+const rcFilter = document.getElementById('rcFilter');
+const rcExcludeFilter = document.getElementById('rcExcludeFilter');
+const buildingFilter = document.getElementById('buildingFilter');
+const contactFilter = document.getElementById('contactFilter');
+const closedByFilter = document.getElementById('closedByFilter');
+const plannedStaffFilter = document.getElementById('plannedStaffFilter');
+const overdueCheck = document.getElementById('overdueCheck');
+const closedCheck = document.getElementById('closedCheck');
+
+[searchInput].forEach(el=>el.addEventListener('input', ()=>{page=1; refresh();}));
+[statusFilter, tableMonthFilter, rcFilter, rcExcludeFilter, buildingFilter, contactFilter, plannedStaffFilter].forEach(el=>el.addEventListener('change', ()=>{page=1; refresh();}));
+closedByFilter.addEventListener('change', ()=>{
+  page=1;
+  if(closedByFilter.value){
+    closedCheck.checked = true;
+    document.getElementById('closedToggleWrap').classList.add('active');
+  }
+  refresh();
+});
+[overdueCheck, closedCheck].forEach(el=>el.addEventListener('change', ()=>{
+  page=1;
+  document.getElementById('overdueToggle').classList.toggle('active', overdueCheck.checked);
+  document.getElementById('closedToggleWrap').classList.toggle('active', closedCheck.checked);
+  refresh();
+}));
+
+function populateFilterOptions(){
+  const recs = Object.values(db.records);
+  fillSelect(statusFilter, uniqSorted(recs.map(r=>r.status)), 'All statuses');
+  fillSelect(rcFilter, uniqSorted(recs.map(r=>r.rcName)), 'All service lines');
+  fillSelect(rcExcludeFilter, uniqSorted(recs.map(r=>r.rcName)), 'Exclude service lines…');
+  populateBuildingFilter(recs);
+  fillSelect(contactFilter, uniqSorted(recs.map(r=>r.serviceContact)), 'All contacts');
+  fillSelect(closedByFilter, uniqSorted(recs.filter(r=>r.closed).map(r=>r.closedBy)), 'All closed by');
+  const monthKeys = [...new Set(recs.map(r=>monthKeyOf(r.schedStart)).filter(Boolean))].sort();
+  const curMonth = tableMonthFilter.value;
+  tableMonthFilter.innerHTML = '<option value="">All months</option>' +
+    monthKeys.map(k=>`<option value="${k}">${monthLabel(k)}</option>`).join('');
+  if(monthKeys.includes(curMonth)) tableMonthFilter.value = curMonth;
+
+  const staff = (db.staff||[]).slice().sort();
+  const curPS = plannedStaffFilter.value;
+  plannedStaffFilter.innerHTML = '<option value="">All planned staff</option><option value="__unassigned__">Unassigned</option>' +
+    staff.map(s=>`<option value="${escAttr(s)}">${esc(s)}</option>`).join('');
+  if(curPS==='__unassigned__' || staff.includes(curPS)) plannedStaffFilter.value = curPS;
+
+  const checksWrap = document.getElementById('bulkAssignChecks');
+  const prevChecked = new Set([...checksWrap.querySelectorAll('input:checked')].map(i=>i.value));
+  checksWrap.innerHTML = staff.map(s=>`<label><input type="checkbox" value="${escAttr(s)}" ${prevChecked.has(s)?'checked':''}>${esc(s)}</label>`).join('')
+    || '<span class="hint">Add staff above first.</span>';
+
+  renderStaffChips();
+}
+function renderStaffChips(){
+  const wrap = document.getElementById('staffChips');
+  const staff = (db.staff||[]).slice().sort();
+  wrap.innerHTML = staff.map(s=>`<span class="staff-chip">${esc(s)}<button type="button" data-remove-staff="${escAttr(s)}" title="Remove ${esc(s)}">&#10005;</button></span>`).join('')
+    || '<span class="hint">No staff added yet.</span>';
+  wrap.querySelectorAll('[data-remove-staff]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const name = btn.dataset.removeStaff;
+      if(!confirm(`Remove ${name} from the staff list? Work orders already planned to them keep that record — this only affects the picker.`)) return;
+      db.staff = (db.staff||[]).filter(s=>s!==name);
+      saveDb();
+      populateFilterOptions();
+      renderPlanner();
+    });
+  });
+}
+document.getElementById('addStaffBtn').addEventListener('click', ()=>{
+  const input = document.getElementById('newStaffInput');
+  const name = input.value.trim().toUpperCase();
+  if(!name) return;
+  if(!db.staff) db.staff = [];
+  if(!db.staff.includes(name)) db.staff.push(name);
+  saveDb();
+  input.value = '';
+  populateFilterOptions();
+  renderPlanner();
+});
+document.getElementById('newStaffInput').addEventListener('keydown', e=>{
+  if(e.key==='Enter'){ e.preventDefault(); document.getElementById('addStaffBtn').click(); }
+});
+document.getElementById('bulkAssignBtn').addEventListener('click', ()=>{
+  const staffChosen = [...document.querySelectorAll('#bulkAssignChecks input:checked')].map(i=>i.value);
+  if(!staffChosen.length){ toast('Check at least one staff member first.'); return; }
+  const filtered = getFiltered();
+  if(!filtered.length){ toast('No work orders match the current filters.'); return; }
+  const today = todayStr();
+  const teamLabel = staffChosen.slice().sort().join(', ');
+  filtered.forEach(r=>{
+    r.plannedAssignees = staffChosen.slice();
+    r.history.push({when:today, action:`Planned team set to ${teamLabel}`});
+    trimHistory(r);
+  });
+  saveDb();
+  populateFilterOptions();
+  refresh();
+  toast(`Set team (${teamLabel}) on ${filtered.length} work order${filtered.length===1?'':'s'}.`);
+});
+document.getElementById('bulkClearBtn').addEventListener('click', ()=>{
+  const filtered = getFiltered();
+  if(!filtered.length){ toast('No work orders match the current filters.'); return; }
+  if(!confirm(`Clear the planned team for ${filtered.length} filtered work order${filtered.length===1?'':'s'}?`)) return;
+  const today = todayStr();
+  filtered.forEach(r=>{
+    if((r.plannedAssignees||[]).length){
+      r.history.push({when:today, action:`Planned team cleared (was ${r.plannedAssignees.join(', ')})`});
+      r.plannedAssignees = [];
+      trimHistory(r);
+    }
+  });
+  saveDb();
+  populateFilterOptions();
+  refresh();
+  toast(`Cleared assignment for ${filtered.length} work order${filtered.length===1?'':'s'}.`);
+});
+function uniqSorted(arr){ return [...new Set(arr.filter(Boolean))].sort(); }
+function fillSelect(sel, values, placeholder){
+  const cur = sel.value;
+  sel.innerHTML = `<option value="">${placeholder}</option>` +
+    values.map(v=>`<option value="${escAttr(v)}">${esc(v)}</option>`).join('');
+  if(values.includes(cur)) sel.value = cur;
+}
+
+function populateBuildingFilter(recs){
+  const cur = buildingFilter.value;
+  const bySite = {};
+  recs.forEach(r=>{
+    const site = siteOf(r), building = buildingOf(r);
+    if(!bySite[site]) bySite[site] = new Set();
+    bySite[site].add(building);
+  });
+  const sites = Object.keys(bySite).sort();
+  let html = '<option value="">All buildings</option>';
+  sites.forEach(site=>{
+    const buildings = [...bySite[site]].sort();
+    html += `<optgroup label="${escAttr(siteLabel(site))}">`;
+    html += `<option value="SITE:${escAttr(site)}">${esc(siteLabel(site))} — all buildings</option>`;
+    buildings.forEach(b=>{
+      // indent nested building options for visual hierarchy under their site
+      html += `<option value="${escAttr(b)}">&nbsp;&nbsp;&nbsp;&nbsp;${esc(b)}</option>`;
+    });
+    html += '</optgroup>';
+  });
+  buildingFilter.innerHTML = html;
+  buildingFilter.value = cur;
+}
+
+function isOverdue(r){
+  if(r.closed || !r.schedStart) return false;
+  const d = parseISODateUTC(r.schedStart);
+  if(!d) return false;
+  const now = new Date();
+  const todayUTC = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  // Only overdue after the end of the month of the scheduled start date
+  const endOfMonth = new Date(Date.UTC(d.getFullYear(), d.getMonth() + 1, 0));
+  return todayUTC > endOfMonth;
+}
+
+// Shared by the table and the Scheduled Month Tracker, so both stay in sync
+// with whatever is set in the Filter panel (search, status, service line,
+// contact, closed by). Table-only concerns (show closed, overdue, month,
+// sort, paging) are applied on top of this in getFiltered().
+function buildingOf(r){
+  const loc = (r.location||'').trim();
+  if(!loc) return 'Unspecified';
+  const m = loc.match(/^([A-Z]+-BLD[A-Z0-9]*)/);
+  return m ? m[1] : loc;
+}
+function siteOf(r){
+  const b = buildingOf(r);
+  const m = b.match(/^([A-Z]+)-BLD/);
+  return m ? m[1] : b;
+}
+
+// Friendly names for known site codes — extend as more are learned.
+const SITE_NAMES = {
+  'CTCHC': 'Christchurch Hospital',
+  'CTHMT': 'Hillmorton Hospital',
+  'CTCHT': 'Chathams Hospital',
+  'CTRAN': 'Rangiora Hospital',
+  'CTASH': 'Ashburton Hospital',
+  'CTWAI': 'Waikari Hospital',
+  'CTPMH': 'The Princess Margaret Hospital',
+};
+function siteLabel(site){
+  return SITE_NAMES[site] ? `${site} — ${SITE_NAMES[site]}` : site;
+}
+
+function isAwaitingStatus(status){
+  return !!(status && status.toLowerCase().includes('await'));
+}
+
+// Most recent date something meaningful happened to this record's status —
+// a status change, a close, or a reopen. Falls back to firstSeen when the
+// record has been in its current status since we started tracking it (so
+// no "Status changed" entry was ever logged for it).
+function lastStatusChangeDate(r){
+  const relevant = (r.history||[]).filter(h=>h.action && (
+    h.action.startsWith('Status changed:') || h.action.startsWith('Closed') || h.action.startsWith('Reopened')
+  ));
+  if(relevant.length) return relevant[relevant.length-1].when;
+  return r.firstSeen || null;
+}
+function daysBetween(isoDateStr, untilDate){
+  const d = parseISODateUTC(isoDateStr);
+  if(!d) return null;
+  const until = untilDate || new Date();
+  const untilUTC = new Date(Date.UTC(until.getFullYear(), until.getMonth(), until.getDate()));
+  return Math.round((untilUTC - d) / 86400000);
+}
+
+function matchesFilters(r, opts={}){
+  const q = searchInput.value.trim().toLowerCase();
+  const st = statusFilter.value, rc = rcFilter.value, ct = contactFilter.value, cb = closedByFilter.value;
+  const ps = plannedStaffFilter.value;
+  const bl = buildingFilter.value;
+  const rcExclude = Array.from(rcExcludeFilter.selectedOptions).map(o => o.value);
+  if(!opts.skipStatus && st && r.status !== st) return false;
+  if(rc && r.rcName !== rc) return false;
+  if(rcExclude.length && rcExclude.includes(r.rcName)) return false;
+  if(ct && r.serviceContact !== ct) return false;
+  if(cb && r.closedBy !== cb) return false;
+  if(!opts.skipBuilding && bl){
+    if(bl.startsWith('SITE:')){
+      if(siteOf(r) !== bl.slice(5)) return false;
+    } else if(buildingOf(r) !== bl){
+      return false;
+    }
+  }
+  if(!opts.skipPlannedStaff && ps){
+    const list = r.plannedAssignees||[];
+    if(ps==='__unassigned__' ? list.length>0 : !list.includes(ps)) return false;
+  }
+  if(q){
+    const hay = [r.wo,r.equipDesc,r.equipment,r.room,r.description,r.location].join(' ').toLowerCase();
+    if(!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+function getFiltered(){
+  const mo = tableMonthFilter.value;
+  const overdueOnly = overdueCheck.checked, showClosed = closedCheck.checked;
+  let recs = Object.values(db.records).filter(matchesFilters);
+  recs = recs.filter(r=>{
+    if(!showClosed && r.closed) return false;
+    if(mo && monthKeyOf(r.schedStart) !== mo) return false;
+    if(overdueOnly && !isOverdue(r)) return false;
+    return true;
+  });
+  recs.sort((a,b)=>{
+    let av=a[sortKey]||'', bv=b[sortKey]||'';
+    if(sortKey==='schedStart'){
+      av = (parseISODateUTC(av)||new Date(0)).getTime();
+      bv = (parseISODateUTC(bv)||new Date(0)).getTime();
+    }
+    if(av<bv) return -1*sortDir;
+    if(av>bv) return 1*sortDir;
+    return 0;
+  });
+  return recs;
+}
+
+// ---------- table render ----------
+const tbody = document.getElementById('tbody');
+function statusPillClass(status){
+  if(!status) return 'released';
+  const s = status.toLowerCase();
+  if(s.includes('progress')) return 'progress';
+  if(s.includes('await')) return 'waiting';
+  return 'released';
+}
+function refresh(){
+  populateFilterOptions();
+  const filtered = getFiltered();
+  document.getElementById('resultCount').textContent = `— ${filtered.length} shown`;
+  const totalPages = Math.max(1, Math.ceil(filtered.length/PAGE_SIZE));
+  if(page>totalPages) page = totalPages;
+  const start = (page-1)*PAGE_SIZE;
+  const pageRows = filtered.slice(start, start+PAGE_SIZE);
+
+  document.getElementById('emptyState').style.display = filtered.length ? 'none' : 'block';
+  document.getElementById('woTable').style.display = filtered.length ? 'table' : 'none';
+
+  tbody.innerHTML = pageRows.map(r=>{
+    const overdue = isOverdue(r);
+    const pillClass = r.closed ? 'closed' : statusPillClass(r.status);
+    const label = r.closed ? (isClosedStatus(r.status) ? r.status : 'Closed') : (r.status || '—');
+    return `<tr class="${r.closed?'is-closed':''}" data-wo="${escAttr(r.wo)}">
+      <td class="wo" data-label="WO #">${esc(r.wo)}</td>
+      <td class="desc" data-label="Equipment">${esc(r.equipDesc||r.equipment||'—')}</td>
+      <td data-label="Location">${esc(r.room||r.location||'—')}</td>
+      <td data-label="Status"><span class="pill ${pillClass}"><span class="led"></span>${esc(label)}</span>${overdue?'<span class="pill overdue-flag">OVERDUE</span>':''}</td>
+      <td data-label="Service Line">${esc(r.rcName||'—')}</td>
+      <td data-label="Contact">${esc(r.serviceContact||'—')}</td>
+      <td data-label="Closed By">${esc(r.closedBy||'—')}</td>
+      <td data-label="Sched. Start">${esc(r.schedStart||'—')}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('pagerInfo').textContent = filtered.length
+    ? `Page ${page} of ${totalPages} · ${start+1}–${Math.min(start+PAGE_SIZE, filtered.length)} of ${filtered.length}`
+    : '';
+  document.getElementById('prevPage').disabled = page<=1;
+  document.getElementById('nextPage').disabled = page>=totalPages;
+
+  computeVitals();
+  renderMonthPanel();
+  document.getElementById('bulkAssignCount').textContent = filtered.length;
+  renderPlanner();
+  renderBuildingView();
+  renderAwaitingView();
+  renderDashboard();
+
+  // Reapply column visibility after table render
+  if (FEATURES.columns) applyColumnVisibility(
+    JSON.parse(localStorage.getItem('wom_column_visibility') || '{}')
+  );
+}
+tbody.addEventListener('click', e=>{
+  const tr = e.target.closest('tr');
+  if(!tr) return;
+  openDrawer(tr.dataset.wo);
+});
+document.getElementById('prevPage').addEventListener('click', ()=>{ if(page>1){page--; refresh();} });
+document.getElementById('nextPage').addEventListener('click', ()=>{ page++; refresh(); });
+
+document.querySelectorAll('#woTable thead th').forEach(th=>{
+  th.addEventListener('click', ()=>{
+    const key = th.dataset.key;
+    if(sortKey===key) sortDir*=-1; else { sortKey=key; sortDir=1; }
+    document.querySelectorAll('#woTable thead th').forEach(t=>t.classList.remove('sorted'));
+    th.classList.add('sorted');
+    refresh();
+  });
+});
+
+function computeVitals(){
+  const recs = Object.values(db.records);
+  const open = recs.filter(r=>!r.closed);
+  const openCount = open.length;
+  const overdueCount = open.filter(isOverdue).length;
+  const waitingCount = open.filter(r=>isAwaitingStatus(r.status)).length;
+  const closedCount = recs.filter(r=>r.closed).length;
+  document.getElementById('vitalOpen').textContent = openCount;
+  document.getElementById('vitalOverdue').textContent = overdueCount;
+  document.getElementById('vitalWaiting').textContent = waitingCount;
+  document.getElementById('vitalClosed').textContent = closedCount;
+  document.getElementById('sidebarVitalOpen').textContent = openCount;
+  document.getElementById('sidebarVitalOverdue').textContent = overdueCount;
+  document.getElementById('sidebarVitalWaiting').textContent = waitingCount;
+  document.getElementById('sidebarVitalClosed').textContent = closedCount;
+}
+
+// ---------- sidebar nav / views ----------
+const VIEWS = ['dashboard','workorders','monthtracker','bylocation','awaitingparts','staffplanning','importdata'];
+const FILTER_VISIBLE_VIEWS = ['workorders','monthtracker','bylocation','awaitingparts','staffplanning'];
+
+function setView(view){
+  if(!VIEWS.includes(view)) view = 'dashboard';
+  VIEWS.forEach(v=>{
+    const el = document.querySelector(`[data-view-panel="${v}"]`);
+    if(el) el.style.display = (v===view) ? '' : 'none';
+  });
+  document.getElementById('filterBarWrap').style.display = FILTER_VISIBLE_VIEWS.includes(view) ? '' : 'none';
+  document.querySelectorAll('.nav-item').forEach(btn=>{
+    btn.classList.toggle('active', btn.dataset.view===view);
+  });
+  try{ localStorage.setItem('wom_active_view', view); }catch(e){}
+  if(view==='dashboard') renderDashboard();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.nav-item').forEach(btn=>{
+  btn.addEventListener('click', ()=>setView(btn.dataset.view));
+});
+
+function renderDashboard(){
+  const grid = document.getElementById('attnGrid');
+  const recs = Object.values(db.records);
+  const open = recs.filter(r=>!r.closed);
+  const overdueCount = open.filter(isOverdue).length;
+  const awaitingCount = open.filter(r=>isAwaitingStatus(r.status)).length;
+  const unassignedCount = open.filter(r=>!(r.plannedAssignees||[]).length).length;
+  const lastImport = (db.imports||[]).slice().reverse().find(im=>!im.seedVersion) || (db.imports||[])[db.imports.length-1];
+
+  const rows = [];
+  rows.push({
+    label: overdueCount ? `${overdueCount} overdue work order${overdueCount===1?'':'s'}` : 'Nothing overdue',
+    tone: overdueCount ? 'overdue' : 'open',
+    action: overdueCount ? 'View overdue →' : null,
+    onClick: ()=>{ setView('workorders'); overdueCheck.checked = true; document.getElementById('overdueToggle').classList.add('active'); page=1; refresh(); }
+  });
+  rows.push({
+    label: awaitingCount ? `${awaitingCount} work order${awaitingCount===1?'':'s'} awaiting parts or a customer` : 'Nothing awaiting parts or a customer',
+    tone: awaitingCount ? 'waiting' : 'open',
+    action: awaitingCount ? 'View awaiting →' : null,
+    onClick: ()=>{ setView('awaitingparts'); }
+  });
+  rows.push({
+    label: unassignedCount ? `${unassignedCount} open work order${unassignedCount===1?'':'s'} with no planned staff` : 'Everything open has planned staff',
+    tone: unassignedCount ? 'waiting' : 'open',
+    action: unassignedCount ? 'View in planner →' : null,
+    onClick: ()=>{ setView('staffplanning'); plannedStaffFilter.value = '__unassigned__'; page=1; refresh(); }
+  });
+  rows.push({
+    label: lastImport ? `Last import: ${lastImport.date} — ${lastImport.fileName} (+${lastImport.newCount} new, ${lastImport.updatedCount} updated)` : 'No imports yet',
+    tone: 'closed',
+    action: 'Go to Import & Data →',
+    onClick: ()=>{ setView('importdata'); }
+  });
+
+  grid.innerHTML = rows.map((r,i)=>`
+    <div class="attn-row">
+      <span class="attn-dot ${r.tone}"></span>
+      <span class="attn-text">${esc(r.label)}</span>
+      ${r.action ? `<button class="btn" data-attn="${i}">${esc(r.action)}</button>` : ''}
+    </div>
+  `).join('');
+  rows.forEach((r,i)=>{
+    const btn = grid.querySelector(`[data-attn="${i}"]`);
+    if(btn) btn.addEventListener('click', r.onClick);
+  });
+}
+
+
+const drawerOverlay = document.getElementById('drawerOverlay');
+const drawer = document.getElementById('drawer');
+function openDrawer(wo){
+  const r = db.records[wo];
+  if(!r) return;
+  const fieldsShown = [
+    ['Work Order', r.wo],['Status', r.closed ? (isClosedStatus(r.status)?r.status:'Closed') : (r.status||'—')],
+    ['Equipment Desc.', r.equipDesc],['Equipment ID', r.equipment],
+    ['Room / Location', r.room || r.location],['Assigned To', r.assignedTo],
+    ['Model', r.model],['Serial #', r.serial],
+    ['Service Contact', r.serviceContact],['RC Code', r.rcCode],
+    ['Service Line', r.rcName],['IPM Schedule', r.ipmSchedule],
+    ['Sched. Start', r.schedStart],['Elect. Class', r.elecClass],
+    ['H&S Impact', r.hs],['OEM Site ID', r.oem],
+  ];
+  if(r.closed){
+    fieldsShown.splice(2, 0, ['Closed By', r.closedBy], ['Closed On', r.closedAt]);
+  }
+  drawer.innerHTML = `
+    <button class="close" data-close>&#10005;</button>
+    <h3>${esc(r.wo)}</h3>
+    <div class="sub">${esc(r.description||r.equipDesc||'')}</div>
+    <div class="btn-row">
+      ${r.closed
+        ? `<button class="btn primary" id="reopenBtn">Reopen</button>`
+        : `<button class="btn primary" id="closeBtn">Mark Closed</button>`}
+    </div>
+    <div class="field-grid" style="margin-top:16px;">
+      ${fieldsShown.map(([l,v])=>`<div class="field"><label>${esc(l)}</label><div class="v">${esc(v||'—')}</div></div>`).join('')}
+    </div>
+    <div class="field">
+      <label>Planned Staff <span class="hint" style="font-family:var(--sans);text-transform:none;letter-spacing:0;">(check all that apply)</span></label>
+      <div class="staff-check-group" id="drawerStaffChecks">
+        ${(db.staff||[]).slice().sort().map(s=>`<label><input type="checkbox" value="${escAttr(s)}" ${(r.plannedAssignees||[]).includes(s)?'checked':''}>${esc(s)}</label>`).join('') || '<span class="hint">No staff added yet.</span>'}
+      </div>
+    </div>
+    <div class="field">
+      <label>Notes</label>
+      <textarea id="notesBox" placeholder="Add a note about this work order&hellip;">${esc(r.notes||'')}</textarea>
+    </div>
+    <div class="history">
+      ${(r.history||[]).slice().reverse().map(h=>`<div class="ev"><span class="when">${esc(h.when)}</span> — ${esc(h.action)}</div>`).join('') || '<div class="ev">No history yet.</div>'}
+    </div>
+  `;
+  drawerOverlay.classList.add('show');
+  drawer.querySelector('[data-close]').addEventListener('click', closeDrawer);
+  const notesBox = drawer.querySelector('#notesBox');
+  notesBox.addEventListener('change', ()=>{ r.notes = notesBox.value; saveDb(); });
+  drawer.querySelectorAll('#drawerStaffChecks input[type=checkbox]').forEach(cb=>{
+    cb.addEventListener('change', ()=>{
+      const checked = [...drawer.querySelectorAll('#drawerStaffChecks input:checked')].map(i=>i.value);
+      r.plannedAssignees = checked;
+      r.history.push({when:todayStr(), action: checked.length ? `Planned team set to ${checked.join(', ')}` : 'Planned team cleared'});
+      trimHistory(r);
+      saveDb(); refresh();
+    });
+  });
+  const closeBtn = drawer.querySelector('#closeBtn');
+  if(closeBtn) closeBtn.addEventListener('click', ()=>{
+    const who = prompt('Who closed this work order?', r.assignedTo || '');
+    if(who === null) return;
+    r.closed = true; r.closedAt = todayStr(); r.closedManually = true;
+    r.closedBy = who.trim() || 'Unknown';
+    r.history.push({when:todayStr(), action:`Closed manually (closed by ${r.closedBy})`});
+    trimHistory(r);
+    saveDb(); refresh(); openDrawer(wo);
+    toast('Marked closed.');
+  });
+  const reopenBtn = drawer.querySelector('#reopenBtn');
+  if(reopenBtn) reopenBtn.addEventListener('click', ()=>{
+    r.closed = false; r.closedAt = null; r.closedManually = false; r.closedBy = null;
+    r.history.push({when:todayStr(), action:'Reopened manually'});
+    trimHistory(r);
+    saveDb(); refresh(); openDrawer(wo);
+    toast('Reopened.');
+  });
+}
+function closeDrawer(){ drawerOverlay.classList.remove('show'); }
+drawerOverlay.addEventListener('click', e=>{ if(e.target===drawerOverlay) closeDrawer(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeDrawer(); document.getElementById('reconcileOverlay').classList.remove('show'); } });
+
+// ---------- misc ----------
+function esc(s){ return String(s===undefined||s===null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function escAttr(s){ return esc(s); }
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+// ---------- scheduled month tracker ----------
+function monthKeyOf(dateStr){
+  const d = parseISODateUTC(dateStr);
+  if(!d) return null;
+  return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth()+1)}`; // YYYY-MM
+}
+function monthLabel(key){
+  const [y,m] = key.split('-').map(Number);
+  return new Date(Date.UTC(y, m-1, 1)).toLocaleDateString(undefined, {month:'long', year:'numeric', timeZone:'UTC'});
+}
+
+function renderMonthPanel(){
+  const key = tableMonthFilter.value;
+  const cohortWrap = document.getElementById('cohortChartWrap');
+  if(!key){
+    cohortWrap.innerHTML = '<div class="chart-empty">Pick a month in the Filter panel above to see its burndown.</div>';
+    document.getElementById('monthTotal').textContent = '0';
+    document.getElementById('monthClosed').textContent = '0';
+    document.getElementById('monthOpen').textContent = '0';
+    document.getElementById('monthPct').textContent = '0%';
+    renderOverviewChart();
+    return;
+  }
+  let recs = Object.values(db.records).filter(matchesFilters).filter(r=>monthKeyOf(r.schedStart)===key);
+  const total = recs.length;
+  const closedRecs = recs.filter(r=>r.closed && r.closedAt);
+  const closed = closedRecs.length;
+  const open = total - closed;
+  document.getElementById('monthTotal').textContent = total;
+  document.getElementById('monthClosed').textContent = closed;
+  document.getElementById('monthOpen').textContent = open;
+  document.getElementById('monthPct').textContent = total ? Math.round(closed/total*100)+'%' : '0%';
+
+  // build cumulative closures per day, from the 1st of the month to today (or later, if closures happened after month end)
+  const [y,m] = key.split('-').map(Number);
+  const start = new Date(Date.UTC(y, m-1, 1));
+  const now = new Date();
+  const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  let end = today;
+  closedRecs.forEach(r=>{ const d = parseISODateUTC(r.closedAt); if(d && d>end) end = d; });
+  if(end<start) end = start;
+
+  const days = [];
+  for(let d=new Date(start); d<=end; d.setUTCDate(d.getUTCDate()+1)){
+    days.push(new Date(d));
+  }
+  const closedSorted = closedRecs.map(r=>parseISODateUTC(r.closedAt)).filter(Boolean).sort((a,b)=>a-b);
+  let ci = 0, running = 0;
+  const series = days.map(day=>{
+    while(ci<closedSorted.length && closedSorted[ci] <= day){ running++; ci++; }
+    return running;
+  });
+
+  cohortWrap.innerHTML = buildCohortSvg(days, series, total);
+  renderOverviewChart();
+}
+
+function buildCohortSvg(days, series, total){
+  if(!days.length) return '<div class="chart-empty">Nothing to show yet.</div>';
+  const W = 900, H = 200, padL = 34, padR = 10, padT = 14, padB = 24;
+  const innerW = W-padL-padR, innerH = H-padT-padB;
+  const maxY = Math.max(total, ...series, 1);
+  const x = i => padL + (days.length<=1 ? 0 : (i/(days.length-1))*innerW);
+  const y = v => padT + innerH - (v/maxY)*innerH;
+
+  const linePts = series.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const areaPts = `${padL},${(padT+innerH).toFixed(1)} ${linePts} ${x(days.length-1).toFixed(1)},${(padT+innerH).toFixed(1)}`;
+  const totalY = y(total).toFixed(1);
+
+  // sparse day labels: first, middle-ish, last (max ~6 ticks)
+  const tickCount = Math.min(6, days.length);
+  const tickIdxs = new Set();
+  for(let i=0;i<tickCount;i++) tickIdxs.add(Math.round(i*(days.length-1)/Math.max(1,tickCount-1)));
+  const ticks = [...tickIdxs].map(i=>{
+    const label = days[i].toLocaleDateString(undefined,{month:'short',day:'numeric',timeZone:'UTC'});
+    return `<text class="chart-axis-label" x="${x(i).toFixed(1)}" y="${H-6}" text-anchor="middle">${label}</text>`;
+  }).join('');
+
+  const points = series.map((v,i)=>`<circle class="chart-point" cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.2"><title>${days[i].toLocaleDateString(undefined,{timeZone:'UTC'})}: ${v} closed</title></circle>`).join('');
+
+  return `
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+innerH}" stroke="#2c363c" stroke-width="1"/>
+      <line x1="${padL}" y1="${padT+innerH}" x2="${W-padR}" y2="${padT+innerH}" stroke="#2c363c" stroke-width="1"/>
+      <text class="chart-axis-label" x="${padL-6}" y="${padT+4}" text-anchor="end">${total}</text>
+      <text class="chart-axis-label" x="${padL-6}" y="${padT+innerH}" text-anchor="end">0</text>
+      <line class="chart-total-line" x1="${padL}" y1="${totalY}" x2="${W-padR}" y2="${totalY}"/>
+      <polygon class="chart-closed-area" points="${areaPts}"/>
+      <polyline class="chart-closed-line" points="${linePts}"/>
+      ${points}
+      ${ticks}
+    </svg>
+    <div class="chart-legend">
+      <span><i style="background:var(--trace)"></i>Cumulative closed</span>
+      <span><i style="background:var(--amber);border-top:1px dashed var(--amber);height:0;"></i>Total scheduled</span>
+    </div>`;
+}
+
+function renderOverviewChart(){
+  const wrap = document.getElementById('overviewChartWrap');
+  let recs = Object.values(db.records).filter(matchesFilters);
+  const byMonth = {};
+  recs.forEach(r=>{
+    const k = monthKeyOf(r.schedStart);
+    if(!k) return;
+    byMonth[k] = byMonth[k] || {total:0, closed:0};
+    byMonth[k].total++;
+    if(r.closed) byMonth[k].closed++;
+  });
+  const keys = Object.keys(byMonth).sort();
+  if(!keys.length){ wrap.innerHTML = '<div class="chart-empty">No scheduled dates yet.</div>'; return; }
+  const maxTotal = Math.max(...keys.map(k=>byMonth[k].total), 1);
+  wrap.innerHTML = `<div class="bar-chart-row">${keys.map(k=>{
+    const d = byMonth[k];
+    const closedPct = (d.closed/maxTotal*100).toFixed(1);
+    const openPct = ((d.total-d.closed)/maxTotal*100).toFixed(1);
+    const short = new Date(k+'-01').toLocaleDateString(undefined,{month:'short',year:'2-digit',timeZone:'UTC'});
+    return `<div class="bar-col">
+      <div class="bar-count">${d.total}</div>
+      <div class="bar-stack">
+        <div class="bar-seg open" style="height:${openPct}%"></div>
+        <div class="bar-seg closed" style="height:${closedPct}%"></div>
+      </div>
+      <div class="bar-label">${short}</div>
+    </div>`;
+  }).join('')}</div>
+  <div class="chart-legend"><span><i style="background:var(--trace)"></i>Closed</span><span><i style="background:#33424a"></i>Open</span></div>`;
+}
+
+// ---------- by location (site + building) ----------
+let buildingSortKey = 'total', buildingSortDir = -1;
+let expandedSites = new Set();
+
+function buildingScopedRecords(){
+  const mo = tableMonthFilter.value;
+  const overdueOnly = overdueCheck.checked, showClosed = closedCheck.checked;
+  let recs = Object.values(db.records).filter(r=>matchesFilters(r, {skipBuilding:true}));
+  recs = recs.filter(r=>{
+    if(!showClosed && r.closed) return false;
+    if(mo && monthKeyOf(r.schedStart) !== mo) return false;
+    if(overdueOnly && !isOverdue(r)) return false;
+    return true;
+  });
+  return recs;
+}
+
+function renderBuildingView(){
+  const tbody = document.getElementById('buildingTbody');
+  const chartWrap = document.getElementById('buildingChartWrap');
+  const titleEl = document.getElementById('buildingBreakdownTitle');
+  const recs = buildingScopedRecords();
+  const filterVal = buildingFilter.value;
+  const selectedSite = filterVal.startsWith('SITE:') ? filterVal.slice(5) : null;
+  const selectedBuilding = filterVal && !filterVal.startsWith('SITE:') ? filterVal : null;
+
+  if(!recs.length){
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--ink-faint);padding:24px;">No work orders match the current filters.</td></tr>';
+    chartWrap.innerHTML = '<div class="chart-empty">No work orders match the current filters yet.</div>';
+    titleEl.textContent = '— pick a site or building above to break it down';
+    return;
+  }
+
+  // group into site -> building -> stats, two levels deep
+  const bySite = {};
+  recs.forEach(r=>{
+    const site = siteOf(r), building = buildingOf(r);
+    if(!bySite[site]) bySite[site] = {total:0, open:0, overdue:0, closed:0, lines:{}, buildings:{}};
+    const sg = bySite[site];
+    sg.total++; if(r.closed) sg.closed++; else sg.open++; if(isOverdue(r)) sg.overdue++;
+    const line = r.rcName || 'Unspecified';
+    sg.lines[line] = (sg.lines[line]||0)+1;
+    if(!sg.buildings[building]) sg.buildings[building] = {total:0, open:0, overdue:0, closed:0, lines:{}};
+    const bg = sg.buildings[building];
+    bg.total++; if(r.closed) bg.closed++; else bg.open++; if(isOverdue(r)) bg.overdue++;
+    bg.lines[line] = (bg.lines[line]||0)+1;
+  });
+
+  const topLineOf = lines => { const top = Object.entries(lines).sort((a,b)=>b[1]-a[1])[0]; return top ? `${top[0]} (${top[1]})` : '—'; };
+
+  const siteRows = Object.entries(bySite).map(([site,sg])=>({site, ...sg, topLine: topLineOf(sg.lines)}));
+  siteRows.sort((a,b)=>b.total - a.total); // sites always ordered by size, largest first
+
+  let html = '';
+  siteRows.forEach(sr=>{
+    const isExpanded = expandedSites.has(sr.site);
+    const isActiveSite = selectedSite === sr.site;
+    html += `<tr class="site-row ${isActiveSite?'is-active-building':''}" data-site="${escAttr(sr.site)}">
+      <td class="wo"><span class="expand-arrow">${isExpanded?'▾':'▸'}</span>${esc(siteLabel(sr.site))}</td>
+      <td class="num-cell">${sr.total}</td>
+      <td class="num-cell">${sr.open}</td>
+      <td class="num-cell">${sr.overdue}</td>
+      <td class="num-cell">${sr.closed}</td>
+      <td>${esc(sr.topLine)}</td>
+    </tr>`;
+    if(isExpanded){
+      let buildingRows = Object.entries(sr.buildings).map(([b,bg])=>({building:b, ...bg, topLine: topLineOf(bg.lines)}));
+      buildingRows.sort((a,b)=>{
+        const av=a[buildingSortKey], bv=b[buildingSortKey];
+        if(av<bv) return -1*buildingSortDir;
+        if(av>bv) return 1*buildingSortDir;
+        return 0;
+      });
+      buildingRows.forEach(row=>{
+        html += `<tr class="building-row ${selectedBuilding===row.building?'is-active-building':''}" data-building="${escAttr(row.building)}">
+          <td class="wo building-cell">${esc(row.building)}</td>
+          <td class="num-cell">${row.total}</td>
+          <td class="num-cell">${row.open}</td>
+          <td class="num-cell">${row.overdue}</td>
+          <td class="num-cell">${row.closed}</td>
+          <td>${esc(row.topLine)}</td>
+        </tr>`;
+      });
+    }
+  });
+  tbody.innerHTML = html;
+
+  tbody.querySelectorAll('tr.site-row').forEach(tr=>{
+    tr.addEventListener('click', ()=>{
+      const site = tr.dataset.site;
+      if(expandedSites.has(site)) expandedSites.delete(site); else expandedSites.add(site);
+      renderBuildingView();
+    });
+  });
+  tbody.querySelectorAll('tr.building-row').forEach(tr=>{
+    tr.addEventListener('click', e=>{
+      e.stopPropagation();
+      const b = tr.dataset.building;
+      buildingFilter.value = (buildingFilter.value === b) ? '' : b;
+      page = 1;
+      refresh();
+    });
+  });
+
+  let scopeRecs = recs;
+  let scopeLabel = `across all buildings currently in scope`;
+  if(selectedBuilding){
+    scopeRecs = recs.filter(r=>buildingOf(r)===selectedBuilding);
+    scopeLabel = `in ${selectedBuilding} — click its row again, or clear the filter, to unfocus`;
+  } else if(selectedSite){
+    scopeRecs = recs.filter(r=>siteOf(r)===selectedSite);
+    scopeLabel = `across every building in ${siteLabel(selectedSite)} — pick "${siteLabel(selectedSite)} — all buildings" again, or clear the filter, to unfocus`;
+  }
+  titleEl.textContent = `— ${scopeLabel} (${scopeRecs.length} work order${scopeRecs.length===1?'':'s'})`;
+
+  const lineCounts = {};
+  scopeRecs.forEach(r=>{ const l = r.rcName||'Unspecified'; lineCounts[l] = (lineCounts[l]||0)+1; });
+  const sortedLines = Object.entries(lineCounts).sort((a,b)=>b[1]-a[1]);
+  const topLines = sortedLines.slice(0,12);
+  const maxCount = Math.max(...topLines.map(e=>e[1]), 1);
+  chartWrap.innerHTML = topLines.length ? `<div class="bar-chart-row">${topLines.map(([line,count])=>{
+    const pct = (count/maxCount*100).toFixed(1);
+    return `<div class="bar-col">
+      <div class="bar-count">${count}</div>
+      <div class="bar-stack"><div class="bar-seg closed" style="height:${pct}%"></div></div>
+      <div class="bar-label">${esc(line)}</div>
+    </div>`;
+  }).join('')}</div>` : '<div class="chart-empty">No service lines to show.</div>';
+}
+document.querySelectorAll('#buildingTable thead th').forEach(th=>{
+  th.addEventListener('click', ()=>{
+    const key = th.dataset.bkey;
+    if(key==='building' || key==='topLine'){
+      if(buildingSortKey===key) buildingSortDir*=-1; else { buildingSortKey=key; buildingSortDir=1; }
+    } else {
+      if(buildingSortKey===key) buildingSortDir*=-1; else { buildingSortKey=key; buildingSortDir=-1; }
+    }
+    document.querySelectorAll('#buildingTable thead th').forEach(t=>t.classList.remove('sorted'));
+    th.classList.add('sorted');
+    renderBuildingView();
+  });
+});
+
+// ---------- awaiting parts / awaiting customer ----------
+let awaitingSortKey = 'daysWaiting', awaitingSortDir = -1;
+
+function awaitingScopedRecords(){
+  return Object.values(db.records).filter(r=>!r.closed && isAwaitingStatus(r.status) && matchesFilters(r, {skipStatus:true}));
+}
+
+function renderAwaitingView(){
+  const vitalsWrap = document.getElementById('awaitingVitals');
+  const tbody = document.getElementById('awaitingTbody');
+  const table = document.getElementById('awaitingTable');
+  const emptyState = document.getElementById('awaitingEmptyState');
+  const recs = awaitingScopedRecords();
+
+  const partsCount = recs.filter(r=>r.status.toLowerCase().includes('parts')).length;
+  const customerCount = recs.filter(r=>r.status.toLowerCase().includes('customer')).length;
+  const today = new Date();
+  const rows = recs.map(r=>{
+    const lastChange = lastStatusChangeDate(r);
+    return {
+      rec: r,
+      wo: r.wo, equipDesc: r.equipDesc||r.equipment||'—', room: r.room||r.location||'—',
+      status: r.status||'—', rcName: r.rcName||'—', serviceContact: r.serviceContact||'—',
+      lastChange: lastChange||'—',
+      daysWaiting: lastChange ? (daysBetween(lastChange, today) ?? -1) : -1
+    };
+  });
+
+  const oldestDays = rows.length ? Math.max(...rows.map(r=>r.daysWaiting)) : 0;
+  vitalsWrap.innerHTML = `
+    <div class="vital waiting"><div class="label">Total Waiting</div><div class="num">${recs.length}</div></div>
+    <div class="vital waiting"><div class="label">Awaiting Parts</div><div class="num">${partsCount}</div></div>
+    <div class="vital overdue"><div class="label">Awaiting Customer</div><div class="num">${customerCount}</div></div>
+    <div class="vital overdue"><div class="label">Longest Wait</div><div class="num">${oldestDays<0?'—':oldestDays+'d'}</div></div>
+  `;
+
+  if(!rows.length){
+    table.style.display = 'none';
+    emptyState.style.display = 'block';
+    return;
+  }
+  table.style.display = 'table';
+  emptyState.style.display = 'none';
+
+  rows.sort((a,b)=>{
+    let av=a[awaitingSortKey], bv=b[awaitingSortKey];
+    if(awaitingSortKey==='lastChange'){
+      av=(parseISODateUTC(a.lastChange)||new Date(0)).getTime();
+      bv=(parseISODateUTC(b.lastChange)||new Date(0)).getTime();
+    }
+    if(av<bv) return -1*awaitingSortDir;
+    if(av>bv) return 1*awaitingSortDir;
+    return 0;
+  });
+
+  tbody.innerHTML = rows.map(row=>`
+    <tr data-wo="${escAttr(row.wo)}">
+      <td class="wo" data-label="WO #">${esc(row.wo)}</td>
+      <td class="desc" data-label="Equipment">${esc(row.equipDesc)}</td>
+      <td data-label="Location">${esc(row.room)}</td>
+      <td data-label="Status"><span class="pill waiting"><span class="led"></span>${esc(row.status)}</span></td>
+      <td data-label="Service Line">${esc(row.rcName)}</td>
+      <td data-label="Contact">${esc(row.serviceContact)}</td>
+      <td data-label="Last Status Change">${esc(row.lastChange)}</td>
+      <td data-label="Days Waiting" class="num-cell">${row.daysWaiting<0?'—':row.daysWaiting}</td>
+    </tr>
+  `).join('');
+  tbody.querySelectorAll('tr[data-wo]').forEach(tr=>{
+    tr.addEventListener('click', ()=>openDrawer(tr.dataset.wo));
+  });
+}
+document.querySelectorAll('#awaitingTable thead th').forEach(th=>{
+  th.addEventListener('click', ()=>{
+    const key = th.dataset.akey;
+    if(awaitingSortKey===key) awaitingSortDir*=-1; else { awaitingSortKey=key; awaitingSortDir = (key==='daysWaiting'||key==='lastChange') ? -1 : 1; }
+    document.querySelectorAll('#awaitingTable thead th').forEach(t=>t.classList.remove('sorted'));
+    th.classList.add('sorted');
+    renderAwaitingView();
+  });
+});
+
+// ---------- staff & planning ----------
+function renderPlanner(){
+  const vitalsWrap = document.getElementById('plannerVitals');
+  const chartWrap = document.getElementById('plannerChartWrap');
+  const tableEl = document.getElementById('plannerTable');
+  const staffList = (db.staff||[]).slice().sort();
+
+  // Everything the filter bar is set to, EXCEPT the planned-staff filter itself
+  // (that's the dimension being broken down here). DOES respect Show Closed:
+  // completed work orders were never planned in the first place, so counting
+  // them as "Unassigned" here inflated that number against what a supervisor
+  // actually needs to allocate. Default (Show Closed off) = planner only
+  // covers open work; ticking Show Closed brings closed ones back in too.
+  const mo = tableMonthFilter.value;
+  let recs = Object.values(db.records).filter(r=>matchesFilters(r, {skipPlannedStaff:true}));
+  if(!closedCheck.checked) recs = recs.filter(r=>!r.closed);
+  if(mo) recs = recs.filter(r=>monthKeyOf(r.schedStart)===mo);
+
+  const unassignedCount = recs.filter(r=>!(r.plannedAssignees||[]).length).length;
+
+  if(!recs.length){
+    vitalsWrap.innerHTML = '';
+    chartWrap.innerHTML = '<div class="chart-empty">No work orders match the current filters yet.</div>';
+    tableEl.innerHTML = '';
+    return;
+  }
+
+  // A work order's workload is split evenly across everyone planned on it —
+  // e.g. 75 work orders shared by 3 people credits 25 each, not 75 each — so
+  // that a staff member's total is their actual share of the work, and the
+  // numbers across staff add back up to the true in-scope count instead of
+  // multiplying out every time a job is shared.
+  const activeStaffCount = new Set(recs.flatMap(r=>r.plannedAssignees||[])).size;
+  vitalsWrap.innerHTML = `
+    <div class="vital open"><div class="label">In Scope</div><div class="num">${recs.length}</div></div>
+    <div class="vital waiting clickable" role="button" tabindex="0" data-action="show-unassigned"><div class="label">Unassigned</div><div class="num">${unassignedCount}</div></div>
+    <div class="vital closed"><div class="label">Staff With Work</div><div class="num">${activeStaffCount}</div></div>
+  `;
+
+  const unassignedTile = vitalsWrap.querySelector('[data-action="show-unassigned"]');
+  if(unassignedTile){
+    const goToUnassignedWork = ()=>{
+      setView('workorders');
+      plannedStaffFilter.value = '__unassigned__';
+      page = 1;
+      refresh();
+    };
+    unassignedTile.addEventListener('click', goToUnassignedWork);
+    unassignedTile.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); goToUnassignedWork(); } });
+  }
+
+  // fmtCredit: whole numbers show plain, split/fractional credit shows 1 decimal place
+  function fmtCredit(n){
+    return (Math.abs(n - Math.round(n)) < 0.05) ? String(Math.round(n)) : n.toFixed(1);
+  }
+
+  // Bar chart: total (fractional-share) workload per staff (+ Unassigned), for quick comparison
+  const perStaff = {};
+  staffList.forEach(s=>perStaff[s]=0);
+  recs.forEach(r=>{
+    const assignees = r.plannedAssignees||[];
+    if(!assignees.length) return; // counted in unassignedCount instead
+    const share = 1/assignees.length;
+    assignees.forEach(s=>{ perStaff[s] = (perStaff[s]||0)+share; });
+  });
+  const barKeys = staffList.slice();
+  const maxCount = Math.max(...barKeys.map(s=>perStaff[s]||0), unassignedCount, 1);
+  chartWrap.innerHTML = `<div class="bar-chart-row">${barKeys.map(s=>{
+    const count = perStaff[s]||0;
+    const pct = (count/maxCount*100).toFixed(1);
+    return `<div class="bar-col">
+      <div class="bar-count">${fmtCredit(count)}</div>
+      <div class="bar-stack"><div class="bar-seg closed" style="height:${pct}%"></div></div>
+      <div class="bar-label">${esc(s)}</div>
+    </div>`;
+  }).join('')}
+  <div class="bar-col">
+    <div class="bar-count">${unassignedCount}</div>
+    <div class="bar-stack"><div class="bar-seg open" style="height:${(unassignedCount/maxCount*100).toFixed(1)}%"></div></div>
+    <div class="bar-label">Unassigned</div>
+  </div>
+  </div>`;
+
+  // Matrix table: staff x service line (rcName), top 8 service lines by volume, rest bucketed as "Other".
+  // Same even-split rule as the bar chart above — a shared work order's credit
+  // divides across its assignees, so row/column totals sum to the true count.
+  const lineCounts = {};
+  recs.forEach(r=>{ const l = r.rcName||'Unspecified'; lineCounts[l] = (lineCounts[l]||0)+1; });
+  const topLines = Object.entries(lineCounts).sort((a,b)=>b[1]-a[1]).slice(0,8).map(e=>e[0]);
+  const otherExists = Object.keys(lineCounts).length > topLines.length;
+  const cols = otherExists ? topLines.concat(['Other']) : topLines;
+
+  const rows = staffList.concat(['Unassigned']);
+  const matrix = {};
+  rows.forEach(s=>{ matrix[s]={}; cols.forEach(c=>matrix[s][c]=0); });
+  recs.forEach(r=>{
+    const line = r.rcName||'Unspecified';
+    const col = topLines.includes(line) ? line : (otherExists ? 'Other' : line);
+    const assignees = (r.plannedAssignees||[]).length ? r.plannedAssignees : ['Unassigned'];
+    const share = 1/assignees.length;
+    assignees.forEach(staffKey=>{
+      if(!matrix[staffKey]){ matrix[staffKey]={}; cols.forEach(c=>matrix[staffKey][c]=0); }
+      matrix[staffKey][col] = (matrix[staffKey][col]||0)+share;
+    });
+  });
+  const orderedRows = staffList.concat(['Unassigned']).filter(s=>matrix[s]);
+
+  // "Unique WOs" is the real, non-duplicated count per column — since staff
+  // credit is now split evenly per shared work order (above), summing the
+  // staff rows for a column should land on this same number (modulo rounding
+  // display). Kept as a separate row rather than trusting the sum so rounding
+  // in fmtCredit's display never silently drifts from the true count.
+  const colUniqueTotals = {};
+  cols.forEach(c=>{ colUniqueTotals[c] = 0; });
+  topLines.forEach(l=>{ colUniqueTotals[l] = lineCounts[l]||0; });
+  if(otherExists){
+    colUniqueTotals['Other'] = Object.entries(lineCounts).filter(([l])=>!topLines.includes(l)).reduce((s,[,v])=>s+v,0);
+  }
+
+  tableEl.innerHTML = `
+    <thead><tr><th>Staff</th>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}<th>Total</th></tr></thead>
+    <tbody>
+      ${orderedRows.map(s=>{
+        const rowTotal = cols.reduce((sum,c)=>sum+(matrix[s][c]||0),0);
+        return `<tr class="${s==='Unassigned'?'unassigned-row':''}">
+          <td class="staff-name">${esc(s)}</td>
+          ${cols.map(c=>`<td class="num-cell">${fmtCredit(matrix[s][c]||0)}</td>`).join('')}
+          <td class="num-cell">${fmtCredit(rowTotal)}</td>
+        </tr>`;
+      }).join('')}
+      <tr class="total-row">
+        <td class="staff-name">Unique WOs</td>
+        ${cols.map(c=>`<td class="num-cell">${colUniqueTotals[c]||0}</td>`).join('')}
+        <td class="num-cell">${recs.length}</td>
+      </tr>
+    </tbody>
+  `;
+  document.getElementById('plannerMatrixHint').textContent =
+    `A work order shared by more than one person splits evenly across them (e.g. shared by 3, each gets credit for 1/3), so staff totals reflect actual share of the workload and add back up to "Unique WOs" / "In Scope" (${recs.length}).`;
+
+  // --- Work Orders in Selected Month table ---
+  renderMonthWorkOrdersTable(mo);
+}
+
+// ---------- Work Orders in Selected Month table rendering ----------
+let monthWorkOrdersPage = 1;
+const MONTH_WORK_ORDERS_PAGE_SIZE = 50;
+
+function renderMonthWorkOrdersTable(selectedMonthKey) {
+  const panel = document.getElementById('monthWorkOrdersPanel');
+  const tbody = document.getElementById('monthWorkOrdersTbody');
+  const emptyState = document.getElementById('monthWorkOrdersEmptyState');
+  const table = document.getElementById('monthWorkOrdersTable');
+  const pager = document.getElementById('monthWorkOrdersPager');
+  const pagerInfo = document.getElementById('monthWorkOrdersPagerInfo');
+  const hint = document.getElementById('monthWorkOrdersHint');
+
+  if (!selectedMonthKey) {
+    panel.style.display = 'none';
+    return;
+  }
+
+  panel.style.display = '';
+  hint.textContent = `— showing all work orders scheduled for ${monthLabel(selectedMonthKey)} (respects other filters except Month)`;
+
+  // Get all records matching current filters but FORCED to the selected month
+  // (ignore the tableMonthFilter, use the selectedMonthKey instead)
+  let recs = Object.values(db.records).filter(r => matchesFilters(r, { skipPlannedStaff: true }));
+  if (!closedCheck.checked) recs = recs.filter(r => !r.closed);
+  recs = recs.filter(r => monthKeyOf(r.schedStart) === selectedMonthKey);
+
+  // Sort by scheduled start date, then WO #
+  recs.sort((a, b) => {
+    const da = parseISODateUTC(a.schedStart) || new Date(0);
+    const db = parseISODateUTC(b.schedStart) || new Date(0);
+    if (da.getTime() !== db.getTime()) return da - db;
+    return (a.wo || '').localeCompare(b.wo || '');
+  });
+
+  if (!recs.length) {
+    table.style.display = 'none';
+    emptyState.style.display = 'block';
+    pager.style.display = 'none';
+    return;
+  }
+
+  table.style.display = 'table';
+  emptyState.style.display = 'none';
+
+  const totalPages = Math.max(1, Math.ceil(recs.length / MONTH_WORK_ORDERS_PAGE_SIZE));
+  if (monthWorkOrdersPage > totalPages) monthWorkOrdersPage = totalPages;
+  const start = (monthWorkOrdersPage - 1) * MONTH_WORK_ORDERS_PAGE_SIZE;
+  const pageRows = recs.slice(start, start + MONTH_WORK_ORDERS_PAGE_SIZE);
+
+  tbody.innerHTML = pageRows.map(r => {
+    const overdue = isOverdue(r);
+    const pillClass = r.closed ? 'closed' : statusPillClass(r.status);
+    const label = r.closed ? (isClosedStatus(r.status) ? r.status : 'Closed') : (r.status || '—');
+    const plannedStaff = (r.plannedAssignees || []).length
+      ? r.plannedAssignees.join(', ')
+      : '<span style="color:var(--ink-faint);font-style:italic;">—</span>';
+    return `<tr class="${r.closed ? 'is-closed' : ''}" data-wo="${escAttr(r.wo)}">
+      <td class="wo" data-label="WO #">${esc(r.wo)}</td>
+      <td class="desc" data-label="Equipment">${esc(r.equipDesc || r.equipment || '—')}</td>
+      <td data-label="Location">${esc(r.room || r.location || '—')}</td>
+      <td data-label="Status"><span class="pill ${pillClass}"><span class="led"></span>${esc(label)}</span>${overdue ? '<span class="pill overdue-flag">OVERDUE</span>' : ''}</td>
+      <td data-label="Service Line">${esc(r.rcName || '—')}</td>
+      <td data-label="Contact">${esc(r.serviceContact || '—')}</td>
+      <td data-label="Sched. Start">${esc(r.schedStart || '—')}</td>
+      <td data-label="Planned Staff">${plannedStaff}</td>
+    </tr>`;
+  }).join('');
+
+  // Make rows clickable to open drawer
+  tbody.querySelectorAll('tr[data-wo]').forEach(tr => {
+    tr.addEventListener('click', () => openDrawer(tr.dataset.wo));
+  });
+
+  // Pager
+  pager.style.display = 'flex';
+  pagerInfo.textContent = `Page ${monthWorkOrdersPage} of ${totalPages} · ${start + 1}–${Math.min(start + MONTH_WORK_ORDERS_PAGE_SIZE, recs.length)} of ${recs.length}`;
+  document.getElementById('monthWorkOrdersPrevPage').disabled = monthWorkOrdersPage <= 1;
+  document.getElementById('monthWorkOrdersNextPage').disabled = monthWorkOrdersPage >= totalPages;
+
+  // Reapply column visibility after table render
+  if (FEATURES.columns) applyColumnVisibility(
+    JSON.parse(localStorage.getItem('wom_column_visibility') || '{}')
+  );
+}
+
+// Pager event listeners
+document.getElementById('monthWorkOrdersPrevPage').addEventListener('click', () => {
+  if (monthWorkOrdersPage > 1) {
+    monthWorkOrdersPage--;
+    renderMonthWorkOrdersTable(tableMonthFilter.value);
+  }
+});
+document.getElementById('monthWorkOrdersNextPage').addEventListener('click', () => {
+  monthWorkOrdersPage++;
+  renderMonthWorkOrdersTable(tableMonthFilter.value);
+});
+
+// Reset page when month filter changes
+tableMonthFilter.addEventListener('change', () => {
+  monthWorkOrdersPage = 1;
+});
+
+// ===== FEATURE INITIALIZATION =====
+// Feature flags (CSS custom properties) - set to 0 to disable any feature
+const FEATURES = {
+  density: getComputedStyle(document.documentElement).getPropertyValue('--feat-density').trim() === '1',
+  columns: getComputedStyle(document.documentElement).getPropertyValue('--feat-columns').trim() === '1',
+  stickyFilter: getComputedStyle(document.documentElement).getPropertyValue('--feat-sticky-filter').trim() === '1',
+};
+
+// Initialize features on boot
+function initFeatures() {
+  // Density Toggle
+  if (FEATURES.density) {
+    const densityToggle = document.getElementById('densityToggle');
+    if (densityToggle) {
+      densityToggle.style.display = 'inline-flex';
+      const savedDensity = localStorage.getItem('wom_density') || 'comfortable';
+      document.body.dataset.density = savedDensity;
+      updateDensityButtons(savedDensity);
+      densityToggle.querySelectorAll('.btn[data-density]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const density = btn.dataset.density;
+          document.body.dataset.density = density;
+          localStorage.setItem('wom_density', density);
+          updateDensityButtons(density);
+        });
+      });
+    }
+  }
+
+  // Column Visibility
+  if (FEATURES.columns) {
+    initColumnVisibility();
+  }
+
+  // Sticky Filter
+  if (FEATURES.stickyFilter) {
+    const stickyToggle = document.getElementById('stickyFilterToggle');
+    const stickyCheck = document.getElementById('stickyFilterCheck');
+    if (stickyToggle && stickyCheck) {
+      stickyToggle.style.display = 'inline-flex';
+      const saved = localStorage.getItem('wom_sticky_filter') === 'true';
+      stickyCheck.checked = saved;
+      document.body.dataset.stickyFilter = saved;
+      stickyCheck.addEventListener('change', () => {
+        const enabled = stickyCheck.checked;
+        document.body.dataset.stickyFilter = enabled;
+        localStorage.setItem('wom_sticky_filter', enabled);
+      });
+    }
+  }
+}
+
+function updateDensityButtons(active) {
+  document.querySelectorAll('#densityToggle .btn[data-density]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.density === active);
+  });
+}
+
+// Column Visibility Logic
+const TABLE_COLUMNS = [
+  { key: 'wo', label: 'WO #', required: true },
+  { key: 'equipDesc', label: 'Equipment', required: false },
+  { key: 'room', label: 'Location', required: false },
+  { key: 'status', label: 'Status', required: false },
+  { key: 'rcName', label: 'Service Line', required: false },
+  { key: 'serviceContact', label: 'Contact', required: false },
+  { key: 'closedBy', label: 'Closed By', required: false },
+  { key: 'schedStart', label: 'Sched. Start', required: false },
+];
+
+function initColumnVisibility() {
+  const wrap = document.getElementById('columnToggleWrap');
+  const btn = document.getElementById('columnToggleBtn');
+  const dropdown = document.getElementById('columnDropdown');
+  if (!wrap || !btn || !dropdown) return;
+
+  wrap.style.display = 'block';
+
+  // Load saved visibility
+  let visible = {};
+  try { visible = JSON.parse(localStorage.getItem('wom_column_visibility') || '{}'); } catch (e) {}
+  TABLE_COLUMNS.forEach(c => { if (visible[c.key] === undefined) visible[c.key] = !c.required; });
+
+  // Build dropdown
+  dropdown.innerHTML = TABLE_COLUMNS.map(c => `
+    <label role="menuitemcheckbox" aria-checked="${visible[c.key]}">
+      <input type="checkbox" data-col="${c.key}" ${visible[c.key] ? 'checked' : ''} ${c.required ? 'disabled' : ''}>
+      ${esc(c.label)}${c.required ? ' <span style="color:var(--ink-faint);font-size:10px;">(required)</span>' : ''}
+    </label>
+  `).join('');
+
+  // Apply initial visibility
+  applyColumnVisibility(visible);
+
+  // Toggle dropdown
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = dropdown.classList.toggle('show');
+    btn.setAttribute('aria-expanded', isOpen);
+  });
+
+  // Close on outside click
+  document.addEventListener('click', (e) => {
+    if (!wrap.contains(e.target)) {
+      dropdown.classList.remove('show');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Checkbox changes
+  dropdown.querySelectorAll('input[data-col]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      visible[cb.dataset.col] = cb.checked;
+      localStorage.setItem('wom_column_visibility', JSON.stringify(visible));
+      applyColumnVisibility(visible);
+      // Update aria-checked
+      cb.closest('label').setAttribute('aria-checked', cb.checked);
+    });
+  });
+}
+
+function applyColumnVisibility(visible) {
+  const tables = ['woTable', 'monthWorkOrdersTable'];
+  tables.forEach(tableId => {
+    const table = document.getElementById(tableId);
+    if (!table) return;
+    TABLE_COLUMNS.forEach((c, idx) => {
+      const show = visible[c.key] !== false;
+      // Header
+      const th = table.querySelector(`thead th[data-key="${c.key}"], thead th[data-mwokey="${c.key}"]`);
+      if (th) th.style.display = show ? '' : 'none';
+      // Cells
+      table.querySelectorAll(`tbody td:nth-child(${idx + 1})`).forEach(td => {
+        td.style.display = show ? '' : 'none';
+      });
+    });
+  });
+}
+
+// Initialize features after DOM ready
+document.addEventListener('DOMContentLoaded', initFeatures);
+// Also call after loadDb completes (in case DOMContentLoaded already fired)
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initFeatures);
+} else {
+  initFeatures();
+}
+
+// ---------- boot ----------
+const SEED_DATA = [];
+loadDb().then(()=>{
+  renderImportLog();
+  populateFilterOptions();
+  refresh();
+  let savedView = 'dashboard';
+  try{ savedView = localStorage.getItem('wom_active_view') || 'dashboard'; }catch(e){}
+  setView(savedView);
+}).catch(err=>{
+  console.error('Failed to load data', err);
+  alert('Could not load saved data from this browser:\n\n' + (err && err.message ? err.message : err));
+});
+</script>
+</body>
+</html>
