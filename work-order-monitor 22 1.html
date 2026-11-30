@@ -825,6 +825,46 @@ table#plannerTable tr.unassigned-row td{color:var(--amber);}
               </div>
             </div>
           </div>
+
+          <!-- EAM Interactive Integration -->
+          <section class="panel" style="margin-top:18px;">
+            <h2>EAM Interactive Export <span class="hint">uses Playwright to sign in and download Work Orders + Assets as XLSX</span></h2>
+            
+            <!-- Connection Controls -->
+            <div class="btn-row" style="margin-bottom:10px;">
+              <button class="btn primary" id="eamConnectBtn">🔗 Connect to EAM (Keep Session Alive)</button>
+              <button class="btn" id="eamDisconnectBtn" style="display:none;">❌ Disconnect</button>
+              <button class="btn" id="eamLaunchMapperBtn">📍 Launch Interactive Mapper (Playwright Codegen)</button>
+            </div>
+            
+            <!-- Export Controls -->
+            <div class="btn-row" style="margin-bottom:10px;">
+              <button class="btn primary" id="eamRunExportBtn">▶ Run Playwright Export & Download XLSX</button>
+              <button class="btn" id="eamImportXlsxBtn">📥 Import Downloaded XLSX</button>
+            </div>
+            
+            <!-- Options -->
+            <div class="filters" style="margin-bottom:10px;">
+              <label class="chip-toggle"><input type="checkbox" id="eamIncludeAssets" checked> Include Assets</label>
+              <label class="chip-toggle"><input type="checkbox" id="eamIncludeWorkOrders" checked> Include Work Orders</label>
+              <label class="chip-toggle"><input type="checkbox" id="eamHeadless" title="Run browser in background (no visible window)"> Headless Mode</label>
+              <label class="chip-toggle"><input type="checkbox" id="eamUseExistingSession" title="Connect to existing browser session (requires Chrome started with --remote-debugging-port=9222)"> Use Existing Session</label>
+              <select id="eamExportFormat">
+                <option value="xlsx">XLSX</option>
+                <option value="csv">CSV</option>
+              </select>
+              <input type="text" id="eamBaseUrl" placeholder="EAM base URL" style="max-width:400px;" value="https://se2.eam.hxgnsmartcloud.com">
+              <input type="text" id="eamCdpEndpoint" placeholder="CDP Endpoint (e.g., http://localhost:9222)" style="max-width:300px;display:none;" value="http://localhost:9222">
+            </div>
+            
+            <!-- Session Status -->
+            <div class="filters" style="margin-bottom:10px;">
+              <span id="eamSessionStatus" style="font-family:var(--mono);font-size:11px;color:var(--ink-faint);">Not connected</span>
+            </div>
+            
+            <div class="import-log" id="eamLog" style="max-height:150px;"></div>
+          </section>
+
           <div class="import-log" id="importLog"></div>
         </section>
       </div>
@@ -1296,6 +1336,215 @@ document.getElementById('resetBtn').addEventListener('click', async ()=>{
   refresh();
   toast('All data cleared.');
 });
+
+// ---------- EAM Interactive Integration ----------
+let eamWindow = null;
+let eamSessionAlive = false;
+
+function eamLog(msg){
+  const el = document.getElementById('eamLog');
+  const line = document.createElement('div');
+  line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+  el.prepend(line);
+}
+
+function setEamLoading(btnId, loading){
+  const btn = document.getElementById(btnId);
+  if(loading){
+    btn.classList.add('loading');
+    btn.disabled = true;
+  } else {
+    btn.classList.remove('loading');
+    btn.disabled = false;
+  }
+}
+
+function updateEamSessionStatus(){
+  const statusEl = document.getElementById('eamSessionStatus');
+  const connectBtn = document.getElementById('eamConnectBtn');
+  const disconnectBtn = document.getElementById('eamDisconnectBtn');
+  
+  if(eamSessionAlive && eamWindow && !eamWindow.closed){
+    statusEl.textContent = '🟢 Connected - Session alive';
+    statusEl.style.color = 'var(--trace)';
+    connectBtn.style.display = 'none';
+    disconnectBtn.style.display = 'inline-flex';
+  } else {
+    statusEl.textContent = '🔴 Not connected';
+    statusEl.style.color = 'var(--red)';
+    connectBtn.style.display = 'inline-flex';
+    disconnectBtn.style.display = 'none';
+    eamSessionAlive = false;
+  }
+}
+
+// Connect to EAM - opens a persistent window that keeps the session alive
+document.getElementById('eamConnectBtn').addEventListener('click', ()=>{
+  const baseUrl = document.getElementById('eamBaseUrl').value.trim() || 'https://se2.eam.hxgnsmartcloud.com';
+  const loginUrl = `${baseUrl}/web/base/logindisp?tenant=QVMKX1703101517_TST`;
+  
+  // Open EAM in a new window with specific features to keep session alive
+  eamWindow = window.open(loginUrl, 'eamSession', 'width=1400,height=900,menubar=yes,toolbar=yes,location=yes,status=yes,resizable=yes,scrollbars=yes');
+  
+  if(!eamWindow){
+    eamLog('Error: Popup blocked. Please allow popups for this site.');
+    return;
+  }
+  
+  eamSessionAlive = true;
+  eamLog(`Opened EAM session window: ${loginUrl}`);
+  eamLog('Sign in with your Microsoft credentials. The window will stay open to keep your session alive.');
+  eamLog('You can now use "Run Playwright Export" which will use this session.');
+  
+  // Monitor the window
+  const checkInterval = setInterval(() => {
+    if(eamWindow.closed){
+      clearInterval(checkInterval);
+      eamSessionAlive = false;
+      updateEamSessionStatus();
+      eamLog('EAM session window closed. Session ended.');
+    } else {
+      updateEamSessionStatus();
+    }
+  }, 2000);
+  
+  updateEamSessionStatus();
+});
+
+// Disconnect from EAM
+document.getElementById('eamDisconnectBtn').addEventListener('click', ()=>{
+  if(eamWindow && !eamWindow.closed){
+    eamWindow.close();
+  }
+  eamSessionAlive = false;
+  eamLog('Disconnected from EAM.');
+  updateEamSessionStatus();
+});
+
+// Launch Interactive Mapper (Playwright Codegen)
+document.getElementById('eamLaunchMapperBtn').addEventListener('click', ()=>{
+  const baseUrl = document.getElementById('eamBaseUrl').value.trim() || 'https://se2.eam.hxgnsmartcloud.com';
+  const loginUrl = `${baseUrl}/web/base/logindisp?tenant=QVMKX1703101517_TST`;
+  eamLog(`Opening Playwright Codegen for: ${loginUrl}`);
+  eamLog('Run this in your terminal:');
+  eamLog(`  cd browser_automation && .venv/bin/playwright codegen --target=python --browser=chromium "${loginUrl}"`);
+  eamLog('After mapping, copy the generated locators into browser_automation/eam_locators.py');
+  // Also open the URL in a new tab for reference
+  window.open(loginUrl, '_blank');
+});
+
+// Run Playwright Export - triggers the Python script
+document.getElementById('eamRunExportBtn').addEventListener('click', async ()=>{
+  setEamLoading('eamRunExportBtn', true);
+  eamLog('Starting EAM export via Playwright...');
+  
+  const includeWorkOrders = document.getElementById('eamIncludeWorkOrders').checked;
+  const includeAssets = document.getElementById('eamIncludeAssets').checked;
+  const format = document.getElementById('eamExportFormat').value;
+  const headless = document.getElementById('eamHeadless').checked;
+  const useExistingSession = document.getElementById('eamUseExistingSession').checked;
+  const baseUrl = document.getElementById('eamBaseUrl').value.trim() || 'https://se2.eam.hxgnsmartcloud.com';
+  const cdpEndpoint = document.getElementById('eamCdpEndpoint').value.trim() || 'http://localhost:9222';
+  const serverUrl = 'http://localhost:8765/export'; // Local EAM export server
+  
+  if(!includeWorkOrders && !includeAssets){
+    eamLog('Error: Select at least one dataset to export');
+    setEamLoading('eamRunExportBtn', false);
+    return;
+  }
+  
+  try {
+    // Try to call the local server first
+    const payload = {
+      baseUrl,
+      includeWorkOrders,
+      includeAssets,
+      output: `eam_export.${format}`,
+      headless,
+      useDownload: includeWorkOrders,
+      cdpEndpoint: useExistingSession ? cdpEndpoint : null,
+      // Note: credentials not sent via browser for security
+      // User must have signed in via the "Connect to EAM" window if using existing session
+    };
+    
+    eamLog('Attempting to trigger export via local server...');
+    eamLog(`POST ${serverUrl}`);
+    
+    try {
+      const response = await fetch(serverUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      
+      if(response.ok){
+        const result = await response.json();
+        eamLog(`✅ Server accepted: ${result.message}`);
+        eamLog('Export running in background. Check terminal for progress.');
+        eamLog('When complete, click "Import Downloaded XLSX" to load the data.');
+        setEamLoading('eamRunExportBtn', false);
+        return;
+      } else {
+        eamLog(`⚠️ Server error (${response.status}): Falling back to manual command`);
+      }
+    } catch(fetchErr) {
+      eamLog(`⚠️ Could not reach local server (${fetchErr.message}): Falling back to manual command`);
+      eamLog('To enable browser-triggered exports, run this in a terminal:');
+      eamLog('  cd browser_automation && .venv/bin/python eam_server.py --port 8765');
+    }
+    
+    // Fallback: show manual command
+    let cmd = `cd browser_automation && .venv/bin/python eam_export.py`;
+    cmd += ` --base-url "${baseUrl}"`;
+    if(includeWorkOrders) cmd += ` --include-workorders`;
+    if(includeAssets) cmd += ` --include-assets`;
+    cmd += ` --output "eam_export.${format}"`;
+    if(headless) cmd += ` --headless`;
+    if(includeWorkOrders) cmd += ` --use-download`;
+    if(useExistingSession) cmd += ` --cdp-endpoint "${cdpEndpoint}"`;
+    
+    eamLog('');
+    eamLog('Run this command in your terminal:');
+    eamLog(cmd);
+    eamLog('');
+    
+    if(useExistingSession){
+      eamLog('📌 Using existing browser session via CDP:');
+      eamLog(`   1. Start Chrome with: chrome --remote-debugging-port=9222 --user-data-dir=/tmp/chrome-eam`);
+      eamLog(`   2. Sign in to EAM in that Chrome window (or use "Connect to EAM" button)`);
+      eamLog(`   3. Then run the command above`);
+    } else {
+      eamLog('The script will:');
+      eamLog('  1. Open browser and navigate to EAM login');
+      eamLog('  2. Sign in via Microsoft SSO (you may need to approve)');
+      eamLog('  3. Navigate to Work Orders -> My Work Monitor');
+      eamLog('  4. Click Refresh then Export to download XLSX');
+      if(includeAssets){
+        eamLog('  5. Navigate to Assets and export');
+      }
+      eamLog(`  6. Save combined file as eam_export.${format}`);
+    }
+    eamLog('');
+    eamLog('After export completes, click "Import Downloaded XLSX" to load the data.');
+    
+  } catch(err) {
+    eamLog(`Error: ${err.message}`);
+  }
+  setEamLoading('eamRunExportBtn', false);
+});
+
+// Toggle CDP endpoint field visibility
+document.getElementById('eamUseExistingSession').addEventListener('change', (e) => {
+  const cdpField = document.getElementById('eamCdpEndpoint');
+  cdpField.style.display = e.target.checked ? 'inline-block' : 'none';
+});
+
+document.getElementById('eamImportXlsxBtn').addEventListener('click', ()=>{
+  document.getElementById('fileInput').click();
+});
+
+// Periodic session status check
+setInterval(updateEamSessionStatus, 5000);
 
 // ---------- planner transfer (staff list + assignments only, portable between computers) ----------
 function plannerLog(msg){

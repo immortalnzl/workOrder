@@ -1,0 +1,26 @@
+import re
+from playwright.sync_api import Playwright, sync_playwright, expect
+
+
+def run(playwright: Playwright) -> None:
+    browser = playwright.chromium.launch(headless=False)
+    context = browser.new_context()
+    page = context.new_page()
+    page.goto("https://se2.eam.hxgnsmartcloud.com/sso/samlconnect?service=https%3A%2F%2Fse2.eam.hxgnsmartcloud.com%3A443%2Fweb%2Fbase%2Fssoservlet%3Fidpcode%3D1%26tenant%3DQVMKX1703101517_TST")
+    page.goto("https://login.microsoftonline.com/bed4da51-3cdb-4d0d-baf8-fb80d53268e3/saml2?SAMLRequest=nVLbasJAEP2VsO%2B5Gah1MYEQWxC12FQs%2BFKWzbSmJLtxZ1Lj33e9lTy0PvRpYeecORdmjKKuGp62tFU57FpActZgsNQqZgMvYM50ErOvWXmI1sNnUb7tho%2F5gxd%2Bvs5S3CzmuQUgtjBVSEKR5QSDOzcM3ShYBfc8ingw8sJRtGFOV1cK%2BUkvZq1RXAsskStRA3KS%2FCVdzLmV5I3RpKWuWDI%2BovlJwPT4t%2BkCEQzZACzZEjXc9xtTuAJh4CJqD0TtbbsPhbUwJCvdFp7U9djvSZ11G%2F5kd08nS12V8uCkVaX3mQFBEDMyLTD%2FirsUB8Wpxkwrgo6cTNeNMCUem4ROSLrm6aOyytrN4f0%2F6W7CJJfH1fZ7aZ%2B9NsXS1grSulwZobDRhi6hf%2FOTnGd%2FZPuZ9u8m%2BQY%3D&RelayState=1OM8Ojbgq8v9VfhfUWaSjsmWwYapaa")
+    page.goto("https://se2.eam.hxgnsmartcloud.com/web/base/COMMON")
+    page.get_by_role("tab", name="Work Orders").click()
+    page.locator("iframe[name=\"uxtabiframe-1034-frame\"]").content_frame.locator("#button-1054").click()
+    page.locator("iframe[name=\"uxtabiframe-1034-frame\"]").content_frame.get_by_role("combobox", name="Dataspy:").click()
+    page.locator("iframe[name=\"uxtabiframe-1034-frame\"]").content_frame.get_by_role("option", name="My Work Monitor").click()
+    with page.expect_download() as download_info:
+        page.locator("iframe[name=\"uxtabiframe-1034-frame\"]").content_frame.locator("#button-1131").click()
+    download = download_info.value
+
+    # ---------------------
+    context.close()
+    browser.close()
+
+
+with sync_playwright() as playwright:
+    run(playwright)
