@@ -16,14 +16,16 @@ import asyncio
 import json
 import sys
 import os
+import time
 from pathlib import Path
 from http.server import HTTPServer, BaseHTTPRequestHandler
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urlparse, parse_qs, unquote
 import threading
 import subprocess
 
 # Add parent directory to path
-sys.path.insert(0, str(Path(__file__).parent))
+BASE_DIR = Path(__file__).parent.resolve()
+sys.path.insert(0, str(BASE_DIR))
 
 try:
     from eam_export import EAMExporter
@@ -32,14 +34,110 @@ except ImportError:
     sys.exit(1)
 
 
+# Tracks the state of the most recent export so the browser can poll for
+# completion and then download the finished file automatically.
+EXPORT_STATE = {
+    'status': 'idle',      # idle | running | done | failed
+    'output': None,        # absolute path of the finished file
+    'fileName': None,      # basename to save as in the browser
+    'error': None,
+    'startedAt': None,
+    'finishedAt': None,
+    'workOrderCount': 0,
+    'assetCount': 0,
+}
+STATE_LOCK = threading.Lock()
+
+
+def set_export_state(**kwargs):
+    with STATE_LOCK:
+        EXPORT_STATE.update(kwargs)
+
+
+def check_cdp(endpoint: str):
+    """Check whether a Chrome DevTools Protocol endpoint is reachable.
+
+    Returns (reachable, detail).  Uses the HTTP /json/version endpoint that
+    Chrome exposes on its remote-debugging port.
+    """
+    import urllib.request
+    import urllib.error
+
+    url = endpoint.rstrip('/') + '/json/version'
+    try:
+        with urllib.request.urlopen(url, timeout=3) as resp:
+            data = json.loads(resp.read().decode('utf-8'))
+        browser = data.get('Browser', 'Chrome')
+        return True, browser
+    except urllib.error.HTTPError as exc:
+        return False, f'HTTP {exc.code}'
+    except Exception as exc:
+        return False, str(exc)
+
+
 class EAMExportHandler(BaseHTTPRequestHandler):
     def do_OPTIONS(self):
         self.send_response(200)
         self.send_header('Access-Control-Allow-Origin', '*')
-        self.send_header('Access-Control-Allow-Methods', 'POST, OPTIONS')
+        self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
         self.send_header('Access-Control-Allow-Headers', 'Content-Type')
         self.end_headers()
-    
+
+    def _send_json(self, code, payload):
+        self.send_response(code)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.send_header('Cache-Control', 'no-store')
+        self.end_headers()
+        self.wfile.write(json.dumps(payload).encode())
+
+    def do_GET(self):
+        parsed = urlparse(self.path)
+        route = parsed.path
+
+        if route == '/status':
+            with STATE_LOCK:
+                state = dict(EXPORT_STATE)
+            self._send_json(200, state)
+            return
+
+        if route == '/cdp-status':
+            # Report whether a Chrome instance with remote debugging is
+            # reachable, so the monitor can show an accurate connection badge.
+            endpoint = parse_qs(urlparse(self.path).query).get('endpoint', ['http://127.0.0.1:9222'])[0]
+            reachable, detail = check_cdp(endpoint)
+            self._send_json(200, {'reachable': reachable, 'endpoint': endpoint, 'detail': detail})
+            return
+
+        if route == '/download':
+            with STATE_LOCK:
+                output = EXPORT_STATE.get('output')
+                file_name = EXPORT_STATE.get('fileName')
+                status = EXPORT_STATE.get('status')
+            if status != 'done' or not output:
+                self._send_json(409, {'error': 'No completed export available yet'})
+                return
+            path = Path(output)
+            if not path.exists():
+                self._send_json(404, {'error': f'Export file missing: {output}'})
+                return
+            data = path.read_bytes()
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+            self.send_header('Content-Length', str(len(data)))
+            self.send_header('Content-Disposition', f'attachment; filename="{file_name or path.name}"')
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.send_header('Cache-Control', 'no-store')
+            self.end_headers()
+            self.wfile.write(data)
+            return
+
+        if route == '/':
+            self._send_json(200, {'service': 'EAM Export Server', 'status': 'ok'})
+            return
+
+        self.send_error(404)
+
     def do_POST(self):
         if self.path == '/export':
             content_length = int(self.headers.get('Content-Length', 0))
@@ -52,7 +150,9 @@ class EAMExportHandler(BaseHTTPRequestHandler):
                 return
             
             # Run export in background thread
-            thread = threading.Thread(target=self.run_export, args=(params,))
+            set_export_state(status='running', error=None, output=None,
+                             fileName=None, startedAt=time.time())
+            thread = threading.Thread(target=self.run_export, args=(params,), daemon=True)
             thread.start()
             
             self.send_response(202)
@@ -69,6 +169,12 @@ class EAMExportHandler(BaseHTTPRequestHandler):
         asyncio.set_event_loop(loop)
         try:
             loop.run_until_complete(self.async_export(params))
+        except Exception as e:
+            print(f"Export FAILED: {type(e).__name__}: {e}", flush=True)
+            import traceback
+            traceback.print_exc()
+            set_export_state(status='failed', error=f'{type(e).__name__}: {e}',
+                             finishedAt=time.time())
         finally:
             loop.close()
     
@@ -82,9 +188,17 @@ class EAMExportHandler(BaseHTTPRequestHandler):
         cdp_endpoint = params.get('cdpEndpoint')
         username = params.get('username')
         password = params.get('password')
-        
+
+        # Resolve every output path against BASE_DIR up front so the file the
+        # browser downloads is the same file we just wrote, regardless of the
+        # server's working directory.
+        output_path = Path(output)
+        if not output_path.is_absolute():
+            output_path = BASE_DIR / output_path
+        output = str(output_path)
+
         print(f"Starting export: workorders={include_workorders}, assets={include_assets}")
-        
+
         async with EAMExporter(base_url, headless=headless, cdp_endpoint=cdp_endpoint) as exporter:
             if not cdp_endpoint and username and password:
                 await exporter.login_sso(username, password)
@@ -92,32 +206,49 @@ class EAMExportHandler(BaseHTTPRequestHandler):
                 print("Using existing browser session via CDP")
             else:
                 print("Warning: No credentials and no CDP endpoint")
+                set_export_state(status='failed',
+                                 error='No credentials and no CDP endpoint - sign in to EAM first',
+                                 finishedAt=time.time())
                 return
-            
+
             work_orders = []
             assets = []
-            
+
             if include_workorders:
                 if use_download:
-                    wo_output = output.replace('.xlsx', '_workorders.xlsx')
+                    wo_output = str(output_path.with_name(output_path.stem + '_workorders.xlsx'))
                     await exporter.export_work_orders_via_download(wo_output)
-                    # Read the downloaded file
-                    import openpyxl
-                    wb = openpyxl.load_workbook(wo_output)
-                    ws = wb.active
-                    headers = [cell.value for cell in ws[1]]
-                    for row in ws.iter_rows(min_row=2, values_only=True):
-                        work_orders.append(dict(zip(headers, row)))
+                    # Read the downloaded file, mapping EAM headers to internal keys
+                    from eam_export import read_eam_xlsx, EAM_WO_HEADER_MAP
+                    work_orders = read_eam_xlsx(wo_output, EAM_WO_HEADER_MAP)
+                    print(f"Read {len(work_orders)} work orders from {wo_output}")
                 else:
                     work_orders = await exporter.export_work_orders(0)
-            
+
             if include_assets:
-                assets = await exporter.export_assets(0)
-            
+                if use_download:
+                    asset_output = str(output_path.with_name(output_path.stem + '_assets.xlsx'))
+                    await exporter.export_assets_via_download(asset_output)
+                    from eam_export import read_eam_xlsx, EAM_ASSET_HEADER_MAP
+                    assets = read_eam_xlsx(asset_output, EAM_ASSET_HEADER_MAP)
+                    print(f"Read {len(assets)} assets from {asset_output}")
+                else:
+                    assets = await exporter.export_assets(0)
+
             # Write combined XLSX
             from eam_export import write_xlsx
             write_xlsx(work_orders, assets, output)
             print(f"Export complete: {output}")
+
+            set_export_state(
+                status='done',
+                output=str(output_path),
+                fileName=output_path.name,
+                workOrderCount=len(work_orders),
+                assetCount=len(assets),
+                finishedAt=time.time(),
+            )
+            print(f"Export ready for download: {output_path}", flush=True)
 
 
 def run_server(port=8765):

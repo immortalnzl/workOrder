@@ -845,16 +845,16 @@ table#plannerTable tr.unassigned-row td{color:var(--amber);}
             
             <!-- Options -->
             <div class="filters" style="margin-bottom:10px;">
-              <label class="chip-toggle"><input type="checkbox" id="eamIncludeAssets" checked> Include Assets</label>
+              <label class="chip-toggle"><input type="checkbox" id="eamIncludeAssets"> Include Assets</label>
               <label class="chip-toggle"><input type="checkbox" id="eamIncludeWorkOrders" checked> Include Work Orders</label>
               <label class="chip-toggle"><input type="checkbox" id="eamHeadless" title="Run browser in background (no visible window)"> Headless Mode</label>
-              <label class="chip-toggle"><input type="checkbox" id="eamUseExistingSession" title="Connect to existing browser session (requires Chrome started with --remote-debugging-port=9222)"> Use Existing Session</label>
+              <label class="chip-toggle"><input type="checkbox" id="eamUseExistingSession" checked title="Connect to existing browser session (requires Chrome started with --remote-debugging-port=9222)"> Use Existing Session</label>
               <select id="eamExportFormat">
                 <option value="xlsx">XLSX</option>
                 <option value="csv">CSV</option>
               </select>
               <input type="text" id="eamBaseUrl" placeholder="EAM base URL" style="max-width:400px;" value="https://se2.eam.hxgnsmartcloud.com">
-              <input type="text" id="eamCdpEndpoint" placeholder="CDP Endpoint (e.g., http://localhost:9222)" style="max-width:300px;display:none;" value="http://localhost:9222">
+              <input type="text" id="eamCdpEndpoint" placeholder="CDP Endpoint (e.g., http://localhost:9222)" style="max-width:300px;display:inline-block;" value="http://localhost:9222">
             </div>
             
             <!-- Session Status -->
@@ -1363,7 +1363,7 @@ function updateEamSessionStatus(){
   const statusEl = document.getElementById('eamSessionStatus');
   const connectBtn = document.getElementById('eamConnectBtn');
   const disconnectBtn = document.getElementById('eamDisconnectBtn');
-  
+
   if(eamSessionAlive && eamWindow && !eamWindow.closed){
     statusEl.textContent = '🟢 Connected - Session alive';
     statusEl.style.color = 'var(--trace)';
@@ -1375,6 +1375,40 @@ function updateEamSessionStatus(){
     connectBtn.style.display = 'inline-flex';
     disconnectBtn.style.display = 'none';
     eamSessionAlive = false;
+  }
+}
+
+// Poll the export server's /cdp-status endpoint so the badge reflects the
+// browser session the exporter actually uses (Chrome over CDP), not just
+// whether a popup window happens to be open.
+async function refreshCdpStatus(){
+  const statusEl = document.getElementById('eamSessionStatus');
+  const connectBtn = document.getElementById('eamConnectBtn');
+  const disconnectBtn = document.getElementById('eamDisconnectBtn');
+  const cdpEndpoint = document.getElementById('eamCdpEndpoint').value.trim() || 'http://localhost:9222';
+  const serverBase = 'http://localhost:8765';
+
+  try {
+    const res = await fetch(`${serverBase}/cdp-status?endpoint=${encodeURIComponent(cdpEndpoint)}`, {cache:'no-store'});
+    if(!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+
+    if(data.reachable){
+      statusEl.textContent = `🟢 Connected - ${data.detail || 'CDP ready'}`;
+      statusEl.style.color = 'var(--trace)';
+      connectBtn.style.display = 'none';
+      disconnectBtn.style.display = 'inline-flex';
+    } else {
+      statusEl.textContent = `🔴 Not connected - ${data.detail || 'CDP unreachable'}`;
+      statusEl.style.color = 'var(--red)';
+      connectBtn.style.display = 'inline-flex';
+      disconnectBtn.style.display = 'none';
+    }
+  } catch(err){
+    statusEl.textContent = '🔴 Export server offline';
+    statusEl.style.color = 'var(--red)';
+    connectBtn.style.display = 'inline-flex';
+    disconnectBtn.style.display = 'none';
   }
 }
 
@@ -1434,6 +1468,96 @@ document.getElementById('eamLaunchMapperBtn').addEventListener('click', ()=>{
 });
 
 // Run Playwright Export - triggers the Python script
+let eamExportPollTimer = null;
+
+function stopEamExportPolling(){
+  if(eamExportPollTimer){
+    clearInterval(eamExportPollTimer);
+    eamExportPollTimer = null;
+  }
+}
+
+// Poll the local export server until the export finishes, then download the
+// file and import it straight into the monitor.
+function pollEamExport(serverBase){
+  stopEamExportPolling();
+  let elapsed = 0;
+  const maxWaitMs = 15 * 60 * 1000; // give up after 15 minutes
+
+  eamExportPollTimer = setInterval(async ()=>{
+    elapsed += 2000;
+    try {
+      const res = await fetch(`${serverBase}/status`, {cache:'no-store'});
+      if(!res.ok) throw new Error(`status ${res.status}`);
+      const state = await res.json();
+
+      if(state.status === 'done'){
+        stopEamExportPolling();
+        setEamLoading('eamRunExportBtn', false);
+        eamLog(`✅ Export complete (${state.workOrderCount || 0} work orders, ${state.assetCount || 0} assets).`);
+        await downloadAndImportEamExport(serverBase, state.fileName || 'eam_export.xlsx');
+        return;
+      }
+
+      if(state.status === 'failed'){
+        stopEamExportPolling();
+        setEamLoading('eamRunExportBtn', false);
+        eamLog(`❌ Export failed: ${state.error || 'unknown error'}`);
+        eamLog('Fix the issue and click "Run Playwright Export" again.');
+        return;
+      }
+
+      if(elapsed % 10000 === 0){
+        eamLog(`Still exporting... (${Math.round(elapsed/1000)}s elapsed)`);
+      }
+
+      if(elapsed > maxWaitMs){
+        stopEamExportPolling();
+        setEamLoading('eamRunExportBtn', false);
+        eamLog('⚠️ Timed out waiting for the export to finish.');
+      }
+    } catch(err){
+      // Transient network hiccup - keep polling until the timeout
+      if(elapsed > maxWaitMs){
+        stopEamExportPolling();
+        setEamLoading('eamRunExportBtn', false);
+        eamLog(`⚠️ Lost contact with the export server: ${err.message}`);
+      }
+    }
+  }, 2000);
+}
+
+// Fetch the finished export from the local server and import it directly.
+async function downloadAndImportEamExport(serverBase, fileName){
+  try {
+    eamLog('Downloading exported file...');
+    const res = await fetch(`${serverBase}/download`, {cache:'no-store'});
+    if(!res.ok){
+      const err = await res.json().catch(()=>({}));
+      throw new Error(err.error || `download failed (${res.status})`);
+    }
+    const blob = await res.blob();
+    const buf = await blob.arrayBuffer();
+
+    if(typeof XLSX === 'undefined'){
+      eamLog('⚠️ Excel parser not loaded - use "Import Downloaded XLSX" to load the file manually.');
+      return;
+    }
+
+    const records = parseWorkbook(buf);
+    if(!records.length){
+      eamLog('⚠️ No recognizable rows found in the exported file.');
+      return;
+    }
+    eamLog(`Importing ${records.length} rows from ${fileName}...`);
+    runImport(records, fileName);
+    eamLog('✅ Import complete - dashboard updated.');
+  } catch(err){
+    eamLog(`⚠️ Auto-import failed: ${err.message}`);
+    eamLog('Use "Import Downloaded XLSX" to load the file manually.');
+  }
+}
+
 document.getElementById('eamRunExportBtn').addEventListener('click', async ()=>{
   setEamLoading('eamRunExportBtn', true);
   eamLog('Starting EAM export via Playwright...');
@@ -1445,7 +1569,8 @@ document.getElementById('eamRunExportBtn').addEventListener('click', async ()=>{
   const useExistingSession = document.getElementById('eamUseExistingSession').checked;
   const baseUrl = document.getElementById('eamBaseUrl').value.trim() || 'https://se2.eam.hxgnsmartcloud.com';
   const cdpEndpoint = document.getElementById('eamCdpEndpoint').value.trim() || 'http://localhost:9222';
-  const serverUrl = 'http://localhost:8765/export'; // Local EAM export server
+  const serverBase = 'http://localhost:8765'; // Local EAM export server
+  const serverUrl = `${serverBase}/export`;
   
   if(!includeWorkOrders && !includeAssets){
     eamLog('Error: Select at least one dataset to export');
@@ -1480,9 +1605,8 @@ document.getElementById('eamRunExportBtn').addEventListener('click', async ()=>{
       if(response.ok){
         const result = await response.json();
         eamLog(`✅ Server accepted: ${result.message}`);
-        eamLog('Export running in background. Check terminal for progress.');
-        eamLog('When complete, click "Import Downloaded XLSX" to load the data.');
-        setEamLoading('eamRunExportBtn', false);
+        eamLog('Waiting for the export to finish - it will import automatically.');
+        pollEamExport(serverBase);
         return;
       } else {
         eamLog(`⚠️ Server error (${response.status}): Falling back to manual command`);
@@ -1530,6 +1654,7 @@ document.getElementById('eamRunExportBtn').addEventListener('click', async ()=>{
   } catch(err) {
     eamLog(`Error: ${err.message}`);
   }
+  stopEamExportPolling();
   setEamLoading('eamRunExportBtn', false);
 });
 
@@ -1545,6 +1670,10 @@ document.getElementById('eamImportXlsxBtn').addEventListener('click', ()=>{
 
 // Periodic session status check
 setInterval(updateEamSessionStatus, 5000);
+
+// Periodic CDP reachability check (the session the exporter actually uses)
+setInterval(refreshCdpStatus, 5000);
+refreshCdpStatus();
 
 // ---------- planner transfer (staff list + assignments only, portable between computers) ----------
 function plannerLog(msg){

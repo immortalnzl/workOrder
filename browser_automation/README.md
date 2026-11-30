@@ -62,9 +62,13 @@ This follows the actual workflow:
 1. Navigate to EAM login page
 2. SSO login via Microsoft Entra ID
 3. Navigate to COMMON page
-4. Click Work -> Work Orders
-5. Select "My Work Monitor" from search dropdown
-6. Click refresh button
+4. Click the "Work Orders" tab
+5. Click the refresh button (`#button-1054`) — "My Work Monitor" is the EAM default
+6. Click the export button (`#button-1133`) to download the XLSX
+
+> **Note:** the export button is `#button-1133` (not `#button-1131`). The Dataspy
+> dropdown step is no longer needed because "My Work Monitor" is now the default view.
+
 ## Session Reuse (Connect to Existing Browser)
 
 You can connect to an already-running Chrome browser to reuse an existing EAM session:
@@ -91,12 +95,30 @@ python eam_server.py --port 8765
 
 Then in the Work Order Monitor (Import & Data tab), click "Run Playwright Export" - it will attempt to call the local server first, and fall back to showing the manual command if the server isn't running.
 
+The server writes two files next to `eam_server.py`:
+- `eam_export_workorders.xlsx` — the raw file downloaded straight from EAM
+- `eam_export.xlsx` — the combined export (Work Orders + Assets sheets) with
+  EAM-style column headers, ready for the Work Order Monitor to import
+
+### Server endpoints
+
+| Method | Path | Purpose |
+|---|---|---|
+| `POST` | `/export` | Starts an export in the background, returns `202` immediately |
+| `GET` | `/status` | Returns the current export state (`idle`/`running`/`done`/`failed`) |
+| `GET` | `/download` | Returns the finished XLSX file (only when status is `done`) |
+
+The browser polls `/status` every 2 seconds after starting an export. When the
+status flips to `done` it fetches `/download` and imports the file into the
+monitor automatically — no manual file picker needed. If the export fails, the
+error is shown in the EAM log panel.
+
 ## Work Order Monitor Integration
 
 The Import & Data tab now has:
 - **🔗 Connect to EAM (Keep Session Alive)** - Opens EAM in a persistent popup window that maintains your session
 - **📍 Launch Interactive Mapper** - Opens Playwright Codegen for locator mapping
-- **▶ Run Playwright Export** - Triggers export via local server or shows manual command
-- **📥 Import Downloaded XLSX** - Imports the exported file
+- **▶ Run Playwright Export** - Triggers export via local server, waits for it to finish, then downloads and imports the file automatically
+- **📥 Import Downloaded XLSX** - Manually imports a previously exported file
 - **Headless Mode** - Run browser in background
-- **Use Existing Session** - Connect to Chrome via CDP (requires Chrome started with --remote-debugging-port=9222)7. Click export button to download XLSX
+- **Use Existing Session** - Connect to Chrome via CDP (requires Chrome started with --remote-debugging-port=9222)

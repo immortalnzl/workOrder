@@ -27,6 +27,7 @@ import asyncio
 import argparse
 import sys
 import os
+from datetime import datetime
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 from dataclasses import dataclass, asdict
@@ -79,10 +80,185 @@ class WorkOrderRecord:
     oem: str = ""
 
 
+# Maps the human-readable column headers EAM puts in its own export file
+# onto the internal field names used by WorkOrderRecord / AssetRecord.
+# Keys are lower-cased header text.
+#
+# Work orders and assets are mapped separately because several headers are
+# ambiguous (e.g. 'Description' means a different thing on each sheet).
+EAM_WO_HEADER_MAP = {
+    'work order': 'wo', 'wo': 'wo', 'workorder': 'wo', 'wo #': 'wo', 'wo#': 'wo',
+    'equip custom descript': 'equipDesc', 'equipment description': 'equipDesc',
+    'equip description': 'equipDesc',
+    'equipment': 'equipment', 'equip #': 'equipment', 'equip no': 'equipment',
+    'room#': 'room', 'room': 'room', 'room #': 'room',
+    'assigned to': 'assignedTo',
+    'equip model': 'model', 'model': 'model',
+    'equip serial#': 'serial', 'serial#': 'serial', 'serial': 'serial',
+    'status': 'status',
+    'service contact': 'serviceContact',
+    'rc code': 'rcCode',
+    'ipm schedule': 'ipmSchedule',
+    'sched. start date': 'schedStart', 'sched start date': 'schedStart',
+    'scheduled start date': 'schedStart',
+    'elect. class/type': 'elecClass', 'elect class/type': 'elecClass',
+    'description': 'description',
+    'location': 'location',
+    'organization': 'org',
+    'priority': 'priority',
+    'responsibility centre name': 'rcName',
+    'responsibility center name': 'rcName',
+    'equip h&s impact': 'hs', 'equip h&s impact': 'hs',
+    'oem site/system id': 'oem',
+}
+
+EAM_ASSET_HEADER_MAP = {
+    'asset id': 'asset_id', 'asset #': 'asset_id', 'asset no': 'asset_id',
+    'asset': 'asset_id',
+    'description': 'description',
+    'custom description': 'custom_description',
+    'asset description': 'description',
+    'asset type': 'asset_type', 'type': 'asset_type',
+    'building': 'building',
+    'manufacturer': 'manufacturer', 'manufacturer name': 'manufacturer',
+    'serial number': 'serial_number', 'serial no': 'serial_number',
+    'install date': 'install_date',
+    'commission date': 'install_date',
+    'warranty expiry': 'warranty_expiry',
+    'replace year estim.': 'warranty_expiry',
+    'cost center': 'cost_center', 'cost centre': 'cost_center',
+    'department': 'department',
+    'criticality': 'criticality',
+    'condition': 'condition',
+    'equipment model': 'model', 'model': 'model',
+    'room': 'room', 'room#': 'room',
+    'location': 'location', 'location (site-bld-flr)': 'location',
+    'organization': 'organization',
+    'rc code': 'rcCode',
+    'responsibility centre name': 'rcName',
+    'responsibility center name': 'rcName',
+    'status': 'status',
+    'service contact': 'serviceContact',
+    'agent name': 'agent_name',
+    'description code': 'description_code',
+}
+
+# Backwards-compatible combined map (work orders take precedence).
+EAM_HEADER_MAP = {**EAM_ASSET_HEADER_MAP, **EAM_WO_HEADER_MAP}
+
+
+# Human-readable column labels used when writing the combined export file.
+# These match the labels EAM itself uses, so the Work Order Monitor's
+# HEADER_MAP can read the file without any extra translation.
+EAM_OUTPUT_HEADERS = {
+    # Work orders
+    'wo': 'Work Order',
+    'equipDesc': 'Equip Custom Descript',
+    'equipment': 'Equipment',
+    'room': 'Room#',
+    'assignedTo': 'Assigned To',
+    'model': 'Equip Model',
+    'serial': 'Equip Serial#',
+    'status': 'Status',
+    'serviceContact': 'Service Contact',
+    'rcCode': 'RC Code',
+    'ipmSchedule': 'IPM Schedule',
+    'schedStart': 'Sched. Start Date',
+    'elecClass': 'Elect. Class/Type',
+    'description': 'Description',
+    'location': 'Location',
+    'org': 'Organization',
+    'priority': 'Priority',
+    'rcName': 'Responsibility Centre Name',
+    'hs': 'Equip H&S Impact',
+    'oem': 'OEM Site/System ID',
+    # Assets
+    'asset_id': 'Asset ID',
+    'custom_description': 'Custom Description',
+    'asset_type': 'Asset Type',
+    'building': 'Building',
+    'serial_number': 'Serial Number',
+    'install_date': 'Install Date',
+    'warranty_expiry': 'Warranty Expiry',
+    'cost_center': 'Cost Center',
+    'department': 'Department',
+    'criticality': 'Criticality',
+    'condition': 'Condition',
+    'agent_name': 'Agent Name',
+    'description_code': 'Description Code',
+}
+
+
+def map_eam_headers(headers: List[Any]) -> List[Optional[str]]:
+    """Translate EAM export column headers into internal field names.
+
+    Headers that are already internal field names (e.g. 'wo', 'equipDesc')
+    are passed through unchanged so a round-trip through write_xlsx() works.
+    """
+    known_fields = set(WorkOrderRecord().__annotations__) | set(AssetRecord().__annotations__)
+    mapped = []
+    for h in headers:
+        if h is None:
+            mapped.append(None)
+            continue
+        text = str(h).strip()
+        if text in known_fields:
+            mapped.append(text)
+            continue
+        mapped.append(EAM_HEADER_MAP.get(text.lower()))
+    return mapped
+
+
+def read_eam_xlsx(path: str, header_map: Optional[Dict[str, str]] = None) -> List[Dict[str, Any]]:
+    """Read an EAM-exported XLSX into a list of dicts keyed by internal field names.
+
+    ``header_map`` selects which EAM header translation table to use
+    (work orders vs assets).  Defaults to the combined map.
+    """
+    header_map = header_map or EAM_HEADER_MAP
+    wb = openpyxl.load_workbook(path, data_only=True)
+    ws = wb.active
+    rows = list(ws.iter_rows(values_only=True))
+    if not rows:
+        return []
+    headers = list(rows[0])
+    known_fields = set(WorkOrderRecord().__annotations__) | set(AssetRecord().__annotations__)
+    col_map = []
+    for h in headers:
+        if h is None:
+            col_map.append(None)
+            continue
+        text = str(h).strip()
+        if text in known_fields:
+            col_map.append(text)
+        else:
+            col_map.append(header_map.get(text.lower()))
+    records = []
+    for row in rows[1:]:
+        if row is None or all(v is None or str(v).strip() == '' for v in row):
+            continue
+        rec = {}
+        for idx, key in enumerate(col_map):
+            if not key:
+                continue
+            value = row[idx] if idx < len(row) else None
+            if value is None:
+                value = ''
+            elif isinstance(value, datetime):
+                value = value.strftime('%Y-%m-%d')
+            rec[key] = value
+        # A work order row is identified by its WO number; an asset row by its
+        # asset id.  Keep the row if either is present.
+        if rec.get('wo') or rec.get('asset_id'):
+            records.append(rec)
+    return records
+
+
 @dataclass
 class AssetRecord:
     asset_id: str = ""
     description: str = ""
+    custom_description: str = ""
     asset_type: str = ""
     status: str = ""
     location: str = ""
@@ -97,6 +273,8 @@ class AssetRecord:
     department: str = ""
     criticality: str = ""
     condition: str = ""
+    agent_name: str = ""
+    description_code: str = ""
 
 
 class EAMExporter:
@@ -173,138 +351,336 @@ class EAMExporter:
             pass  # Prompt may not appear
         
         # Wait for redirect to EAM main page
-        await self.page.wait_for_load_state('networkidle')
+        await self.wait_for_network_idle()
         print("Login complete!")
     
+    async def wait_for_network_idle(self, timeout_ms: int = 15000) -> None:
+        """Wait for network idle, but never fail because of it.
+
+        The EAM shell keeps long-lived connections open, so 'networkidle' can
+        time out even though the page is fully usable.  Treat a timeout as
+        "good enough" instead of aborting the export.
+        """
+        try:
+            await self.page.wait_for_load_state('networkidle', timeout=timeout_ms)
+        except Exception:
+            pass
+
+    async def wait_for_mask_clear(self, timeout_ms: int = 60000) -> None:
+        """Wait until the ExtJS loading mask is gone.
+
+        ExtJS renders a full-screen ``div.x-mask`` while a grid loads.  It
+        intercepts pointer events, so any click attempted while it is up
+        fails with "intercepts pointer events".
+        """
+        deadline = timeout_ms
+        waited = 0
+        while waited < deadline:
+            masks = self.page.locator('div.x-mask:visible')
+            try:
+                if await masks.count() == 0:
+                    return
+            except Exception:
+                return
+            await self.page.wait_for_timeout(500)
+            waited += 500
+        print("Warning: ExtJS loading mask still present after timeout")
+
+    async def get_frame_by_sfn(self, sfn: str, timeout_ms: int = 30000) -> Frame:
+        """Return the iframe whose URL carries SYSTEM_FUNCTION_NAME=<sfn>.
+
+        The EAM shell keeps several tab iframes alive at once (START CENTRE,
+        Assets, Parts, ...), so a generic ``iframe[name^='uxtabiframe-']``
+        selector resolves to the wrong one.  The function code in the iframe
+        URL is the only stable discriminator.
+        """
+        deadline = timeout_ms
+        waited = 0
+        while waited < deadline:
+            for frame in self.page.frames:
+                if f'SYSTEM_FUNCTION_NAME={sfn}' in frame.url:
+                    return frame
+            await self.page.wait_for_timeout(1000)
+            waited += 1000
+        raise RuntimeError(
+            f"Could not find the '{sfn}' iframe (current URL: {self.page.url})."
+        )
+
     async def get_work_order_frame(self) -> Frame:
-        """Get the work order list iframe (dynamic name pattern)."""
-        await self.page.wait_for_selector(WO_LOCATORS["list_iframe"], timeout=15000)
-        frame = self.page.frame_locator(WO_LOCATORS["list_iframe"])
-        return frame
-    
+        """Get the work order list iframe (WSJOBS)."""
+        return await self.get_frame_by_sfn(WO_LOCATORS["sfn"])
+
+    async def get_list_frame(self) -> Frame:
+        """Backwards-compatible alias for :meth:`get_work_order_frame`."""
+        return await self.get_work_order_frame()
+
+    async def reveal_grid_toolbar(self, frame) -> None:
+        """Click 'Expand Right' so the grid toolbar (and export button) is rendered.
+
+        The 'Save Grid To Excel' button only exists in the DOM after the grid
+        toolbar is expanded.  ExtJS ids are dynamic, so we locate the control by
+        its stable tooltip text.
+        """
+        expand = frame.locator(WO_LOCATORS["expand_right_button"])
+        if await expand.count() == 0:
+            raise RuntimeError(
+                "Could not find the 'Expand Right' button in the Work Orders frame."
+            )
+        print("Clicking 'Expand Right' to reveal the grid toolbar...")
+        await expand.first.click()
+        # Give the grid toolbar time to render
+        await self.page.wait_for_timeout(5000)
+
+    async def goto_eam_shell(self):
+        """Navigate to the EAM login URL and wait for the shell to settle.
+
+        The login URL bounces through the Microsoft Entra SSO redirect chain
+        before landing on /web/base/COMMON.  Waiting for 'domcontentloaded'
+        catches the intermediate SSO page, so poll until the URL settles.
+        """
+        print("Navigating to login URL to establish session...")
+        await self.page.goto(COMMON_LOCATORS["eam_login_url"], wait_until='domcontentloaded')
+
+        deadline_ms = 60000
+        waited = 0
+        while waited < deadline_ms:
+            url = self.page.url.lower()
+            if 'login.microsoftonline.com' in url or 'samlconnect' in url:
+                # Give the SSO redirect a chance to bounce back to EAM.
+                await self.page.wait_for_timeout(2000)
+                waited += 2000
+                continue
+            if '/web/base/common' in url:
+                return
+            await self.page.wait_for_timeout(1000)
+            waited += 1000
+
+        current_url = self.page.url.lower()
+        if 'login.microsoftonline.com' in current_url or 'samlconnect' in current_url:
+            raise RuntimeError(
+                "Not signed in to EAM. Please sign in using the Chrome window "
+                "(started with --remote-debugging-port=9222) and try again."
+            )
+        raise RuntimeError(
+            f"EAM shell did not load (current URL: {self.page.url})."
+        )
+
+    async def wait_for_tab(self, tab_name: str, timeout_ms: int = 60000):
+        """Wait until a top-level EAM tab is present and visible.
+
+        The EAM shell renders its tab strip asynchronously, so 'networkidle'
+        can fire before the tabs exist.  Poll explicitly instead.
+        """
+        locator = self.page.get_by_role("tab", name=tab_name)
+        deadline = timeout_ms
+        waited = 0
+        while waited < deadline:
+            try:
+                if await locator.count() > 0 and await locator.first.is_visible():
+                    return locator.first
+            except Exception:
+                pass
+            await self.page.wait_for_timeout(1000)
+            waited += 1000
+        raise RuntimeError(
+            f"Could not find the '{tab_name}' tab (current URL: {self.page.url}). "
+            "The EAM session may have expired - please sign in again."
+        )
+
     async def navigate_to_work_orders(self):
         """Navigate to Work Orders using the recorded workflow."""
         # Always navigate to login URL first to ensure session is valid
         # This redirects to COMMON with a fresh session
-        print("Navigating to login URL to establish session...")
-        await self.page.goto(COMMON_LOCATORS["eam_login_url"], wait_until='networkidle')
-        
+        await self.goto_eam_shell()
+
         print("Clicking Work Orders tab...")
-        await self.page.get_by_role("tab", name="Work Orders").click()
-        
+        tab = await self.wait_for_tab("Work Orders")
+        await tab.click(timeout=30000)
+
         # Wait for the iframe to load
-        await self.page.wait_for_timeout(3000)
-        
+        await self.page.wait_for_timeout(8000)
+        await self.wait_for_mask_clear()
+
         frame = await self.get_work_order_frame()
-        
-        print("Clicking refresh button (My Work Monitor is default)...")
-        await frame.locator(WO_LOCATORS["refresh_button"]).click()
-        
+
+        # 'My Work Monitor' is the default dataspy view - no dropdown needed.
+        # Expand Right reveals the grid toolbar containing the export button.
+        await self.reveal_grid_toolbar(frame)
+
         # Wait for data to load
-        await self.page.wait_for_load_state('networkidle')
+        await self.wait_for_network_idle()
         await self.page.wait_for_timeout(2000)
-        
+
         return frame
-    
+
     async def export_work_orders_via_download(self, output_path: str) -> str:
         """Export work orders by clicking the export button and downloading the XLSX."""
         print("\n=== Exporting Work Orders via Download ===")
-        
+
         frame = await self.navigate_to_work_orders()
-        
-        print("Clicking export button to download XLSX...")
+
+        # 'Save Grid To Excel' - stable class uft-id-gridexportexcel
+        export = frame.locator(WO_LOCATORS["export_button"])
+        if await export.count() == 0:
+            export = frame.locator(WO_LOCATORS["export_button_fallback"])
+        if await export.count() == 0:
+            raise RuntimeError(
+                "Could not find the 'Save Grid To Excel' button after expanding "
+                "the grid toolbar."
+            )
+
+        print("Clicking 'Save Grid To Excel' to download XLSX...")
         # Use expect_download to capture the download - click within iframe context
         # Increase timeout for download to start
         async with self.page.expect_download(timeout=120000) as download_info:
-            await frame.locator(WO_LOCATORS["export_button"]).click()
-        
+            await export.first.click()
+
         download = await download_info.value
         download_path = await download.path()
-        
+
         # Move the downloaded file to the desired output path
         import shutil
         shutil.move(download_path, output_path)
-        
+
         print(f"Work orders exported to: {output_path}")
         return output_path
     
     async def export_work_orders(self, max_records: int = 0) -> List[Dict]:
         """Export all work orders from WSJOBS (legacy method - paginate through listbox)."""
         print("\n=== Exporting Work Orders (Legacy Method) ===")
-        
+
         # Navigate to Work Orders
         wo_url = f"{self.base_url}/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSJOBS"
         await self.page.goto(wo_url, wait_until='networkidle')
-        
+
         frame = await self.get_list_frame()
-        
+
         # Wait for listbox to load
         await frame.locator(WO_LOCATORS["listbox"]).wait_for(state='visible', timeout=15000)
-        
+
         records = await self.paginate_listbox(frame, max_records)
         print(f"Exported {len(records)} work orders")
         return records
-    
+
+    async def navigate_to_assets(self):
+        """Navigate to the Assets tab and reveal the grid toolbar."""
+        await self.goto_eam_shell()
+
+        print("Clicking Assets tab...")
+        tab = await self.wait_for_tab("Assets")
+        await tab.click(timeout=30000)
+
+        await self.page.wait_for_timeout(10000)
+        await self.wait_for_mask_clear()
+        frame = await self.get_frame_by_sfn(ASSET_LOCATORS["sfn"])
+
+        # Expand Right reveals the grid toolbar containing the export button
+        expand = frame.locator(ASSET_LOCATORS["expand_right_button"])
+        if await expand.count() == 0:
+            raise RuntimeError(
+                "Could not find the 'Expand Right' button in the Assets frame."
+            )
+        print("Clicking 'Expand Right' to reveal the grid toolbar...")
+        await expand.first.click()
+        await self.page.wait_for_timeout(5000)
+        await self.wait_for_mask_clear()
+
+        await self.wait_for_network_idle()
+        await self.page.wait_for_timeout(2000)
+        return frame
+
+    async def export_assets_via_download(self, output_path: str) -> str:
+        """Export assets by clicking 'Save Grid To Excel' and downloading the XLSX."""
+        print("\n=== Exporting Assets via Download ===")
+
+        frame = await self.navigate_to_assets()
+
+        export = frame.locator(ASSET_LOCATORS["export_button"])
+        if await export.count() == 0:
+            export = frame.locator(ASSET_LOCATORS["export_button_fallback"])
+        if await export.count() == 0:
+            raise RuntimeError(
+                "Could not find the 'Save Grid To Excel' button after expanding "
+                "the grid toolbar."
+            )
+
+        print("Clicking 'Save Grid To Excel' to download XLSX...")
+        async with self.page.expect_download(timeout=180000) as download_info:
+            await export.first.click()
+
+        download = await download_info.value
+        download_path = await download.path()
+
+        import shutil
+        shutil.move(download_path, output_path)
+
+        print(f"Assets exported to: {output_path}")
+        return output_path
+
     async def export_assets(self, max_records: int = 0) -> List[Dict]:
-        """Export all assets from OSOBJA."""
-        print("\n=== Exporting Assets ===")
-        
+        """Export all assets from OSOBJA (legacy method - paginate through listbox)."""
+        print("\n=== Exporting Assets (Legacy Method) ===")
+
         # Navigate to Assets
         asset_url = f"{self.base_url}/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSOBJA"
         await self.page.goto(asset_url, wait_until='networkidle')
-        
-        frame = await self.get_list_frame()
-        
+
+        frame = await self.get_frame_by_sfn(ASSET_LOCATORS["sfn"])
+
         # Wait for listbox to load
         await frame.locator(ASSET_LOCATORS["listbox"]).wait_for(state='visible', timeout=15000)
-        
+
         records = []
         processed = 0
-        
+
         while True:
             options = frame.locator(ASSET_LOCATORS["listbox_options"])
             count = await options.count()
-            
+
             if count == 0:
                 print("No options found in asset listbox")
                 break
-            
+
             print(f"Found {count} asset options on current page")
-            
+
             for i in range(count):
                 if max_records and processed >= max_records:
                     break
-                    
+
                 option = options.nth(i)
                 asset_text = await option.text_content()
                 print(f"  Processing {processed + 1}: {asset_text.strip()[:50]}")
-                
+
                 await option.click()
                 await self.page.wait_for_timeout(500)
-                
+
                 record = await self.extract_asset_fields(frame)
                 records.append(asdict(record))
                 processed += 1
-            
+
             if max_records and processed >= max_records:
                 break
-            
+
             next_btn = frame.locator(ASSET_LOCATORS["next_page"])
             if await next_btn.count() > 0 and await next_btn.is_enabled():
                 print("  Going to next page...")
                 await next_btn.click()
-                await self.page.wait_for_load_state('networkidle')
+                await self.wait_for_network_idle()
                 await self.page.wait_for_timeout(1000)
             else:
                 print("  No more pages")
                 break
-        
+
         print(f"Exported {len(records)} assets")
         return records
 
 
 def write_xlsx(work_orders: List[Dict], assets: List[Dict], output_path: str):
-    """Write work orders and assets to XLSX with formatting."""
+    """Write work orders and assets to XLSX with formatting.
+
+    Column headers use the same human-readable labels EAM uses in its own
+    export, so the Work Order Monitor can import the file directly.
+    """
     wb = openpyxl.Workbook()
     
     # Work Orders sheet
@@ -312,8 +688,9 @@ def write_xlsx(work_orders: List[Dict], assets: List[Dict], output_path: str):
         ws_wo = wb.active
         ws_wo.title = "Work Orders"
         
-        # Headers
-        wo_headers = list(WorkOrderRecord().__annotations__.keys())
+        # Headers - use EAM's own labels so the monitor can import them
+        wo_fields = list(WorkOrderRecord().__annotations__.keys())
+        wo_headers = [EAM_OUTPUT_HEADERS.get(f, f) for f in wo_fields]
         for col, header in enumerate(wo_headers, 1):
             cell = ws_wo.cell(row=1, column=col, value=header)
             cell.font = Font(bold=True)
@@ -323,8 +700,8 @@ def write_xlsx(work_orders: List[Dict], assets: List[Dict], output_path: str):
         
         # Data
         for row_idx, record in enumerate(work_orders, 2):
-            for col_idx, header in enumerate(wo_headers, 1):
-                ws_wo.cell(row=row_idx, column=col_idx, value=record.get(header, ""))
+            for col_idx, field in enumerate(wo_fields, 1):
+                ws_wo.cell(row=row_idx, column=col_idx, value=record.get(field, ""))
         
         # Auto-fit columns
         for col in ws_wo.columns:
@@ -347,7 +724,8 @@ def write_xlsx(work_orders: List[Dict], assets: List[Dict], output_path: str):
             ws_asset = wb.active
             ws_asset.title = "Assets"
         
-        asset_headers = list(AssetRecord().__annotations__.keys())
+        asset_fields = list(AssetRecord().__annotations__.keys())
+        asset_headers = [EAM_OUTPUT_HEADERS.get(f, f) for f in asset_fields]
         for col, header in enumerate(asset_headers, 1):
             cell = ws_asset.cell(row=1, column=col, value=header)
             cell.font = Font(bold=True, color="FFFFFF")
@@ -355,8 +733,8 @@ def write_xlsx(work_orders: List[Dict], assets: List[Dict], output_path: str):
             cell.alignment = Alignment(horizontal="center", wrap_text=True)
         
         for row_idx, record in enumerate(assets, 2):
-            for col_idx, header in enumerate(asset_headers, 1):
-                ws_asset.cell(row=row_idx, column=col_idx, value=record.get(header, ""))
+            for col_idx, field in enumerate(asset_fields, 1):
+                ws_asset.cell(row=row_idx, column=col_idx, value=record.get(field, ""))
         
         for col in ws_asset.columns:
             max_length = 0
@@ -413,21 +791,23 @@ async def main():
         if args.include_workorders:
             if args.use_download:
                 # Use the download-based export (clicks export button)
-                wo_output = args.output.replace('.xlsx', '_workorders.xlsx')
+                wo_output = str(Path(args.output).with_name(
+                    Path(args.output).stem + '_workorders.xlsx'))
                 await exporter.export_work_orders_via_download(wo_output)
-                # Read the downloaded file to get records for combined XLSX
-                import openpyxl
-                wb = openpyxl.load_workbook(wo_output)
-                ws = wb.active
-                headers = [cell.value for cell in ws[1]]
-                for row in ws.iter_rows(min_row=2, values_only=True):
-                    work_orders.append(dict(zip(headers, row)))
+                # Read the downloaded file, translating EAM headers to internal names
+                work_orders = read_eam_xlsx(wo_output, EAM_WO_HEADER_MAP)
             else:
                 work_orders = await exporter.export_work_orders(args.max_records)
-        
+
         if args.include_assets:
-            assets = await exporter.export_assets(args.max_records)
-        
+            if args.use_download:
+                asset_output = str(Path(args.output).with_name(
+                    Path(args.output).stem + '_assets.xlsx'))
+                await exporter.export_assets_via_download(asset_output)
+                assets = read_eam_xlsx(asset_output, EAM_ASSET_HEADER_MAP)
+            else:
+                assets = await exporter.export_assets(args.max_records)
+
         if work_orders or assets:
             write_xlsx(work_orders, assets, args.output)
             print(f"\nDone! Exported {len(work_orders)} work orders and {len(assets)} assets")
