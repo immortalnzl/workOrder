@@ -25,7 +25,7 @@ WO_LOCATORS = {
     
     # Export buttons
     "refresh_button": "#button-1054",
-    "export_button": "#button-1131",
+    "export_button": "#button-1133",
     
     # Record view form fields (after clicking an option)
     "record_form": "form",

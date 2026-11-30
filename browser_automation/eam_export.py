@@ -190,18 +190,14 @@ class EAMExporter:
         await self.page.goto(COMMON_LOCATORS["eam_login_url"], wait_until='networkidle')
         
         print("Clicking Work Orders tab...")
-        await self.page.click(WO_LOCATORS["work_orders_tab"])
+        await self.page.get_by_role("tab", name="Work Orders").click()
         
         # Wait for the iframe to load
         await self.page.wait_for_timeout(3000)
         
         frame = await self.get_work_order_frame()
         
-        print("Selecting 'My Work Monitor' from Dataspy dropdown...")
-        await frame.get_by_role("combobox", name="Dataspy:").click()
-        await frame.get_by_role("option", name="My Work Monitor").click()
-        
-        print("Clicking refresh button...")
+        print("Clicking refresh button (My Work Monitor is default)...")
         await frame.locator(WO_LOCATORS["refresh_button"]).click()
         
         # Wait for data to load
@@ -217,8 +213,9 @@ class EAMExporter:
         frame = await self.navigate_to_work_orders()
         
         print("Clicking export button to download XLSX...")
-        # Use expect_download to capture the download
-        async with self.page.expect_download() as download_info:
+        # Use expect_download to capture the download - click within iframe context
+        # Increase timeout for download to start
+        async with self.page.expect_download(timeout=120000) as download_info:
             await frame.locator(WO_LOCATORS["export_button"]).click()
         
         download = await download_info.value
