@@ -109,6 +109,41 @@ rather than dropped: they are slugified into internal field names
 (`Purchase Order Number` → `purchase_order_number`) and written back out with
 a readable label. Known fields keep their original EAM labels.
 
+### PRD vs TST — the complete difference list
+
+Both tenants were mapped side by side with the same script (menu tree, page
+DOM, and raw exported XLSX headers). The two environments are almost
+identical — **only two differences exist**:
+
+| # | Difference | Detail |
+| - | ---------- | ------ |
+| 1 | **PRD-only page** | `Work > Setup > Archived Events` — SFN `WSJOBA`, menu class `uft-id-menuitem-wsjoba-wsjoba`. 242 PRD menu leaves vs 241 in TST; the other 241 are identical with no SFN changes. |
+| 2 | **PRD-only field** | `udfchar26` — an extra unlabelled text input on the Assets (`OSOBJA`) record form. |
+
+Everything else matches exactly:
+
+- **Exported columns are identical** — 20 work-order columns and 17 raw asset
+  columns in both environments (23 in the combined file).
+- **Page DOMs match** for `WSJOBS`, `OSOBJA`, `SSRECV`, `SSPART` and `PSPORD`
+  — same fields, buttons, tabs and grid labels.
+- PRD additionally exposes a 7th top-level menu, **Vehicles**, which is
+  irrelevant to the work-order export pipeline and is not mapped further.
+
+These differences are recorded in `eam_locators.py`:
+
+```python
+from eam_locators import ENVIRONMENT_DIFFS, get_environment_diffs, ARCHIVED_EVENTS_LOCATORS
+
+get_environment_diffs("PRD")["pages"]        # {'Work > Setup > Archived Events': {...}}
+get_environment_diffs("PRD")["asset_fields"] # {'udfchar26': "input[name='udfchar26']"}
+```
+
+`ARCHIVED_EVENTS_LOCATORS` holds the `WSJOBA` page selectors. Note that this
+page is unusual: it does **not** live in a tab iframe. Its content is
+injected into the main shell as `div#wsjoba-<n>` (class `uft-screen`), and
+its request URL carries no `SYSTEM_FUNCTION_NAME` parameter — so the usual
+`get_frame_by_sfn()` lookup cannot resolve it.
+
 ## Session Reuse (Connect to Existing Browser)
 
 You can connect to an already-running Chrome browser to reuse an existing EAM session:

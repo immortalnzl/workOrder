@@ -160,6 +160,92 @@ ASSET_LOCATORS = {
 }
 
 # ============================================================
+# ARCHIVED EVENTS (WSJOBA) LOCATORS - PRD ONLY
+# ============================================================
+# PRD-only page under Work > Setup.  Unlike WSJOBS/OSOBJA it does NOT
+# live in a tab iframe: the content is injected into the MAIN shell as
+# ``div#wsjoba-<n>`` (class ``uft-screen``) and the backing request URL
+# is ``/web/base/WSJOBA?USER_FUNCTION_NAME=WSJOBA&FUNCTION_CLASS=WEBL``
+# with no SYSTEM_FUNCTION_NAME query parameter.
+#
+# The grid renders as a standard ExtJS grid (not the gsMain summary
+# view), so its columns come from the grid header row.
+ARCHIVED_EVENTS_LOCATORS = {
+    "sfn": "WSJOBA",
+    "menu_path": "Work > Setup > Archived Events",
+    "menu_class": "uft-id-menuitem-wsjoba-wsjoba",
+    "tab_name": "Archived Events",
+
+    # The screen container is injected into the main shell document.
+    "screen_container": "div[id^='wsjoba-'][class*='uft-screen']",
+    "screen_container_prefix": "wsjoba-",
+
+    # Grid toolbar - same pattern as the other list screens.
+    "expand_right_button": "a[data-qtip^='Expand Right']",
+    "export_button": "a.uft-id-gridexportexcel",
+    "export_button_fallback": "a[data-qtip='Save Grid To Excel']",
+
+    # Grid header cells carry the column labels.  The label text lives in
+    # ``span.x-column-header-text-inner`` inside the header container
+    # (``div.x-grid-header-ct``); the grid itself is ``div[id^='readonlygrid-']``.
+    "grid": "div[id^='readonlygrid-']",
+    "grid_header_container": "div.x-grid-header-ct",
+    "grid_header_text": "span.x-column-header-text-inner",
+    "grid_cell": "td.x-grid-cell",
+
+    # Filter / dataspy controls (names verified live on PRD).
+    "fields": {
+        "esearch": "input[name='esearch']",
+        "dataspylist": "input[name='dataspylist']",
+        "filterfields": "input[name='filterfields']",
+        "selfiltervaluectrl": "input[name='selfiltervaluectrl']",
+        "showfilter": "input[name='showfilter']",
+        "organization": "input[name='ff_organization']",
+        "department": "input[name='ff_department']",
+        "workordernum": "input[name='ff_workordernum']",
+        "datecreated": "input[name='ff_datecreated']",
+        "udfdate03": "input[name='ff_udfdate03']",
+        "equipment": "input[name='ff_equipment']",
+        "udfchar12": "input[name='ff_udfchar12']",
+        "description": "input[name='ff_description']",
+        "workorderstatus": "input[name='ff_workorderstatus_display']",
+        "woclass": "input[name='ff_woclass']",
+        "reportedby": "input[name='ff_reportedby']",
+        "schedstartdate": "input[name='ff_schedstartdate']",
+        "costcode": "input[name='ff_costcode']",
+        "rejectreason": "input[name='ff_rejectreason']",
+        "location": "input[name='ff_location']",
+        "locationorg": "input[name='ff_locationorg']",
+        "pmcode": "input[name='ff_pmcode']",
+        "udfchar13": "input[name='ff_udfchar13']",
+        "customer": "input[name='ff_customer']",
+    },
+
+    # Grid columns (verified live on PRD, 2026-12-01).
+    "grid_columns": [
+        "Organization",
+        "Service Contact",
+        "Work Order",
+        "Date Created",
+        "Date Closed",
+        "Equipment",
+        "Equip Custom Descript",
+        "Description",
+        "Status",
+        "WO IPM Class",
+        "Reported By",
+        "Sched. Start Date",
+        "RC Code",
+        "Reject Reason",
+        "Location",
+        "Location Org.",
+        "IPM Schedule",
+        "Elect. Class/Type",
+        "Customer",
+    ],
+}
+
+# ============================================================
 # COMMON LOCATORS (SSO, Navigation)
 # ============================================================
 COMMON_LOCATORS = {
@@ -183,6 +269,10 @@ COMMON_LOCATORS = {
 
     # --- Main menu buttons (Work / Materials / Equipment / ...) --
     # These are the six top-level menus in the EAM header.
+    # NOTE: PRD additionally exposes a "Vehicles" menu (see
+    # :data:`ENVIRONMENT_DIFFS`).  The ExtJS ids are session-dynamic, so
+    # resolve these by their visible inner text at runtime rather than by
+    # the numeric id.
     "menu_buttons": {
         "Work": "a.x-btn:has-text('Work')",
         "Materials": "a.x-btn:has-text('Materials')",
@@ -291,4 +381,67 @@ SFN_MAP = {
     "Purchasing > PO Receipts": "SSRECV",
     # Materials
     "Materials > Parts": "SSPART",
+    # PRD only (see ENVIRONMENT_DIFFS)
+    "Work > Setup > Archived Events": "WSJOBA",
 }
+
+# ============================================================
+# ENVIRONMENT DIFFERENCES (PRD vs TST)
+# ============================================================
+# PRD and TST share the same EAM host and the same application code; only
+# the tenant differs.  A full side-by-side mapping (menu tree + page DOM +
+# exported XLSX headers) was run against both tenants on 2026-12-01 and
+# produced exactly the differences listed below.  Everything else is
+# identical, so the shared locators above apply to both environments.
+#
+#   * Menu tree: 242 PRD leaves vs 241 TST leaves -> 1 PRD-only page.
+#   * Page DOM:  WSJOBS / OSOBJA / SSRECV / SSPART / PSPORD all match
+#     except for one extra asset field (see ``asset_fields`` below).
+#   * Exports:   raw XLSX headers are byte-for-byte identical (20 work
+#     order columns, 17 asset columns in both environments).
+ENVIRONMENT_DIFFS = {
+    "PRD": {
+        # --- PRD-only menu pages ---------------------------------
+        "pages": {
+            "Work > Setup > Archived Events": {
+                "sfn": "WSJOBA",
+                "menu_class": "uft-id-menuitem-wsjoba-wsjoba",
+                # The page renders into the MAIN shell (div#wsjoba-NNNN,
+                # class "uft-screen") rather than into a tab iframe, and
+                # its request URL carries no SYSTEM_FUNCTION_NAME query
+                # param - so get_frame_by_sfn() cannot resolve it.
+                "container_prefix": "wsjoba-",
+                "container_class": "uft-screen",
+                "tab_name": "Archived Events",
+            },
+        },
+
+        # --- PRD-only form fields --------------------------------
+        # Extra unlabelled text input on the Assets (OSOBJA) record form.
+        "asset_fields": {
+            "udfchar26": "input[name='udfchar26']",
+        },
+
+        # --- PRD-only top-level menus ----------------------------
+        # "Vehicles" is irrelevant to the work-order export pipeline and
+        # is intentionally not mapped further.
+        "menu_buttons": ["Vehicles"],
+    },
+    "TST": {
+        "pages": {},
+        "asset_fields": {},
+        "menu_buttons": [],
+    },
+}
+
+
+def get_environment_diffs(environment=None):
+    """Return the PRD/TST difference map for an environment.
+
+    Returns a dict with ``pages``, ``asset_fields`` and ``menu_buttons``
+    keys.  Unknown environments fall back to an empty diff set.
+    """
+    env_key = str(environment or DEFAULT_ENVIRONMENT).strip().upper()
+    return ENVIRONMENT_DIFFS.get(
+        env_key, {"pages": {}, "asset_fields": {}, "menu_buttons": []}
+    )
