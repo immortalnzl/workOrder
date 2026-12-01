@@ -351,6 +351,9 @@ class EAMExporter:
         self.context: Optional[BrowserContext] = None
         self.page: Optional[Page] = None
         self._owns_browser = cdp_endpoint is None  # Only close browser if we created it
+        # Optional credentials, used only to recover an expired EAM session.
+        self.username: Optional[str] = None
+        self.password: Optional[str] = None
         
     async def __aenter__(self):
         self.playwright = await async_playwright().start()
@@ -406,32 +409,60 @@ class EAMExporter:
             await self.playwright.stop()
     
     async def login_sso(self, username: str, password: str):
-        """Handle Microsoft Entra ID SSO login."""
+        """Handle Microsoft Entra ID SSO login.
+
+        Works both for a browser we launched ourselves and for one we
+        attached to over CDP (the Docker deployment signs in through the
+        shared Chrome container).
+        """
         print(f"Navigating to EAM login page ({self.environment})...")
-        # Use the environment-specific login URL (tenant code differs TST/PRD)
-        await self.page.goto(self.login_url, wait_until='networkidle')
-        
+        # Use the environment-specific login URL (tenant code differs TST/PRD).
+        # 'networkidle' is unreliable on the EAM shell (it holds long-lived
+        # connections), so wait for 'domcontentloaded' instead.
+        await self.page.goto(self.login_url, wait_until='domcontentloaded')
+
         # Wait for Microsoft login page
         await self.page.wait_for_selector(COMMON_LOCATORS["sso_username"], timeout=30000)
-        
+
         print("Entering credentials...")
         await self.page.fill(COMMON_LOCATORS["sso_username"], username)
         await self.page.click(COMMON_LOCATORS["sso_next"])
-        
+
         await self.page.wait_for_selector(COMMON_LOCATORS["sso_password"], timeout=15000)
         await self.page.fill(COMMON_LOCATORS["sso_password"], password)
         await self.page.click(COMMON_LOCATORS["sso_signin"])
-        
+
         # Handle "Stay signed in?" prompt
         try:
             await self.page.wait_for_selector(COMMON_LOCATORS["sso_stay_signed_in"], timeout=10000)
             await self.page.click(COMMON_LOCATORS["sso_stay_signed_in"])
         except:
             pass  # Prompt may not appear
-        
+
         # Wait for redirect to EAM main page
         await self.wait_for_network_idle()
         print("Login complete!")
+
+    async def ensure_signed_in(self, username: Optional[str] = None,
+                               password: Optional[str] = None) -> bool:
+        """Make sure the browser holds a valid EAM session.
+
+        Returns True when a session is available.  If the current page is
+        already inside the EAM shell the existing session is reused; only
+        when it is not do we perform an SSO login (which needs credentials).
+        """
+        current = (self.page.url or '').lower()
+        if '/web/base/' in current and 'logindisp' not in current:
+            print("Existing EAM session detected - reusing it.")
+            return True
+
+        if not (username and password):
+            print("No EAM session and no credentials available.")
+            return False
+
+        print("No EAM session - performing SSO login...")
+        await self.login_sso(username, password)
+        return True
     
     async def wait_for_network_idle(self, timeout_ms: int = 15000) -> None:
         """Wait for network idle, but never fail because of it.
@@ -510,12 +541,17 @@ class EAMExporter:
         # Give the grid toolbar time to render
         await self.page.wait_for_timeout(5000)
 
-    async def goto_eam_shell(self):
+    async def goto_eam_shell(self, username: Optional[str] = None,
+                             password: Optional[str] = None):
         """Navigate to the EAM login URL and wait for the shell to settle.
 
         The login URL bounces through the Microsoft Entra SSO redirect chain
         before landing on /web/base/COMMON.  Waiting for 'domcontentloaded'
         catches the intermediate SSO page, so poll until the URL settles.
+
+        If the session has expired and credentials are available, sign in
+        automatically instead of failing.  This is what lets the Docker
+        deployment recover on its own after the SSO session times out.
         """
         print(f"Navigating to login URL to establish session ({self.environment})...")
         await self.page.goto(self.login_url, wait_until='domcontentloaded')
@@ -536,6 +572,13 @@ class EAMExporter:
 
         current_url = self.page.url.lower()
         if 'login.microsoftonline.com' in current_url or 'samlconnect' in current_url:
+            if username and password:
+                print("EAM session expired - signing in again...")
+                await self.login_sso(username, password)
+                # login_sso leaves us on the EAM shell; confirm it loaded.
+                await self.page.wait_for_timeout(3000)
+                if '/web/base/common' in (self.page.url or '').lower():
+                    return
             raise RuntimeError(
                 "Not signed in to EAM. Please sign in using the Chrome window "
                 "(started with --remote-debugging-port=9222) and try again."
@@ -590,7 +633,7 @@ class EAMExporter:
         """Navigate to Work Orders using the recorded workflow."""
         # Always navigate to login URL first to ensure session is valid
         # This redirects to COMMON with a fresh session
-        await self.goto_eam_shell()
+        await self.goto_eam_shell(self.username, self.password)
 
         print("Clicking Work Orders tab...")
         await self.click_tab("Work Orders")
@@ -662,7 +705,7 @@ class EAMExporter:
 
     async def navigate_to_assets(self):
         """Navigate to the Assets tab and reveal the grid toolbar."""
-        await self.goto_eam_shell()
+        await self.goto_eam_shell(self.username, self.password)
 
         print("Clicking Assets tab...")
         await self.click_tab("Assets")

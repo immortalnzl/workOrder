@@ -291,3 +291,20 @@ The Import & Data tab now has:
 - **📥 Import Downloaded XLSX** - Manually imports a previously exported file
 - **Headless Mode** - Run browser in background
 - **Use Existing Session** - Connect to Chrome via CDP (requires Chrome started with --remote-debugging-port=9222)
+
+## Docker Deployment
+
+The whole stack (browser, export server, and web UI) can be run with Docker
+Compose on any machine — no Python, Playwright, or Chrome installation
+required on the host:
+
+```sh
+cp .env.example .env
+docker compose up -d --build
+```
+
+Open the monitor at `http://<host>:8080/`. The EAM sign-in happens inside the
+container's browser through a noVNC console at `http://<host>:6080/vnc.html`.
+
+See [DOCKER.md](../DOCKER.md) for the full deployment guide, configuration
+reference, and troubleshooting.

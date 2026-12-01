@@ -1,0 +1,81 @@
+# =============================================================================
+# EAM Work Order Monitor - container image
+# =============================================================================
+# One image serves two roles, selected by the command in docker-compose.yml:
+#
+#   eam-server  -> python eam_server.py   (HTTP API on :8765)
+#   monitor     -> static file server     (HTTP on :8080)
+#
+# Chromium is installed in the same image so the exporter can drive a real
+# browser.  In Compose the browser runs as its own container (see
+# docker-compose.yml) so the signed-in EAM session survives between exports.
+# =============================================================================
+
+FROM python:3.12-slim-bookworm
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
+    EAM_BASE_URL=https://se2.eam.hxgnsmartcloud.com \
+    EAM_ENVIRONMENT=TST \
+    EAM_TENANT=QVMKX1703101517_TST \
+    CDP_ENDPOINT=http://chromium:9222 \
+    EXPORT_DIR=/data
+
+# --- System packages ---------------------------------------------------------
+# Chromium + the fonts/libraries it needs, plus curl for the healthcheck.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        curl \
+        ca-certificates \
+        fonts-liberation \
+        fonts-noto-color-emoji \
+        fonts-noto-cjk \
+        libasound2 \
+        libatk-bridge2.0-0 \
+        libatk1.0-0 \
+        libatspi2.0-0 \
+        libcairo2 \
+        libcups2 \
+        libdbus-1-3 \
+        libdrm2 \
+        libgbm1 \
+        libglib2.0-0 \
+        libnspr4 \
+        libnss3 \
+        libpango-1.0-0 \
+        libx11-6 \
+        libxcb1 \
+        libxcomposite1 \
+        libxdamage1 \
+        libxext6 \
+        libxfixes3 \
+        libxkbcommon0 \
+        libxrandr2 \
+        xdg-utils \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# --- Python dependencies -----------------------------------------------------
+COPY browser_automation/requirements.txt /app/browser_automation/requirements.txt
+RUN pip install --no-cache-dir -r /app/browser_automation/requirements.txt
+
+# --- Playwright browser ------------------------------------------------------
+# Install the Chromium build that matches the Playwright Python package.
+RUN python -m playwright install --with-deps chromium
+
+# --- Application code --------------------------------------------------------
+COPY browser_automation/ /app/browser_automation/
+COPY "work-order-monitor 22 1.html" /app/monitor/
+COPY docker/entrypoint-monitor.sh /app/docker/entrypoint-monitor.sh
+RUN chmod +x /app/docker/entrypoint-monitor.sh
+
+# Export output lives on a volume so the finished XLSX survives restarts.
+RUN mkdir -p /data /app/monitor
+VOLUME ["/data"]
+
+EXPOSE 8765 8080
+
+# Default to the export server; Compose overrides the command per service.
+CMD ["python", "/app/browser_automation/eam_server.py", "--host", "0.0.0.0", "--port", "8765"]

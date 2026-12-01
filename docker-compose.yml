@@ -1,0 +1,124 @@
+# =============================================================================
+# EAM Work Order Monitor - Docker Compose stack
+# =============================================================================
+# Three services:
+#
+#   chromium    Chrome with remote debugging; holds the signed-in EAM session
+#   eam-server  Python export API; drives Chrome over CDP, writes the XLSX
+#   monitor     Static web UI; talks to eam-server from the browser
+#
+# Start everything:
+#     docker compose up -d --build
+#
+# Open the monitor at http://<host>:8080/
+#
+# The browser needs to reach eam-server.  By default the monitor derives the
+# address from its own host (same machine, port 8765), which works for a home
+# server.  Set SERVER_BASE in .env if the two are published on different
+# hostnames.
+# =============================================================================
+
+services:
+  chromium:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.chromium
+    image: workorder-monitor/chromium:latest
+    container_name: workorder-chromium
+    restart: unless-stopped
+    # The EAM session lives in the browser profile, so keep it on a volume.
+    volumes:
+      - chrome-profile:/chrome-profile
+    ports:
+      # Exposed so you can open the browser's own debugging view if needed.
+      - "${CDP_PORT:-9222}:9222"
+      # noVNC console - sign in to EAM from any browser at
+      # http://<host>:<NOVNC_PORT>/vnc.html
+      - "${NOVNC_PORT:-6080}:6080"
+    shm_size: "1gb"
+    environment:
+      CDP_PORT: "9222"
+      CHROME_PROFILE: /chrome-profile
+      DISPLAY: ":99"
+      VNC_PORT: "5900"
+      NOVNC_PORT: "6080"
+      # Set to 1 to skip the display/noVNC stack (requires EAM credentials).
+      HEADLESS: "${HEADLESS:-0}"
+      # Optional password for the noVNC console.
+      VNC_PASSWORD: "${VNC_PASSWORD:-}"
+      # Open the EAM login page on start-up so the noVNC console shows the
+      # sign-in form straight away.
+      EAM_LOGIN_URL: "${EAM_BASE_URL:-https://se2.eam.hxgnsmartcloud.com}/web/base/logindisp?tenant=${EAM_TENANT:-QVMKX1703101517_TST}"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9222/json/version"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  eam-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: workorder-monitor/server:latest
+    container_name: workorder-eam-server
+    restart: unless-stopped
+    depends_on:
+      chromium:
+        condition: service_healthy
+    ports:
+      - "${EAM_SERVER_PORT:-8765}:8765"
+    volumes:
+      # Finished exports are written here and served from /download.
+      - export-data:/data
+    environment:
+      # The exporter reaches Chrome by service name on the Compose network.
+      CDP_ENDPOINT: "http://chromium:9222"
+      # Finished exports are written to the mounted volume.
+      EXPORT_DIR: "/data"
+      EAM_BASE_URL: "${EAM_BASE_URL:-https://se2.eam.hxgnsmartcloud.com}"
+      EAM_ENVIRONMENT: "${EAM_ENVIRONMENT:-TST}"
+      EAM_TENANT: "${EAM_TENANT:-QVMKX1703101517_TST}"
+      # Optional: used only to recover an expired SSO session automatically.
+      EAM_USERNAME: "${EAM_USERNAME:-}"
+      EAM_PASSWORD: "${EAM_PASSWORD:-}"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8765/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  monitor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: workorder-monitor/server:latest
+    container_name: workorder-monitor
+    restart: unless-stopped
+    depends_on:
+      eam-server:
+        condition: service_healthy
+    ports:
+      - "${MONITOR_PORT:-8080}:8080"
+    environment:
+      MONITOR_PORT: "8080"
+      MONITOR_DIR: "/app/monitor"
+      # Public address of the export server.  Empty means "same host as the
+      # monitor, port 8765", which is correct for a single home server.
+      SERVER_BASE: "${SERVER_BASE:-}"
+      SERVER_PORT: "${EAM_SERVER_PORT:-8765}"
+      # Public address of the noVNC console showing the container's browser.
+      NOVNC_BASE: "${NOVNC_BASE:-}"
+      NOVNC_PORT: "${NOVNC_PORT:-6080}"
+    command: ["/app/docker/entrypoint-monitor.sh"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  chrome-profile:
+  export-data:

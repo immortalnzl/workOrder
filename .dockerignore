@@ -1,0 +1,35 @@
+# Keep the build context small and avoid leaking local state into the image.
+
+# Version control
+.git
+.gitignore
+.github
+
+# Python
+.venv
+venv
+env
+__pycache__
+*.py[cod]
+*.egg-info
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Generated exports
+*.xlsx
+*.csv
+!browser_automation/tests/fixtures/*.xlsx
+
+# Local runtime state
+*.log
+.DS_Store
+Thumbs.db
+*.swp
+.idea
+.vscode
+
+# Not needed at runtime
+n8n
+playwright
+*.bundle

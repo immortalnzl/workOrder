@@ -1,0 +1,169 @@
+#!/bin/sh
+# =============================================================================
+# Start Chromium with the DevTools Protocol enabled, plus a virtual display
+# and a noVNC bridge so the browser can be driven remotely.
+# =============================================================================
+# The exporter connects over CDP, so the browser must:
+#   * listen on a fixed port (9222 by default)
+#   * use a persistent profile directory (so the EAM SSO session survives)
+#   * not exit when the last tab is closed
+#
+# The profile lives on a Docker volume, so cookies persist across restarts.
+#
+# The EAM sign-in happens inside THIS browser, not in the user's own browser.
+# To make that possible the container runs:
+#
+#   Xvfb        virtual framebuffer (:99)
+#   x11vnc      exports the framebuffer over VNC (5900)
+#   websockify  serves noVNC over HTTP/WebSocket (6080)
+#
+# so the user can sign in at http://<host>:6080/vnc.html
+#
+# Set HEADLESS=1 to skip the display stack entirely (useful when
+# EAM_USERNAME/EAM_PASSWORD are set and the session can recover itself).
+# =============================================================================
+set -eu
+
+CDP_PORT="${CDP_PORT:-9222}"
+CHROME_PROFILE="${CHROME_PROFILE:-/chrome-profile}"
+DISPLAY="${DISPLAY:-:99}"
+VNC_PORT="${VNC_PORT:-5900}"
+NOVNC_PORT="${NOVNC_PORT:-6080}"
+HEADLESS="${HEADLESS:-0}"
+VNC_PASSWORD="${VNC_PASSWORD:-}"
+# Page to open on start-up.  Pointing this at the EAM login URL means the
+# noVNC console shows the sign-in form straight away instead of a blank tab.
+EAM_LOGIN_URL="${EAM_LOGIN_URL:-}"
+
+mkdir -p "$CHROME_PROFILE"
+
+# Playwright installs Chromium under PLAYWRIGHT_BROWSERS_PATH.  Fall back to
+# a system Chrome if the Playwright build is not present.
+CHROME_BIN=""
+for candidate in \
+    "${PLAYWRIGHT_BROWSERS_PATH:-/ms-playwright}/chromium-*/chrome-linux/chrome" \
+    /usr/bin/chromium \
+    /usr/bin/chromium-browser \
+    /usr/bin/google-chrome
+do
+    # shellcheck disable=SC2086
+    found=$(ls -1 $candidate 2>/dev/null | head -n 1 || true)
+    if [ -n "$found" ]; then
+        CHROME_BIN="$found"
+        break
+    fi
+done
+
+if [ -z "$CHROME_BIN" ]; then
+    echo "ERROR: no Chromium binary found." >&2
+    exit 1
+fi
+
+# -----------------------------------------------------------------------------
+# Background helpers
+# -----------------------------------------------------------------------------
+PIDS=""
+
+cleanup() {
+    for pid in $PIDS; do
+        kill "$pid" 2>/dev/null || true
+    done
+}
+trap cleanup EXIT INT TERM
+
+if [ "$HEADLESS" = "1" ]; then
+    echo "HEADLESS=1 - starting Chromium without a display or noVNC bridge."
+else
+    if ! command -v Xvfb >/dev/null 2>&1; then
+        echo "ERROR: Xvfb is not installed; cannot start the remote browser." >&2
+        echo "       Rebuild the image, or set HEADLESS=1." >&2
+        exit 1
+    fi
+
+    echo "Starting virtual display $DISPLAY (1920x1080x24)"
+    Xvfb "$DISPLAY" -screen 0 1920x1080x24 -nolisten tcp &
+    PIDS="$PIDS $!"
+
+    # Wait for the X server to accept connections.
+    i=0
+    while [ ! -e "/tmp/.X11-unix/X${DISPLAY#:}" ]; do
+        i=$((i + 1))
+        if [ "$i" -gt 50 ]; then
+            echo "ERROR: virtual display did not come up." >&2
+            exit 1
+        fi
+        sleep 0.2
+    done
+
+    # VNC password file (optional).  Using -rfbauth keeps the password out of
+    # the process list.
+    VNC_ARGS="-display $DISPLAY -forever -shared -rfbport $VNC_PORT -noxdamage -repeat"
+    if [ -n "$VNC_PASSWORD" ]; then
+        PASSFILE=/tmp/vnc.pass
+        x11vnc -storepasswd "$VNC_PASSWORD" "$PASSFILE" >/dev/null 2>&1
+        VNC_ARGS="$VNC_ARGS -rfbauth $PASSFILE"
+        echo "VNC password enabled."
+    else
+        VNC_ARGS="$VNC_ARGS -nopw"
+        echo "WARNING: noVNC is running without a password. Set VNC_PASSWORD in .env."
+    fi
+
+    echo "Starting x11vnc on :$VNC_PORT"
+    # shellcheck disable=SC2086
+    x11vnc $VNC_ARGS -quiet &
+    PIDS="$PIDS $!"
+
+    if command -v websockify >/dev/null 2>&1; then
+        NOVNC_WEB=""
+        for dir in /usr/share/novnc /usr/share/webapps/novnc /opt/novnc; do
+            if [ -f "$dir/vnc.html" ]; then
+                NOVNC_WEB="$dir"
+                break
+            fi
+        done
+        if [ -n "$NOVNC_WEB" ]; then
+            echo "Starting noVNC on :$NOVNC_PORT (web root $NOVNC_WEB)"
+            websockify --web="$NOVNC_WEB" "$NOVNC_PORT" "localhost:$VNC_PORT" &
+            PIDS="$PIDS $!"
+        else
+            echo "WARNING: noVNC web assets not found; skipping the noVNC bridge."
+        fi
+    else
+        echo "WARNING: websockify is not installed; skipping the noVNC bridge."
+    fi
+fi
+
+echo "Starting Chromium: $CHROME_BIN (CDP on :$CDP_PORT, profile $CHROME_PROFILE)"
+
+CHROME_ARGS="
+    --remote-debugging-address=0.0.0.0
+    --remote-debugging-port=$CDP_PORT
+    --user-data-dir=$CHROME_PROFILE
+    --no-first-run
+    --no-default-browser-check
+    --disable-dev-shm-usage
+    --disable-gpu
+    --no-sandbox
+    --disable-setuid-sandbox
+    --disable-features=Translate,MediaRouter
+    --disable-background-networking
+    --disable-sync
+    --metrics-recording-only
+    --mute-audio
+    --window-size=1920,1080
+"
+
+if [ "$HEADLESS" = "1" ]; then
+    CHROME_ARGS="$CHROME_ARGS --headless=new"
+else
+    CHROME_ARGS="$CHROME_ARGS --disable-infobars --start-maximized"
+fi
+
+START_URL="about:blank"
+if [ -n "$EAM_LOGIN_URL" ]; then
+    START_URL="$EAM_LOGIN_URL"
+    echo "Opening EAM login page: $START_URL"
+fi
+
+# shellcheck disable=SC2086
+exec "$CHROME_BIN" $CHROME_ARGS "$START_URL"

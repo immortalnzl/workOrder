@@ -35,6 +35,17 @@ except ImportError:
     sys.exit(1)
 
 
+# Default Chrome DevTools Protocol endpoint.  Inside Docker Compose this is
+# the `chromium` service; on a workstation it is the locally launched Chrome.
+# The browser UI can override it per-request by passing `endpoint`.
+DEFAULT_CDP_ENDPOINT = os.environ.get('CDP_ENDPOINT', 'http://127.0.0.1:9222').strip()
+
+# Directory where finished exports are written.  In Docker this is a mounted
+# volume so the XLSX survives a restart of the container.
+EXPORT_DIR = Path(os.environ.get('EXPORT_DIR', str(BASE_DIR))).resolve()
+EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+
+
 # Tracks the state of the most recent export so the browser can poll for
 # completion and then download the finished file automatically.
 EXPORT_STATE = {
@@ -107,7 +118,9 @@ class EAMExportHandler(BaseHTTPRequestHandler):
         if route == '/cdp-status':
             # Report whether a Chrome instance with remote debugging is
             # reachable, so the monitor can show an accurate connection badge.
-            endpoint = parse_qs(urlparse(self.path).query).get('endpoint', ['http://127.0.0.1:9222'])[0]
+            # An empty `endpoint` means "use the server's configured default".
+            endpoint = parse_qs(urlparse(self.path).query).get('endpoint', [''])[0].strip()
+            endpoint = endpoint or DEFAULT_CDP_ENDPOINT
             reachable, detail = check_cdp(endpoint)
             self._send_json(200, {'reachable': reachable, 'endpoint': endpoint, 'detail': detail})
             return
@@ -206,6 +219,14 @@ class EAMExportHandler(BaseHTTPRequestHandler):
         username = params.get('username')
         password = params.get('password')
 
+        # An empty CDP endpoint from the browser means "use the server default".
+        if cdp_endpoint is not None and not str(cdp_endpoint).strip():
+            cdp_endpoint = DEFAULT_CDP_ENDPOINT
+        # Fall back to the server's credentials when the browser did not send
+        # any (the browser deliberately never sends secrets).
+        username = username or os.environ.get('EAM_USERNAME')
+        password = password or os.environ.get('EAM_PASSWORD')
+
         # Resolve the environment (TST / PRD) up front so an invalid
         # environment fails fast with a clear message.
         try:
@@ -216,12 +237,12 @@ class EAMExportHandler(BaseHTTPRequestHandler):
             print(f"Export FAILED: {exc}", flush=True)
             return
 
-        # Resolve every output path against BASE_DIR up front so the file the
-        # browser downloads is the same file we just wrote, regardless of the
-        # server's working directory.
+        # Resolve every output path against EXPORT_DIR up front so the file
+        # the browser downloads is the same file we just wrote, regardless of
+        # the server's working directory.
         output_path = Path(output)
         if not output_path.is_absolute():
-            output_path = BASE_DIR / output_path
+            output_path = EXPORT_DIR / output_path
         output = str(output_path)
 
         print(f"Starting export: environment={env_config['environment']} "
@@ -231,14 +252,18 @@ class EAMExportHandler(BaseHTTPRequestHandler):
         async with EAMExporter(base_url, headless=headless, cdp_endpoint=cdp_endpoint,
                                environment=env_config['environment'],
                                tenant=env_config['tenant']) as exporter:
-            if not cdp_endpoint and username and password:
-                await exporter.login_sso(username, password)
-            elif cdp_endpoint:
-                print("Using existing browser session via CDP")
-            else:
-                print("Warning: No credentials and no CDP endpoint")
+            # Give the exporter the credentials so it can recover an expired
+            # EAM session by itself.
+            exporter.username = username
+            exporter.password = password
+
+            # Reuse an existing EAM session when there is one; otherwise sign
+            # in through SSO.  This works for both a locally launched browser
+            # and the shared Chrome container used by Docker Compose.
+            signed_in = await exporter.ensure_signed_in(username, password)
+            if not signed_in:
                 set_export_state(status='failed',
-                                 error='No credentials and no CDP endpoint - sign in to EAM first',
+                                 error='No EAM session and no credentials - sign in to EAM first',
                                  finishedAt=time.time())
                 return
 
@@ -288,9 +313,10 @@ class EAMExportHandler(BaseHTTPRequestHandler):
             print(f"Export ready for download: {output_path}", flush=True)
 
 
-def run_server(port=8765):
-    server = HTTPServer(('localhost', port), EAMExportHandler)
-    print(f"EAM Export Server running on http://localhost:{port}")
+def run_server(port=8765, host='0.0.0.0'):
+    server = HTTPServer((host, port), EAMExportHandler)
+    print(f"EAM Export Server running on http://{host}:{port}")
+    print(f"Default CDP endpoint: {DEFAULT_CDP_ENDPOINT}")
     print("POST to /export with JSON body to trigger export")
     print("Example:")
     print('  curl -X POST http://localhost:8765/export \\')
@@ -307,5 +333,7 @@ if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description='EAM Export HTTP Server')
     parser.add_argument('--port', type=int, default=8765, help='Port to listen on')
+    parser.add_argument('--host', default='0.0.0.0',
+                        help='Interface to bind (0.0.0.0 for containers)')
     args = parser.parse_args()
-    run_server(args.port)
+    run_server(args.port, args.host)

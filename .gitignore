@@ -17,9 +17,14 @@ __pycache__/
 # Logs and scratch output
 *.log
 
+# Docker / local deployment secrets and generated config
+.env
+config.js
+
 # OS / editor cruft
 .DS_Store
 Thumbs.db
 *.swp
 .idea/
 .vscode/
+

@@ -1,0 +1,78 @@
+# =============================================================================
+# Chromium with remote debugging (CDP) for the EAM exporter
+# =============================================================================
+# The exporter attaches to this browser over the Chrome DevTools Protocol.
+# Keeping it in its own container means the signed-in EAM session persists
+# between exports and between restarts of the export server.
+#
+# The profile directory lives on a named volume so cookies (and therefore the
+# SSO session) survive a container restart.
+# =============================================================================
+
+FROM python:3.12-slim-bookworm
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
+    CHROME_PROFILE=/chrome-profile \
+    CDP_PORT=9222 \
+    DISPLAY=:99 \
+    VNC_PORT=5900 \
+    NOVNC_PORT=6080 \
+    HEADLESS=0
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        curl \
+        ca-certificates \
+        fonts-liberation \
+        fonts-noto-color-emoji \
+        fonts-noto-cjk \
+        libasound2 \
+        libatk-bridge2.0-0 \
+        libatk1.0-0 \
+        libatspi2.0-0 \
+        libcairo2 \
+        libcups2 \
+        libdbus-1-3 \
+        libdrm2 \
+        libgbm1 \
+        libglib2.0-0 \
+        libnspr4 \
+        libnss3 \
+        libpango-1.0-0 \
+        libx11-6 \
+        libxcb1 \
+        libxcomposite1 \
+        libxdamage1 \
+        libxext6 \
+        libxfixes3 \
+        libxkbcommon0 \
+        libxrandr2 \
+        xdg-utils \
+        x11vnc \
+        xvfb \
+        novnc \
+        websockify \
+    && rm -rf /var/lib/apt/lists/*
+
+# Playwright's Chromium build is the one the exporter expects to attach to.
+COPY browser_automation/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt \
+    && python -m playwright install --with-deps chromium \
+    && rm -f /tmp/requirements.txt
+
+# A tiny helper so the container can report readiness on the CDP port.
+COPY docker/chrome-entrypoint.sh /usr/local/bin/chrome-entrypoint.sh
+RUN chmod +x /usr/local/bin/chrome-entrypoint.sh
+
+RUN mkdir -p /chrome-profile
+VOLUME ["/chrome-profile"]
+
+# 9222 = Chrome DevTools Protocol (used by the exporter)
+# 6080 = noVNC web console (used to sign in to EAM remotely)
+EXPOSE 9222 6080
+
+HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=5 \
+    CMD curl -fsS "http://127.0.0.1:${CDP_PORT}/json/version" || exit 1
+
+ENTRYPOINT ["/usr/local/bin/chrome-entrypoint.sh"]
