@@ -160,6 +160,218 @@ ASSET_LOCATORS = {
 }
 
 # ============================================================
+# ASSET RECORD (OSOBJA) LOCATORS - PRD
+# ============================================================
+# The asset LIST page (ASSET_LOCATORS above) is only half the story.  Opening
+# a single asset switches the screen into RECORD view:
+#
+#   Assets tab -> click a row in the asset grid -> click "Expand Left"
+#   (a.uft-id-collapseleft) -> the record panel slides in.
+#
+# "Expand Right" (a.uft-id-collapseright) is the inverse: it collapses the
+# record panel and returns to the list.  Both live in the record toolbar.
+#
+# The record screen is injected into the OSOBJA iframe as
+# ``div#osobja-<n>`` and contains a tab strip with 12 tabs.  Each tab owns
+# its OWN table - they are NOT the shared readonlygrid- panel, so every tab
+# needs its own grid selector.
+ASSET_RECORD_LOCATORS = {
+    "sfn": "OSOBJA",
+    "screen_container": "div[id^='osobja-']",
+
+    # --- Navigation from list -> record ------------------------------
+    # Click the first cell (column 0 = "Asset") of a grid row.
+    "list_grid": "div[id^='readonlygrid-']",
+    "list_grid_header_text": "div.x-grid-header-ct span.x-column-header-text-inner",
+    "list_grid_row": "tr.x-grid-row",
+    "list_grid_cell": "td.x-grid-cell",
+    "list_grid_asset_column": 0,
+    # Placeholder rows that are not real assets.
+    "list_grid_placeholders": ["-NOT APPLICABLE", "-UNKNOWN", "Not an Asset",
+                               "Asset number Unknown"],
+
+    # "Expand Left" opens the record panel; "Expand Right" closes it.
+    "expand_left_button": "a.uft-id-collapseleft",
+    "expand_right_button": "a.uft-id-collapseright",
+
+    # --- Record header -----------------------------------------------
+    "record_title": ".pagetitle",
+    "record_code": ".recordcode",
+    "record_desc": ".recorddesc",
+
+    # --- Record tabs --------------------------------------------------
+    # Tab anchors carry a stable uft-id-tab-<code> class.
+    "tab": "[role=tab][class*='uft-id-tab-']",
+    "tab_code_prefix": "uft-id-tab-",
+    "tabs": {
+        "record_view": "Record View",
+        "comments": "Comments",
+        "events": "Events",
+        "ipm_schedules": "IPM Schedules",
+        "parts_associated": "Parts Associated",
+        "costs": "Costs",
+        "warranties": "Warranties",
+        "material_usage": "Material Usage",
+        "structure": "Structure",
+        "documents": "Documents",
+        "experience": "Experience",
+        "elec_safe_results": "Elec.Safe.Results",
+    },
+    # Tab code -> (label, table kind).  "grid" = standard ExtJS grid,
+    # "tree" = treegrid panel, "report" = external Cognos iframe.
+    "tab_kinds": {
+        "cmt": ("Comments", "empty"),
+        "evt": ("Events", "grid"),
+        "ppm": ("IPM Schedules", "grid"),
+        "pas": ("Parts Associated", "grid"),
+        "cst": ("Costs", "grid"),
+        "wty": ("Warranties", "grid"),
+        "matl": ("Material Usage", "grid"),
+        "stc": ("Structure", "tree"),
+        "doc": ("Documents", "tree"),
+        "ut1": ("Experience", "report"),
+        "xer": ("Elec.Safe.Results", "grid"),
+    },
+
+    # --- Generic table selectors (each tab renders its own) -----------
+    "grid": "div.x-grid",
+    "grid_panel": "div[id^='readonlygrid-'], div[id^='treepanel-']",
+    "grid_header_text": "div.x-grid-header-ct span.x-column-header-text-inner",
+    "grid_row": "tr.x-grid-row",
+    "grid_row_div": "div.x-grid-row",
+    "grid_cell": "td.x-grid-cell",
+    "grid_cell_div": "div.x-grid-cell",
+    "grid_empty": "div.x-grid-empty",
+    "tree_panel": "div[id^='treepanel-']",
+
+    # Experience tab is a Cognos report in a nested iframe.
+    "report_iframe": "iframe[src*='runtabreport']",
+    "report_iframe_src_contains": "runtabreport",
+
+    # --- Record View fields (42 visible on PRD) ----------------------
+    # name -> (label, readonly)
+    "record_fields": {
+        "organization": ("Organization", True),
+        "equipmentno": ("", True),
+        "equipmentdesc": ("", True),
+        "assetstatus": ("Status", False),
+        "cust_1_CHAR_OBJ_EQ-0045UM": ("Maintenance Status", True),
+        "udfchar12": ("Requested Status", False),
+        "ownershiptype": ("Ownership Type", False),
+        "udfchar01": ("Custom Description", False),
+        "category": ("Equipment Model", False),
+        "class": ("Description Code", False),
+        "department": ("Service Contact", False),
+        "purchasingassetid": ("Finance Asset ID", False),
+        "oemsitesystemid": ("OEM Site/System ID", False),
+        "alias": ("EndUser Equip Alias ID", False),
+        "serialnumber": ("Serial Number", False),
+        "udfchar06": ("Firmware Revision", False),
+        "model": ("Manuf Model Ref", False),
+        "costcode": ("RC Code", False),
+        "cust_1_RENT_OBJ_AM-0045CAT1": ("Category of Asset", False),
+        "cust_1_RENT_OBJ_AM-0045ECT1": ("Elect. Class/Type", False),
+        "safety": ("Safety Comments", False),
+        "cust_1_NUM_OBJ_EQ-0045REPYR": ("Replace Year Estim.", True),
+        "commissiondate": ("Commission Date", False),
+        "equipmentvalue": ("Purchase Price", False),
+        "purchaseorder": ("Purchase Order #", False),
+        "udfnum01": ("FAR (FPIM) Price", True),
+        "udfnum02": ("FAR (FPIM) NBV", True),
+        "manufacturer": ("Manufacturer", False),
+        "udfchar03": ("Supplier", False),
+        "udfchar02": ("Agent", False),
+        "cust_1_DATE_OBJ_AM-0045EOL": ("End of Manufacture", False),
+        "cust_1_DATE_OBJ_AM-0045EOS": ("End of Support", False),
+        "parentasset": ("Parent Asset", False),
+        "costrollupparentasset": ("Cost Roll-up", False),
+        "location": ("Location (Site-Bld-Flr)", False),
+        "udfchar05": ("Room", False),
+        "phonenumber": ("Phone Number", False),
+        "cust_1_CHAR_OBJ_EQ-0045CONT": ("External Contract Ref", False),
+        "cust_1_RENT_OBJ_EQ-0045BATMA": ("Main Battery Part#", False),
+        "cust_1_CHAR_OBJ_EQ-0045BATTY": ("Battery Type/Capacity", False),
+        "cust_1_NUM_OBJ_EQ-0045BATEN": ("Batt. Endurance (hrs)", False),
+        "cust_1_DATE_OBJ_EQ-0045BATRE": ("Last Battery Replace", False),
+    },
+
+    # --- Grid columns per tab ----------------------------------------
+    "grid_columns": {
+        "evt": ["Event", "Organization", "Event Type", "Equipment",
+                "Description", "Type", "Service Contact", "Status",
+                "Assigned To", "Sched. Start Date", "Date Completed"],
+        "ppm": ["IPM", "Custom IPM Description", "Description",
+                "Work Order Org.", "Service Contact", "Location",
+                "Location Org.", "Perform Every", "Period UOM", "Due Date",
+                "Work Order", "Updated", "IPM Type", "WO IPM Class",
+                "RC Code", "Assigned To", "Date Deactivated",
+                "Date of Last WO", "Set ID"],
+        "pas": ["CE Part", "Description", "Part Org.", "Quantity", "UOM",
+                "From Model", "Component Location"],
+        "cst": ["Work Order", "Type", "Organization", "Currency",
+                "Material Cost", "Labour Cost", "Tool Cost", "Total Cost",
+                "Hours Worked", "Status", "Sched. End Date", "Description"],
+        "wty": ["Warranty", "Description", "Coverage Type", "Start Date",
+                "Expiration Date", "Active", "Duration", "Duration UOM",
+                "Threshold", "Threshold UOM", "UOM"],
+        "matl": ["Date", "CE Part", "Description", "Quantity", "Price",
+                 "Work Order", "Last Value", "Meter Unit", "WO Type"],
+        "stc": ["Type", "Code", "Organization"],
+        "xer": ["EST Performed By", "EST Date/Time", "EST Serial #",
+                "EST Asset #", "Elect Class/Type", "Test Sequence ID",
+                "Organization", "Equipment ID", "WO Number", "Pass/Fail",
+                "Comments", "Earth Bond", "Insulation Resistance",
+                "Insulation to Enclosure", "Insulation to APs",
+                "EST Line/Load", "Earth Leakage", "Earth Leakage-NO",
+                "Applied Part Leakage", "App.Part Leakage-NO",
+                "App.Part Leakage-EO", "Mains Contact", "Enclosure Leakage",
+                "Enclosure Leaka-NO", "Enclosure Leak-EO", "Lead/Cord Test",
+                "Spare 1", "Spare 2", "WO Update Status", "WO Updated Date",
+                "Record ID"],
+    },
+
+    # --- Filter fields per tab ---------------------------------------
+    # Every grid tab exposes the same filter-row pattern: a dataspy, a
+    # filter field list, and one ff_<column> input per grid column.
+    "filter_fields": {
+        "evt": ["ff_eventno", "ff_organization", "ff_eventtype",
+                "ff_equipment", "ff_description", "ff_wotype",
+                "ff_department", "ff_statusdisplay", "ff_assignedto",
+                "ff_schedstartdate", "ff_completiondate"],
+        "ppm": ["ff_pmschedule", "ff_udfchar31", "ff_description", "ff_woorg",
+                "ff_department", "ff_location", "ff_locationorg", "ff_period",
+                "ff_perioduom_display", "ff_duedate", "ff_workorder",
+                "ff_pmtype_display", "ff_class", "ff_costcode",
+                "ff_assignedto", "ff_datedeactivated", "ff_dateoflastwo",
+                "ff_setid"],
+        "pas": ["ff_papartcode", "ff_description", "ff_partorg", "ff_quantity",
+                "ff_partuom", "ff_partlocation"],
+        "cst": ["ff_workorder", "ff_jobtypedesc", "ff_organization",
+                "ff_currency", "ff_matcost", "ff_laborcost", "ff_toolcost",
+                "ff_totalcost", "ff_hrsworked", "ff_statusdisplay",
+                "ff_schedenddate", "ff_workorderdescription"],
+        "wty": ["ff_warrantycode", "ff_warrantydesc", "ff_coveragetype_display",
+                "ff_warstart", "ff_warexpire", "ff_duration", "ff_durationuom",
+                "ff_threshold", "ff_thresholduom", "ff_meterunit"],
+        "matl": ["ff_datevalue", "ff_partcode", "ff_partdescription", "ff_qty",
+                 "ff_price", "ff_workorder", "ff_lastvalue", "ff_meterunit",
+                 "ff_wotype_desc"],
+        "stc": ["ff_objutype", "ff_code", "ff_organization"],
+        "xer": ["ff_est_010", "ff_est_020", "ff_est_030", "ff_est_040",
+                "ff_est_050", "ff_est_060", "ff_est_070", "ff_est_080",
+                "ff_est_090", "ff_est_100", "ff_est_110a", "ff_est_200",
+                "ff_est_210", "ff_est_220", "ff_est_230", "ff_est_240",
+                "ff_est_250", "ff_est_260", "ff_est_270", "ff_est_280",
+                "ff_est_290", "ff_est_300", "ff_est_310", "ff_est_320",
+                "ff_est_330", "ff_est_340", "ff_est_350", "ff_est_360",
+                "ff_est_400", "ff_est_410", "ff_est_pk"],
+    },
+    # Shared filter controls present on every grid tab.
+    "common_filter_fields": ["dataspylist", "filterfields",
+                             "selfiltervaluectrl", "showfilter"],
+}
+
+# ============================================================
 # ARCHIVED EVENTS (WSJOBA) LOCATORS - PRD ONLY
 # ============================================================
 # PRD-only page under Work > Setup.  Unlike WSJOBS/OSOBJA it does NOT

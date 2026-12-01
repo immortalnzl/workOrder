@@ -144,6 +144,100 @@ injected into the main shell as `div#wsjoba-<n>` (class `uft-screen`), and
 its request URL carries no `SYSTEM_FUNCTION_NAME` parameter — so the usual
 `get_frame_by_sfn()` lookup cannot resolve it.
 
+## Asset Record (PRD)
+
+The asset **list** page (`ASSET_LOCATORS`) is only half the story. Opening a
+single asset switches the screen into **record view**, which exposes the
+asset's full detail set across 12 tabs.
+
+### The way in
+
+```
+Assets tab  →  click a row in the asset grid  →  click "Expand Left"
+```
+
+- The asset grid's **column 0** is the `Asset` code. Click any cell in it.
+- The first two rows are placeholders (`-NOT APPLICABLE`, `-UNKNOWN`) — skip
+  them.
+- **"Expand Left"** (`a.uft-id-collapseleft`) slides the record panel in.
+  **"Expand Right"** (`a.uft-id-collapseright`) is the inverse and collapses
+  the record back to the list. (Note: on the *list* page, "Expand Right"
+  instead reveals the grid toolbar that holds the export button.)
+- The record header uses three classes: `.pagetitle`, `.recordcode`,
+  `.recorddesc`.
+
+```python
+from eam_export import EAMExporter
+
+exporter = EAMExporter(base_url=None, headless=False,
+                       cdp_endpoint="http://127.0.0.1:9222",
+                       environment="PRD")
+frame = await exporter.navigate_to_assets()
+await exporter.open_asset_record(asset_code="26588", frame=frame)
+await exporter.open_asset_record_tab(frame, "evt")   # Events tab
+```
+
+### Record View — 42 fields
+
+All 42 visible fields are listed in `ASSET_RECORD_LOCATORS["record_fields"]`
+as `name -> (label, readonly)`. Highlights:
+
+| Field | Label | Notes |
+| ----- | ----- | ----- |
+| `organization` | Organization | read-only |
+| `equipmentno` / `equipmentdesc` | — | read-only, no label |
+| `assetstatus` | Status | |
+| `cust_1_CHAR_OBJ_EQ-0045UM` | Maintenance Status | read-only |
+| `category` | Equipment Model | |
+| `class` | Description Code | |
+| `department` | Service Contact | |
+| `serialnumber` | Serial Number | |
+| `manufacturer` | Manufacturer | |
+| `commissiondate` | Commission Date | |
+| `equipmentvalue` | Purchase Price | |
+| `purchaseorder` | Purchase Order # | |
+| `udfnum01` / `udfnum02` | FAR (FPIM) Price / NBV | read-only |
+| `location` | Location (Site-Bld-Flr) | |
+| `parentasset` | Parent Asset | |
+| `cust_1_RENT_OBJ_EQ-0045BATMA` | Main Battery Part# | |
+| `cust_1_CHAR_OBJ_EQ-0045BATTY` | Battery Type/Capacity | |
+| `cust_1_NUM_OBJ_EQ-0045BATEN` | Batt. Endurance (hrs) | |
+| `cust_1_DATE_OBJ_EQ-0045BATRE` | Last Battery Replace | |
+
+> **Watch the `EQ` vs `AM` prefix.** EAM's custom-field names embed the
+> entity type: `cust_1_RENT_OBJ_EQ-0045BATMA` (equipment) vs
+> `cust_1_RENT_OBJ_AM-0045CAT1` (asset). A typo here fails silently — the
+> field simply isn't found — so verify names against a live map rather than
+> transcribing them by eye.
+
+### The 11 sub-tabs
+
+Each tab owns **its own table component** — they are *not* the shared
+`readonlygrid-` panel, so each needs its own selector. Tab anchors carry a
+stable `uft-id-tab-<code>` class.
+
+| Code | Tab | Table | Columns |
+| ---- | --- | ----- | ------- |
+| `cmt` | Comments | empty-grid marker | — |
+| `evt` | Events | grid | 11 |
+| `ppm` | IPM Schedules | grid | 19 |
+| `pas` | Parts Associated | grid | 7 |
+| `cst` | Costs | grid | 12 |
+| `wty` | Warranties | grid | 11 |
+| `matl` | Material Usage | grid | 9 |
+| `stc` | Structure | treegrid | 3 |
+| `doc` | Documents | treegrid | — |
+| `ut1` | Experience | **Cognos report iframe** | — |
+| `xer` | Elec.Safe.Results | grid | 31 |
+
+Column names per tab are in `ASSET_RECORD_LOCATORS["grid_columns"]`; the
+filter-row inputs (`ff_<column>`) are in `["filter_fields"]`.
+
+**Experience is not an EAM table at all.** It embeds an external Cognos
+report in a nested iframe (`iframe[src*='runtabreport']`) pointing at
+`prd-ase2-cognosgw.eam.hxgnsmartcloud.com`. Its data is only reachable
+through Cognos, not through EAM's grid DOM.
+
 ## Session Reuse (Connect to Existing Browser)
 
 You can connect to an already-running Chrome browser to reuse an existing EAM session:

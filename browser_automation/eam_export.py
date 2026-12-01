@@ -33,6 +33,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 from dataclasses import dataclass, asdict
+from urllib.parse import urlparse
 
 # Add parent directory to path for imports
 sys.path.insert(0, str(Path(__file__).parent))
@@ -55,6 +56,7 @@ try:
     from eam_locators import (
         WO_LOCATORS,
         ASSET_LOCATORS,
+        ASSET_RECORD_LOCATORS,
         COMMON_LOCATORS,
         EAM_ENVIRONMENTS,
         DEFAULT_ENVIRONMENT,
@@ -365,11 +367,10 @@ class EAMExporter:
                     viewport={'width': 1920, 'height': 1080},
                     user_agent='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
                 )
-            if self.context.pages:
-                self.page = self.context.pages[0]
-            else:
-                self.page = await self.context.new_page()
-            print("Connected to existing browser session!")
+            # Reuse an existing tab - never open a new one.  Prefer a tab that
+            # is already on the EAM host so the signed-in session is reused.
+            self.page = self._pick_existing_page()
+            print(f"Connected to existing browser session (tab: {self.page.url[:80]})")
         else:
             # Launch new browser
             self.browser = await self.playwright.chromium.launch(headless=self.headless)
@@ -379,6 +380,21 @@ class EAMExporter:
             )
             self.page = await self.context.new_page()
         return self
+
+    def _pick_existing_page(self) -> Page:
+        """Return an existing tab to drive, preferring one already on EAM.
+
+        Opening a fresh tab would lose the signed-in EAM session and clutter
+        the user's browser, so always reuse what is already open.
+        """
+        pages = self.context.pages
+        if not pages:
+            return self.context.new_page()
+        host = urlparse(self.base_url).netloc
+        for pg in pages:
+            if host and host in (pg.url or ''):
+                return pg
+        return pages[0]
         
     async def __aexit__(self, exc_type, exc_val, exc_tb):
         if self._owns_browser and self.browser:
@@ -550,6 +566,26 @@ class EAMExporter:
             "The EAM session may have expired - please sign in again."
         )
 
+    async def click_tab(self, tab_name: str, timeout_ms: int = 60000):
+        """Click a top-level EAM tab, tolerating the ExtJS loading mask.
+
+        The shell renders a full-page ``div.x-mask`` while it loads, and that
+        mask intercepts pointer events, so a plain ``click()`` times out with
+        "intercepts pointer events".  Wait for the mask to clear first, then
+        fall back to a forced click if it reappears mid-click.
+        """
+        tab = await self.wait_for_tab(tab_name, timeout_ms=timeout_ms)
+        await self.wait_for_mask_clear(timeout_ms=30000)
+        try:
+            await tab.click(timeout=30000)
+        except Exception as exc:
+            if "intercepts pointer events" not in str(exc):
+                raise
+            print(f"  (loading mask intercepted the '{tab_name}' click - forcing)")
+            await self.wait_for_mask_clear(timeout_ms=60000)
+            await tab.click(timeout=30000, force=True)
+        return tab
+
     async def navigate_to_work_orders(self):
         """Navigate to Work Orders using the recorded workflow."""
         # Always navigate to login URL first to ensure session is valid
@@ -557,8 +593,7 @@ class EAMExporter:
         await self.goto_eam_shell()
 
         print("Clicking Work Orders tab...")
-        tab = await self.wait_for_tab("Work Orders")
-        await tab.click(timeout=30000)
+        await self.click_tab("Work Orders")
 
         # Wait for the iframe to load
         await self.page.wait_for_timeout(8000)
@@ -630,8 +665,7 @@ class EAMExporter:
         await self.goto_eam_shell()
 
         print("Clicking Assets tab...")
-        tab = await self.wait_for_tab("Assets")
-        await tab.click(timeout=30000)
+        await self.click_tab("Assets")
 
         await self.page.wait_for_timeout(10000)
         await self.wait_for_mask_clear()
@@ -651,6 +685,98 @@ class EAMExporter:
         await self.wait_for_network_idle()
         await self.page.wait_for_timeout(2000)
         return frame
+
+    async def open_asset_record(self, asset_code: Optional[str] = None,
+                                frame=None) -> Frame:
+        """Open a single asset record and return the OSOBJA frame.
+
+        The asset list grid's first two rows are placeholders
+        (``-NOT APPLICABLE`` / ``-UNKNOWN``), so the default is the first
+        genuine asset row.  Pass ``asset_code`` to target a specific asset.
+
+        Opening the record requires clicking the row and then pressing
+        "Expand Left" (``a.uft-id-collapseleft``) - "Expand Right" is the
+        inverse and collapses the record panel back to the list.
+        """
+        if frame is None:
+            frame = await self.navigate_to_assets()
+
+        grid = frame.locator(ASSET_RECORD_LOCATORS["list_grid"]).filter(
+            has=frame.locator(ASSET_RECORD_LOCATORS["list_grid_header_text"])
+        ).first
+        if await grid.count() == 0:
+            raise RuntimeError("Could not find the asset list grid.")
+
+        rows = grid.locator(ASSET_RECORD_LOCATORS["list_grid_row"])
+        nrows = await rows.count()
+        placeholders = set(ASSET_RECORD_LOCATORS["list_grid_placeholders"])
+
+        target = None
+        for i in range(nrows):
+            cells = rows.nth(i).locator(ASSET_RECORD_LOCATORS["list_grid_cell"])
+            if await cells.count() == 0:
+                continue
+            code = (await cells.first.inner_text()).strip()
+            if not code or code in placeholders:
+                continue
+            if asset_code and code != str(asset_code).strip():
+                continue
+            target = (i, code)
+            break
+
+        if target is None:
+            raise RuntimeError(
+                f"Could not find asset {asset_code!r} in the asset list grid."
+            )
+
+        row_index, code = target
+        print(f"Opening asset record {code!r}...")
+        cell = rows.nth(row_index).locator(
+            ASSET_RECORD_LOCATORS["list_grid_cell"]).first
+        await cell.click(timeout=20000)
+        await self.page.wait_for_timeout(7000)
+        await self.wait_for_mask_clear()
+
+        # "Expand Left" slides the record panel in.
+        expand_left = frame.locator(ASSET_RECORD_LOCATORS["expand_left_button"])
+        if await expand_left.count() == 0:
+            raise RuntimeError(
+                "Could not find the 'Expand Left' button - cannot open the "
+                "asset record view."
+            )
+        await expand_left.first.click(timeout=15000)
+        await self.page.wait_for_timeout(8000)
+        await self.wait_for_mask_clear()
+
+        header = await frame.evaluate(
+            """() => {
+                const o = {};
+                ['pagetitle','recordcode','recorddesc'].forEach(k => {
+                    const e = document.querySelector('.' + k);
+                    o[k] = e ? (e.innerText || '').trim() : null;
+                });
+                return o;
+            }"""
+        )
+        if header.get("recordcode") != code:
+            raise RuntimeError(
+                f"Record view shows {header.get('recordcode')!r} but "
+                f"{code!r} was selected."
+            )
+        print(f"Asset record open: {code} - {header.get('recorddesc')}")
+        return frame
+
+    async def open_asset_record_tab(self, frame, tab_code: str,
+                                    timeout_ms: int = 30000) -> None:
+        """Activate one of the asset record's sub-tabs (e.g. 'evt')."""
+        tab = frame.locator(
+            f"[role=tab][class*='uft-id-tab-{tab_code}']"
+        ).first
+        if await tab.count() == 0:
+            raise RuntimeError(f"Could not find the '{tab_code}' asset tab.")
+        await tab.click(timeout=15000)
+        await self.page.wait_for_timeout(4000)
+        await self.wait_for_mask_clear()
 
     async def export_assets_via_download(self, output_path: str) -> str:
         """Export assets by clicking 'Save Grid To Excel' and downloading the XLSX."""
