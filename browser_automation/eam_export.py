@@ -28,6 +28,7 @@ import argparse
 import sys
 import os
 import re
+import html
 from datetime import datetime
 from pathlib import Path
 from typing import List, Dict, Any, Optional
@@ -197,6 +198,16 @@ EAM_OUTPUT_HEADERS = {
 }
 
 
+def normalize_header(text: Any) -> str:
+    """Normalize an EAM column header for lookup.
+
+    EAM writes some headers HTML-escaped (e.g. 'Equip H&S Impact'), so
+    unescape first, then collapse whitespace and strip.
+    """
+    raw = '' if text is None else str(text)
+    return re.sub(r'\s+', ' ', html.unescape(raw).strip())
+
+
 def slugify_header(text: str) -> str:
     """Turn an arbitrary EAM column header into a safe internal field name.
 
@@ -240,7 +251,7 @@ def map_eam_headers(headers: List[Any], header_map: Optional[Dict[str, str]] = N
         if h is None:
             mapped.append(None)
             continue
-        text = str(h).strip()
+        text = normalize_header(h)
         if text in known_fields:
             mapped.append(text)
             used.add(text)
