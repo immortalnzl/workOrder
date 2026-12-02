@@ -30,14 +30,17 @@ services:
     volumes:
       - chrome-profile:/chrome-profile
     ports:
-      # Exposed so you can open the browser's own debugging view if needed.
-      - "${CDP_PORT:-9222}:9222"
+      # Chrome's DevTools endpoint, republished by the in-container proxy.
+      # Chrome 136+ binds the real endpoint to loopback only, so this is the
+      # port that actually works from outside the container.
+      - "${CDP_PORT:-9222}:9223"
       # noVNC console - sign in to EAM from any browser at
       # http://<host>:<NOVNC_PORT>/vnc.html
       - "${NOVNC_PORT:-6080}:6080"
     shm_size: "1gb"
     environment:
       CDP_PORT: "9222"
+      CDP_PROXY_PORT: "9223"
       CHROME_PROFILE: /chrome-profile
       DISPLAY: ":99"
       VNC_PORT: "5900"
@@ -50,7 +53,7 @@ services:
       # sign-in form straight away.
       EAM_LOGIN_URL: "${EAM_BASE_URL:-https://se2.eam.hxgnsmartcloud.com}/web/base/logindisp?tenant=${EAM_TENANT:-QVMKX1703101517_TST}"
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9222/json/version"]
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9223/json/version"]
       interval: 15s
       timeout: 5s
       retries: 5
@@ -73,7 +76,9 @@ services:
       - export-data:/data
     environment:
       # The exporter reaches Chrome by service name on the Compose network.
-      CDP_ENDPOINT: "http://chromium:9222"
+      # It must use the proxy port: Chrome's own DevTools endpoint is bound
+      # to the loopback interface of the chromium container.
+      CDP_ENDPOINT: "http://chromium:9223"
       # Finished exports are written to the mounted volume.
       EXPORT_DIR: "/data"
       EAM_BASE_URL: "${EAM_BASE_URL:-https://se2.eam.hxgnsmartcloud.com}"

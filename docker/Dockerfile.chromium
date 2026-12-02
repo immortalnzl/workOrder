@@ -16,6 +16,7 @@ ENV PYTHONUNBUFFERED=1 \
     PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
     CHROME_PROFILE=/chrome-profile \
     CDP_PORT=9222 \
+    CDP_PROXY_PORT=9223 \
     DISPLAY=:99 \
     VNC_PORT=5900 \
     NOVNC_PORT=6080 \
@@ -93,14 +94,21 @@ RUN python -m playwright --version
 COPY docker/chrome-entrypoint.sh /usr/local/bin/chrome-entrypoint.sh
 RUN chmod +x /usr/local/bin/chrome-entrypoint.sh
 
+# Chrome 136+ removed the `--remote-debugging-address` switch, so the DevTools
+# server always binds to the loopback interface and is invisible to other
+# containers.  This proxy republishes it on all interfaces.
+COPY docker/cdp-proxy.py /usr/local/bin/cdp-proxy.py
+RUN chmod +x /usr/local/bin/cdp-proxy.py
+
 RUN mkdir -p /chrome-profile
 VOLUME ["/chrome-profile"]
 
-# 9222 = Chrome DevTools Protocol (used by the exporter)
+# 9222 = Chrome DevTools Protocol (loopback only, inside the container)
+# 9223 = the same endpoint, republished for other containers
 # 6080 = noVNC web console (used to sign in to EAM remotely)
-EXPOSE 9222 6080
+EXPOSE 9222 9223 6080
 
 HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=5 \
-    CMD curl -fsS "http://127.0.0.1:${CDP_PORT}/json/version" || exit 1
+    CMD curl -fsS "http://127.0.0.1:${CDP_PROXY_PORT}/json/version" || exit 1
 
 ENTRYPOINT ["/usr/local/bin/chrome-entrypoint.sh"]

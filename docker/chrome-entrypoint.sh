@@ -25,6 +25,7 @@
 set -eu
 
 CDP_PORT="${CDP_PORT:-9222}"
+CDP_PROXY_PORT="${CDP_PROXY_PORT:-9223}"
 CHROME_PROFILE="${CHROME_PROFILE:-/chrome-profile}"
 DISPLAY="${DISPLAY:-:99}"
 VNC_PORT="${VNC_PORT:-5900}"
@@ -140,8 +141,11 @@ fi
 
 echo "Starting Chromium: $CHROME_BIN (CDP on :$CDP_PORT, profile $CHROME_PROFILE)"
 
+# NOTE: there is deliberately no `--remote-debugging-address` switch here.
+# Chrome 136+ removed it, so the DevTools server always binds to the loopback
+# interface and cannot be reached from another container.  The proxy started
+# below republishes the endpoint on all interfaces instead.
 CHROME_ARGS="
-    --remote-debugging-address=0.0.0.0
     --remote-debugging-port=$CDP_PORT
     --user-data-dir=$CHROME_PROFILE
     --no-first-run
@@ -157,6 +161,17 @@ CHROME_ARGS="
     --mute-audio
     --window-size=1920,1080
 "
+
+# Republish Chrome's loopback-only DevTools endpoint on all interfaces so the
+# `eam-server` container can attach to it.  The proxy also rewrites the Host
+# header, because Chrome rejects requests whose Host is a DNS name.
+echo "Starting CDP proxy on :$CDP_PROXY_PORT -> 127.0.0.1:$CDP_PORT"
+python3 /usr/local/bin/cdp-proxy.py \
+    --listen-host 0.0.0.0 \
+    --listen-port "$CDP_PROXY_PORT" \
+    --target-host 127.0.0.1 \
+    --target-port "$CDP_PORT" &
+PIDS="$PIDS $!"
 
 if [ "$HEADLESS" = "1" ]; then
     CHROME_ARGS="$CHROME_ARGS --headless=new"

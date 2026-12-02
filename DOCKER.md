@@ -5,7 +5,7 @@ nothing from the host except Docker and Docker Compose — no Python, no
 Playwright, no Chrome.
 
 ```
-┌──────────────┐   CDP :9222    ┌──────────────┐   HTTP :8765   ┌──────────────┐
+┌──────────────┐   CDP :9223    ┌──────────────┐   HTTP :8765   ┌──────────────┐
 │   chromium   │◄───────────────│  eam-server  │◄───────────────│   monitor    │
 │              │                │              │                │              │
 │ holds the    │                │ drives Chrome │                │ static web   │
@@ -14,6 +14,11 @@ Playwright, no Chrome.
      volume:                        volume:                          port 8080
   chrome-profile                  export-data
 ```
+
+Chrome itself only listens on `127.0.0.1:9222` inside the container (Chrome
+136+ removed the `--remote-debugging-address` switch), so a small proxy
+republishes the endpoint on `0.0.0.0:9223`. That is the port the exporter
+uses.
 
 ## Quick start
 
@@ -49,6 +54,8 @@ Two things to be aware of:
 
 - **Ports.** Rootless Docker publishes ports above 1024 directly. The stack
   uses 8080, 8765, 9222 and 6080, so no extra configuration is needed.
+- **The CDP proxy is plain userspace.** It opens ordinary TCP sockets, so it
+  needs no capabilities and works unchanged under rootless Docker.
 - **Volumes.** Named volumes are stored under `~/.local/share/docker` rather
   than `/var/lib/docker`. The EAM session and the exported work orders are
   unaffected — they live in the `chrome-profile` and `export-data` volumes.
@@ -111,7 +118,7 @@ All settings live in `.env` (copy `.env.example` to get started).
 | --- | --- | --- |
 | `MONITOR_PORT` | `8080` | Host port for the web UI |
 | `EAM_SERVER_PORT` | `8765` | Host port for the export API |
-| `CDP_PORT` | `9222` | Host port for Chrome's debugging protocol |
+| `CDP_PORT` | `9222` | Host port for Chrome's debugging protocol (via the proxy) |
 | `NOVNC_PORT` | `6080` | Host port for the noVNC console |
 | `EAM_ENVIRONMENT` | `TST` | `TST` or `PRD` |
 | `EAM_TENANT` | `QVMKX1703101517_TST` | Tenant code on the login URL |
@@ -231,6 +238,39 @@ git pull && docker compose build --no-cache
 The browser cannot reach the export server. Check `docker compose ps` and
 confirm the monitor is served over HTTP (not opened as a `file://` URL). If
 the two are on different hosts, set `SERVER_BASE`.
+
+**`/cdp-status` reports `"reachable": false` with "Connection refused"**
+The exporter cannot attach to Chrome. This is almost always the CDP proxy
+missing or not running. Check it:
+
+```bash
+docker compose logs chromium | grep cdp-proxy
+docker compose exec -T eam-server curl -sS http://chromium:9223/json/version
+```
+
+If the second command fails, the proxy is not up. The proxy is started by
+`docker/chrome-entrypoint.sh`; if the image predates it, rebuild:
+
+```bash
+docker compose build --no-cache chromium && docker compose up -d
+```
+
+**Why is there a CDP proxy at all?**
+Chrome 136 removed the `--remote-debugging-address` switch, so the DevTools
+HTTP server always binds to `127.0.0.1` — inside the container that makes it
+unreachable from the `eam-server` container. The proxy in `docker/cdp-proxy.py`
+listens on `0.0.0.0:9223` and forwards to `127.0.0.1:9222`.
+
+It also rewrites the `Host` header, because Chrome rejects requests whose
+`Host` is a DNS name:
+
+```
+Host header is specified and is not an IP address or localhost.
+```
+
+The proxy replaces it with the container's own IP address, which Chrome
+accepts — and which also makes the `webSocketDebuggerUrl` in `/json/version`
+point somewhere the client can actually reach.
 
 **"No EAM session and no credentials - sign in to EAM first"**
 The Chromium container has no valid EAM session. Open the noVNC console and
