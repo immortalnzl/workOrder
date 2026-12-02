@@ -833,7 +833,7 @@ table#plannerTable tr.unassigned-row td{color:var(--amber);}
             <!-- Connection Controls -->
             <div class="btn-row" style="margin-bottom:10px;">
               <button class="btn primary" id="eamConnectBtn">🔗 Connect to EAM (Keep Session Alive)</button>
-              <button class="btn" id="eamDisconnectBtn" style="display:none;">❌ Disconnect</button>
+              <button class="btn danger" id="eamDisconnectBtn" style="display:none;">❌ Cancel Connection</button>
               <button class="btn" id="eamLaunchMapperBtn">📍 Launch Interactive Mapper (Playwright Codegen)</button>
               <button class="btn" id="eamRemoteBrowserBtn" style="display:none;">🖥️ Remote Browser (sign in here)</button>
             </div>
@@ -1473,13 +1473,18 @@ function updateEamSessionStatus(){
   const remote = !!eamNovncBase();
   if(remoteBtn) remoteBtn.style.display = remote ? 'inline-flex' : 'none';
 
+  // In Docker the authoritative state comes from the server's /cdp-status
+  // poll, which knows whether EAM is actually signed in.  Only fall back to
+  // the local popup state when there is no remote browser to ask.
+  if(remote) return;
+
   if(eamSessionAlive && eamWindow && !eamWindow.closed){
     statusEl.textContent = '🟢 Connected - Session alive';
     statusEl.style.color = 'var(--trace)';
     connectBtn.style.display = 'none';
     disconnectBtn.style.display = 'inline-flex';
   } else {
-    statusEl.textContent = remote ? '🔴 Not connected - sign in via the remote browser' : '🔴 Not connected';
+    statusEl.textContent = '🔴 Not connected';
     statusEl.style.color = 'var(--red)';
     connectBtn.style.display = 'inline-flex';
     disconnectBtn.style.display = 'none';
@@ -1490,6 +1495,11 @@ function updateEamSessionStatus(){
 // Poll the export server's /cdp-status endpoint so the badge reflects the
 // browser session the exporter actually uses (Chrome over CDP), not just
 // whether a popup window happens to be open.
+//
+// The server reports two separate things:
+//   reachable - Chrome is up and the DevTools endpoint answers
+//   signedIn  - a tab on the EAM host is open and is not the login page
+// Only the second one means "connected to EAM".
 async function refreshCdpStatus(){
   const statusEl = document.getElementById('eamSessionStatus');
   const connectBtn = document.getElementById('eamConnectBtn');
@@ -1506,11 +1516,18 @@ async function refreshCdpStatus(){
     if(!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
 
-    if(data.reachable){
-      statusEl.textContent = `🟢 Connected - ${data.detail || 'CDP ready'}`;
+    if(data.reachable && data.signedIn){
+      statusEl.textContent = `🟢 Connected - ${data.sessionDetail || 'EAM session active'}`;
       statusEl.style.color = 'var(--trace)';
       connectBtn.style.display = 'none';
       disconnectBtn.style.display = 'inline-flex';
+    } else if(data.reachable){
+      // Chrome is up but EAM is not signed in.  If a sign-in is in progress
+      // there is still something to cancel, so offer the Cancel button too.
+      statusEl.textContent = `🟡 Browser ready - ${data.sessionDetail || 'sign in to EAM'}`;
+      statusEl.style.color = 'var(--amber)';
+      connectBtn.style.display = 'inline-flex';
+      disconnectBtn.style.display = data.hasSession ? 'inline-flex' : 'none';
     } else {
       statusEl.textContent = `🔴 Not connected - ${data.detail || 'CDP unreachable'}`;
       statusEl.style.color = 'var(--red)';
@@ -1533,7 +1550,7 @@ async function refreshCdpStatus(){
 //   * Docker - the exporter drives the Chromium *container*, so the session
 //              must be established inside that container.  The "Remote
 //              Browser" button opens the noVNC console for it.
-document.getElementById('eamConnectBtn').addEventListener('click', ()=>{
+document.getElementById('eamConnectBtn').addEventListener('click', async ()=>{
   const env = document.getElementById('eamEnvironment').value;
   const cfg = eamEnvironmentConfig(env);
   if(!cfg){
@@ -1547,6 +1564,27 @@ document.getElementById('eamConnectBtn').addEventListener('click', ()=>{
   // the wrong browser.
   const novnc = eamNovncBase();
   if(novnc){
+    // The container's browser may be sitting on a blank tab (for example
+    // after a disconnect), so the noVNC console would show nothing to sign
+    // in to.  Ask the server to navigate it to the EAM login page first.
+    const serverBase = eamServerBase();
+    const cdpEndpoint = eamCdpEndpoint();
+    try {
+      const res = await fetch(`${serverBase}/connect`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cdpEndpoint, loginUrl })
+      });
+      const data = await res.json().catch(()=>({}));
+      if(res.ok && data.opened){
+        eamLog(`✅ Opened the EAM login page in the remote browser (${cfg.environment}).`);
+      } else {
+        eamLog(`⚠️ Could not open the EAM login page in the remote browser: ${data.error || (data.errors||[]).join('; ') || `HTTP ${res.status}`}`);
+      }
+    } catch(err){
+      eamLog(`⚠️ Could not reach the export server: ${err.message}`);
+    }
+
     eamLog(`This deployment drives a remote browser. Opening the remote console: ${novnc}/vnc.html`);
     eamLog('Sign in to EAM there, then come back and run the export.');
     window.open(`${novnc}/vnc.html?autoconnect=1&resize=scale`, 'eamRemoteBrowser', 'width=1400,height=900,menubar=yes,toolbar=yes,location=yes,status=yes,resizable=yes,scrollbars=yes');
@@ -1585,24 +1623,87 @@ document.getElementById('eamConnectBtn').addEventListener('click', ()=>{
 
 // Remote Browser - opens the noVNC console showing the container's browser.
 // This is where the EAM sign-in happens in a Docker deployment.
-document.getElementById('eamRemoteBrowserBtn').addEventListener('click', ()=>{
+document.getElementById('eamRemoteBrowserBtn').addEventListener('click', async ()=>{
   const novnc = eamNovncBase();
   if(!novnc){
     eamLog('No remote browser console is configured for this deployment.');
     return;
   }
+
+  // Make sure the container's browser is actually showing the EAM login
+  // page - after a disconnect it is left on a blank tab.
+  const env = document.getElementById('eamEnvironment').value;
+  const cfg = eamEnvironmentConfig(env);
+  if(cfg){
+    try {
+      const res = await fetch(`${eamServerBase()}/connect`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cdpEndpoint: eamCdpEndpoint(), loginUrl: cfg.loginUrl })
+      });
+      const data = await res.json().catch(()=>({}));
+      if(res.ok && data.opened){
+        eamLog(`✅ Opened the EAM login page in the remote browser (${cfg.environment}).`);
+      }
+    } catch(err){
+      // Not fatal - the console still opens, the user can navigate manually.
+    }
+  }
+
   eamLog(`Opening remote browser console: ${novnc}/vnc.html`);
   window.open(`${novnc}/vnc.html?autoconnect=1&resize=scale`, 'eamRemoteBrowser', 'width=1400,height=900,menubar=yes,toolbar=yes,location=yes,status=yes,resizable=yes,scrollbars=yes');
 });
 
-// Disconnect from EAM
-document.getElementById('eamDisconnectBtn').addEventListener('click', ()=>{
+// Cancel the EAM connection.
+//
+// In Docker the session lives in the Chromium container, so closing a popup
+// on this machine would do nothing.  The server is asked to end the session
+// properly instead: it closes the EAM tabs and clears the EAM/SSO cookies,
+// so the next connect really does require a fresh sign-in.
+//
+// The browser itself is left running - killing it would throw away the
+// persistent profile.
+document.getElementById('eamDisconnectBtn').addEventListener('click', async ()=>{
+  const serverBase = eamServerBase();
+  const cdpEndpoint = eamCdpEndpoint();
+  const baseUrl = (document.getElementById('eamBaseUrl').value || '').trim();
+
+  // Close the local popup too, if there is one.
   if(eamWindow && !eamWindow.closed){
     eamWindow.close();
   }
   eamSessionAlive = false;
-  eamLog('Disconnected from EAM.');
-  updateEamSessionStatus();
+
+  setEamLoading('eamDisconnectBtn', true);
+  eamLog('Cancelling the EAM connection...');
+
+  try {
+    const res = await fetch(`${serverBase}/disconnect`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cdpEndpoint, baseUrl })
+    });
+    const data = await res.json().catch(()=>({}));
+
+    if(!res.ok){
+      eamLog(`⚠️ Could not cancel the connection: ${data.error || `HTTP ${res.status}`}`);
+      eamLog('The browser may not be reachable - check "docker compose logs chromium".');
+    } else {
+      const parts = [];
+      if(data.closedTabs) parts.push(`${data.closedTabs} EAM tab(s) closed`);
+      if(data.cookiesCleared) parts.push(`${data.cookiesCleared} cookie(s) cleared`);
+      eamLog(parts.length ? `✅ Connection cancelled - ${parts.join(', ')}.` : '✅ Connection cancelled.');
+      if(data.errors && data.errors.length){
+        eamLog(`⚠️ Some steps failed: ${data.errors.join('; ')}`);
+      }
+      eamLog('Sign in again through the remote browser to reconnect.');
+    }
+  } catch(err){
+    eamLog(`⚠️ Could not reach the export server: ${err.message}`);
+  }
+
+  setEamLoading('eamDisconnectBtn', false);
+  await refreshCdpStatus();
 });
 
 // Launch Interactive Mapper (Playwright Codegen)

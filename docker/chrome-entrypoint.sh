@@ -87,14 +87,20 @@ else
     fi
 
     echo "Starting virtual display $DISPLAY (1920x1080x24)"
+    # A container restart can leave a stale X socket behind.  Xvfb refuses to
+    # start when the socket file already exists, so clear it first - otherwise
+    # the display never comes up and Chrome dies with "Missing X server".
+    rm -f "/tmp/.X11-unix/X${DISPLAY#:}" "/tmp/.X${DISPLAY#:}-lock" 2>/dev/null || true
     Xvfb "$DISPLAY" -screen 0 1920x1080x24 -nolisten tcp &
     PIDS="$PIDS $!"
 
-    # Wait for the X server to accept connections.
+    # Wait for the X server to accept connections.  The socket file appearing
+    # is not enough - Xvfb creates it slightly before it can serve requests,
+    # so probe the display itself until it answers.
     i=0
-    while [ ! -e "/tmp/.X11-unix/X${DISPLAY#:}" ]; do
+    while ! xdpyinfo -display "$DISPLAY" >/dev/null 2>&1; do
         i=$((i + 1))
-        if [ "$i" -gt 50 ]; then
+        if [ "$i" -gt 100 ]; then
             echo "ERROR: virtual display did not come up." >&2
             exit 1
         fi
@@ -160,6 +166,7 @@ CHROME_ARGS="
     --metrics-recording-only
     --mute-audio
     --window-size=1920,1080
+    --keep-alive-for-test
 "
 
 # Republish Chrome's loopback-only DevTools endpoint on all interfaces so the

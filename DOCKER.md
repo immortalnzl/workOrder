@@ -77,7 +77,8 @@ browser. Sign in through the noVNC console:
 http://<host>:6080/vnc.html
 ```
 
-Or click **Connect to EAM** in the monitor — it opens the same console.
+Or click **Connect to EAM** in the monitor — it navigates the container's
+browser to the EAM login page and then opens the same console.
 
 1. Open the console and sign in with your Microsoft credentials.
 2. Leave the console open (or just leave the container running — the session
@@ -91,6 +92,42 @@ in once. To force a fresh sign-in:
 docker compose down
 docker volume rm workOrder_chrome-profile
 docker compose up -d
+```
+
+### Cancelling the connection
+
+The monitor's **Cancel Connection** button ends the EAM session without
+touching the browser itself:
+
+- every tab on the EAM host (and on the Microsoft sign-in host) is closed;
+- the EAM cookies and the Microsoft SSO cookies are cleared, so the next
+  sign-in really does ask for credentials again;
+- the browser keeps running, so the `chrome-profile` volume and the rest of
+  the container are untouched.
+
+The status badge next to the buttons reflects the real state, polled from the
+server every five seconds:
+
+| Badge | Meaning |
+| --- | --- |
+| 🟢 Connected | EAM is signed in — a tab is open on the EAM host and is not the login page |
+| 🟡 Browser ready | Chrome is up, but EAM is not signed in (no tab, on the login page, or a sign-in is in progress) |
+| 🔴 Not connected | Chrome or the export server is unreachable |
+
+**Cancel Connection** is offered whenever there is something to cancel — a
+signed-in EAM tab or a sign-in that is still in progress. It is hidden when
+the browser has no EAM tab at all.
+
+The same thing can be done from the command line:
+
+```bash
+# End the session
+curl -X POST http://<host>:8765/disconnect
+
+# Point the browser back at the EAM login page
+curl -X POST http://<host>:8765/connect \
+  -H "Content-Type: application/json" \
+  -d '{"loginUrl":"https://se2.eam.hxgnsmartcloud.com/web/base/logindisp?tenant=QVMKX1703101517_TST"}'
 ```
 
 ### Automatic session recovery
@@ -190,6 +227,22 @@ docker compose down -v            # stop and delete the session + exports
 Exports are written to the `export-data` volume and served from
 `http://<host>:8765/download` after a successful run.
 
+### Export server API
+
+The exporter listens on `:8765` inside the `eam-server` container.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/status` | Exporter health and last-run information |
+| `GET` | `/cdp-status` | Whether Chrome is reachable, plus `signedIn` and `sessionDetail` |
+| `POST` | `/connect` | Navigate the browser to the EAM login page (`{"loginUrl": "..."}`) |
+| `POST` | `/disconnect` | Close the EAM/SSO tabs and clear the EAM/SSO cookies |
+| `POST` | `/export` | Run the Playwright export and write the XLSX |
+| `GET` | `/download` | Download the most recent export |
+
+`/connect` reuses an existing EAM, sign-in or blank tab when there is one, so
+clicking **Connect to EAM** repeatedly does not pile up tabs.
+
 ## Troubleshooting
 
 **Build fails with `exit code: 127`**
@@ -283,6 +336,24 @@ the image was built before the noVNC support was added, rebuild it:
 ```bash
 docker compose build --no-cache chromium
 ```
+
+**The Chromium container restarts in a loop with "Missing X server or $DISPLAY"**
+A previous container instance left a stale X socket behind at
+`/tmp/.X11-unix/X99`. Xvfb refuses to start when the socket file already
+exists, so the container never gets a display and keeps restarting. The
+entrypoint now removes the stale socket and lock file before starting Xvfb
+and waits for the display with `xdpyinfo` rather than just checking that the
+socket file appeared. If your image predates that fix, rebuild it:
+
+```bash
+docker compose build --no-cache chromium && docker compose up -d chromium
+```
+
+**The browser disappears after closing the last tab**
+Chrome quits when its last tab is closed, which would also destroy the
+signed-in session. The entrypoint passes `--keep-alive-for-test` so Chrome
+stays alive, and the disconnect endpoint opens a blank safety tab before it
+closes the EAM tabs.
 
 **Port already in use**
 Change the host-side port in `.env` (e.g. `MONITOR_PORT=8081`). The container

@@ -276,16 +276,24 @@ The server writes two files next to `eam_server.py`:
 | `POST` | `/export` | Starts an export in the background, returns `202` immediately |
 | `GET` | `/status` | Returns the current export state (`idle`/`running`/`done`/`failed`) |
 | `GET` | `/download` | Returns the finished XLSX file (only when status is `done`) |
+| `GET` | `/cdp-status` | Reports whether Chrome is reachable, plus `signedIn` and `sessionDetail` |
+| `POST` | `/connect` | Navigates the browser to the EAM login page (`{"loginUrl": "..."}`) |
+| `POST` | `/disconnect` | Closes the EAM/SSO tabs and clears the EAM/SSO cookies |
 
 The browser polls `/status` every 2 seconds after starting an export. When the
 status flips to `done` it fetches `/download` and imports the file into the
 monitor automatically — no manual file picker needed. If the export fails, the
 error is shown in the EAM log panel.
 
+`/connect` and `/disconnect` manage the browser session without touching the
+browser process itself, so the persistent Chrome profile survives. `/connect`
+reuses an existing EAM, sign-in or blank tab when there is one.
+
 ## Work Order Monitor Integration
 
 The Import & Data tab now has:
-- **🔗 Connect to EAM (Keep Session Alive)** - Opens EAM in a persistent popup window that maintains your session
+- **🔗 Connect to EAM (Keep Session Alive)** - Points the browser at the EAM login page and opens the remote console so you can sign in
+- **❌ Cancel Connection** - Ends the EAM session: closes the EAM/SSO tabs and clears the EAM/SSO cookies
 - **📍 Launch Interactive Mapper** - Opens Playwright Codegen for locator mapping
 - **▶ Run Playwright Export** - Triggers export via local server, waits for it to finish, then downloads and imports the file automatically
 - **📥 Import Downloaded XLSX** - Manually imports a previously exported file

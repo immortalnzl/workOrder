@@ -18,8 +18,9 @@ import sys
 import os
 import time
 from pathlib import Path
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs, unquote
+import urllib.parse
 import threading
 import subprocess
 
@@ -39,6 +40,20 @@ except ImportError:
 # the `chromium` service; on a workstation it is the locally launched Chrome.
 # The browser UI can override it per-request by passing `endpoint`.
 DEFAULT_CDP_ENDPOINT = os.environ.get('CDP_ENDPOINT', 'http://127.0.0.1:9222').strip()
+
+# The EAM host.  Used to decide which browser tabs belong to EAM and which
+# cookies have to go when the connection is cancelled.
+DEFAULT_EAM_BASE_URL = os.environ.get(
+    'EAM_BASE_URL', 'https://se2.eam.hxgnsmartcloud.com').strip()
+
+# Microsoft Entra ID hosts.  The EAM session itself lives in a cookie on the
+# EAM host, but the SSO token that silently re-authenticates it lives on one
+# of these - so both have to be cleared for a sign-out to stick.
+SSO_DOMAINS = (
+    'login.microsoftonline.com',
+    'login.microsoft.com',
+    'login.live.com',
+)
 
 # Directory where finished exports are written.  In Docker this is a mounted
 # volume so the XLSX survives a restart of the container.
@@ -89,6 +104,318 @@ def check_cdp(endpoint: str):
         return False, str(exc)
 
 
+def _cdp_json(endpoint: str, path: str, timeout: int = 5):
+    """Fetch a JSON document from the DevTools HTTP endpoint.
+
+    Returns the parsed document, or None when the endpoint is unreachable.
+    """
+    import urllib.request
+
+    url = endpoint.rstrip('/') + path
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as resp:
+            return json.loads(resp.read().decode('utf-8'))
+    except Exception:
+        return None
+
+
+def _is_sso_url(url: str) -> bool:
+    """True when the URL points at one of the Microsoft Entra ID hosts."""
+    lowered = (url or '').lower()
+    return any(domain in lowered for domain in SSO_DOMAINS)
+
+
+def _is_eam_url(url: str, base_url: str = DEFAULT_EAM_BASE_URL) -> bool:
+    """True when the URL points at the EAM host."""
+    host = urlparse(base_url).netloc.lower()
+    return bool(host) and host in (url or '').lower()
+
+
+def check_eam_session(endpoint: str, base_url: str = DEFAULT_EAM_BASE_URL):
+    """Check whether the browser holds a signed-in EAM session.
+
+    A signed-in session means the browser has a tab open on the EAM host that
+    is *not* the login page.  The DevTools /json/list endpoint exposes every
+    open tab, so no Playwright connection is needed - which keeps this check
+    cheap enough to poll every few seconds.
+
+    Returns (signed_in, detail, has_session_tabs).  The third value says
+    whether there is anything to cancel at all - an EAM or sign-in tab is
+    open, even if the sign-in has not finished yet.
+    """
+    targets = _cdp_json(endpoint, '/json/list')
+    if targets is None:
+        return False, 'CDP unreachable', False
+
+    host = urlparse(base_url).netloc.lower()
+    eam_tabs = []
+    sso_tabs = []
+    for target in targets:
+        if target.get('type') != 'page':
+            continue
+        url = target.get('url') or ''
+        if host and host in url.lower():
+            eam_tabs.append(target)
+        elif _is_sso_url(url):
+            sso_tabs.append(target)
+
+    has_session_tabs = bool(eam_tabs or sso_tabs)
+
+    if not eam_tabs:
+        if sso_tabs:
+            # The EAM tab bounced to the identity provider - the sign-in is
+            # in progress but not finished.
+            return False, 'Sign-in in progress', has_session_tabs
+        return False, 'No EAM tab open', has_session_tabs
+
+    # A tab sitting on the login page means the session is not established.
+    for target in eam_tabs:
+        if 'logindisp' not in (target.get('url') or '').lower():
+            return True, f"EAM session active ({len(eam_tabs)} tab(s))", has_session_tabs
+
+    return False, 'EAM tab is on the login page', has_session_tabs
+
+
+def disconnect_eam_session(endpoint: str, base_url: str = DEFAULT_EAM_BASE_URL):
+    """End the EAM session in the browser.
+
+    Three things happen, in this order:
+
+    1. A blank safety tab is opened.  Chrome exits when its last tab is
+       closed, so this guarantees the browser survives the disconnect.
+    2. The EAM cookies and the Microsoft SSO cookies are cleared, so the next
+       sign-in really does require credentials again.
+    3. Every tab on the EAM host is closed, so the shell is gone.
+
+    The browser itself is deliberately left running - killing it would throw
+    away the persistent profile and the whole point of the shared session.
+
+    Returns a dict describing what was done.
+    """
+    result = {'closedTabs': 0, 'cookiesCleared': 0, 'errors': []}
+
+    targets = _cdp_json(endpoint, '/json/list')
+    if targets is None:
+        result['errors'].append('CDP unreachable')
+        return result
+
+    host = urlparse(base_url).netloc.lower()
+
+    # 1. Safety tab.  Without it, closing the last EAM tab would take the
+    #    whole browser (and the signed-in profile) down with it.  Reuse an
+    #    existing blank tab when there is one, so repeated disconnects do not
+    #    pile up blank tabs.
+    if not _ensure_blank_tab(endpoint):
+        result['errors'].append('could not open a safety tab')
+
+    # 2. Clear the cookies first, while Chrome is definitely still alive.
+    #    This needs a CDP session, because the DevTools HTTP endpoint has no
+    #    cookie API.
+    try:
+        result['cookiesCleared'] = _clear_cookies(endpoint, host)
+    except Exception as exc:
+        result['errors'].append(f'cookies: {exc}')
+
+    # 3. Close the EAM tabs.  /json/close/<target-id> is the DevTools HTTP
+    #    way to close a tab; it works without a Playwright connection.
+    #    Tabs sitting on the identity provider are closed too - they are part
+    #    of the same sign-in flow.
+    for target in targets:
+        if target.get('type') != 'page':
+            continue
+        url = target.get('url') or ''
+        on_eam = bool(host) and host in url.lower()
+        on_sso = _is_sso_url(url)
+        if not (on_eam or on_sso):
+            continue
+        target_id = target.get('id')
+        if not target_id:
+            continue
+        import urllib.request
+        import urllib.error
+        try:
+            with urllib.request.urlopen(
+                    f"{endpoint.rstrip('/')}/json/close/{target_id}", timeout=5) as resp:
+                resp.read()
+            result['closedTabs'] += 1
+        except urllib.error.HTTPError as exc:
+            result['errors'].append(f'close {target_id}: HTTP {exc.code}')
+        except Exception as exc:
+            result['errors'].append(f'close {target_id}: {exc}')
+
+    return result
+
+
+def _open_blank_tab(endpoint: str) -> bool:
+    """Open a blank tab in the browser.
+
+    Chrome shuts down when its last tab is closed, so a spare tab keeps it
+    alive while the EAM tabs are being closed.  Returns True on success.
+    """
+    return _open_tab(endpoint, 'about:blank')
+
+
+def _ensure_blank_tab(endpoint: str) -> bool:
+    """Make sure the browser has at least one blank tab.
+
+    An existing blank tab is reused, so repeated disconnects do not leave a
+    trail of empty tabs behind.  Returns True when a blank tab is available.
+    """
+    targets = _cdp_json(endpoint, '/json/list')
+    if targets is not None:
+        for target in targets:
+            if target.get('type') != 'page':
+                continue
+            url = (target.get('url') or '').lower()
+            if url in ('about:blank', 'chrome://newtab/'):
+                return True
+    return _open_blank_tab(endpoint)
+
+
+def _open_tab(endpoint: str, url: str) -> bool:
+    """Open a tab at the given URL in the browser.
+
+    Returns True on success.
+    """
+    import urllib.request
+    import urllib.error
+
+    target = f"{endpoint.rstrip('/')}/json/new?{urllib.parse.quote(url, safe='')}"
+    # Chrome only accepts PUT on /json/new; older builds allowed GET.
+    for method in ('PUT', 'GET'):
+        try:
+            request = urllib.request.Request(target, method=method)
+            with urllib.request.urlopen(request, timeout=5) as resp:
+                resp.read()
+            return True
+        except urllib.error.HTTPError:
+            continue
+        except Exception:
+            continue
+    return False
+
+
+def connect_eam_session(endpoint: str, login_url: str):
+    """Point the browser at the EAM login page.
+
+    After a disconnect the browser is left on a blank tab, so the noVNC
+    console would show nothing useful.  This navigates the browser to the EAM
+    login URL, which is what the user then signs in through.
+
+    An existing EAM/SSO tab is reused when there is one, so repeatedly
+    clicking Connect does not pile up tabs.
+
+    Returns a dict describing what was done.
+    """
+    result = {'opened': False, 'url': login_url, 'errors': []}
+
+    if not login_url:
+        result['errors'].append('no login URL supplied')
+        return result
+
+    # Reuse an existing EAM/SSO tab if there is one.
+    try:
+        if _navigate_existing_tab(endpoint, login_url):
+            result['opened'] = True
+            result['reused'] = True
+            return result
+    except Exception as exc:
+        result['errors'].append(f'navigate: {exc}')
+
+    if _open_tab(endpoint, login_url):
+        result['opened'] = True
+    else:
+        result['errors'].append('could not open a tab')
+
+    return result
+
+
+def _navigate_existing_tab(endpoint: str, url: str) -> bool:
+    """Navigate an existing tab to the given URL.
+
+    An EAM/SSO tab is preferred, but a blank tab is reused too - that is the
+    safety tab a disconnect leaves behind, and reusing it stops tabs from
+    piling up.
+
+    Returns True when a tab was found and navigated.
+    """
+    import asyncio
+    from playwright.async_api import async_playwright
+
+    async def run():
+        playwright = await async_playwright().start()
+        try:
+            browser = await playwright.chromium.connect_over_cdp(endpoint)
+            try:
+                candidates = []
+                for context in browser.contexts:
+                    for page in context.pages:
+                        current = (page.url or '').lower()
+                        if _is_sso_url(current) or _is_eam_url(current):
+                            candidates.insert(0, page)
+                        elif current in ('about:blank', 'chrome://newtab/'):
+                            candidates.append(page)
+
+                for page in candidates:
+                    try:
+                        await page.goto(url, wait_until='domcontentloaded',
+                                        timeout=30000)
+                        return True
+                    except Exception:
+                        continue
+                return False
+            finally:
+                # Disconnect only - closing the browser would kill Chrome.
+                await browser.close()
+        finally:
+            await playwright.stop()
+
+    return asyncio.run(run())
+
+
+def _clear_cookies(endpoint: str, eam_host: str) -> int:
+    """Delete the EAM and SSO cookies from the browser.
+
+    Returns the number of cookies that were removed.
+    """
+    import asyncio
+    import re
+    from playwright.async_api import async_playwright
+
+    # Match the EAM host and the SSO hosts, with or without a leading dot.
+    domains = [d for d in ([eam_host.lower()] if eam_host else []) + list(SSO_DOMAINS)]
+    domain_re = re.compile(
+        r'^(?:.*\.)?(?:' + '|'.join(re.escape(d) for d in domains) + r')$',
+        re.IGNORECASE)
+
+    async def run():
+        playwright = await async_playwright().start()
+        try:
+            browser = await playwright.chromium.connect_over_cdp(endpoint)
+            try:
+                removed = 0
+                for context in browser.contexts:
+                    for cookie in await context.cookies():
+                        domain = (cookie.get('domain') or '').lstrip('.')
+                        if not domain_re.match(domain):
+                            continue
+                        await context.clear_cookies(
+                            name=cookie['name'],
+                            domain=cookie.get('domain'),
+                            path=cookie.get('path') or '/',
+                        )
+                        removed += 1
+                return removed
+            finally:
+                # Disconnect only - closing the browser would kill Chrome and
+                # destroy the persistent profile.
+                await browser.close()
+        finally:
+            await playwright.stop()
+
+    return asyncio.run(run())
+
+
 class EAMExportHandler(BaseHTTPRequestHandler):
     def do_OPTIONS(self):
         self.send_response(200)
@@ -122,7 +449,19 @@ class EAMExportHandler(BaseHTTPRequestHandler):
             endpoint = parse_qs(urlparse(self.path).query).get('endpoint', [''])[0].strip()
             endpoint = endpoint or DEFAULT_CDP_ENDPOINT
             reachable, detail = check_cdp(endpoint)
-            self._send_json(200, {'reachable': reachable, 'endpoint': endpoint, 'detail': detail})
+            payload = {'reachable': reachable, 'endpoint': endpoint, 'detail': detail}
+            if reachable:
+                # "Reachable" only means Chrome is up.  The badge should say
+                # whether EAM is actually signed in, so check that too.
+                signed_in, session_detail, has_session = check_eam_session(endpoint)
+                payload['signedIn'] = signed_in
+                payload['sessionDetail'] = session_detail
+                payload['hasSession'] = has_session
+            else:
+                payload['signedIn'] = False
+                payload['sessionDetail'] = detail
+                payload['hasSession'] = False
+            self._send_json(200, payload)
             return
 
         if route == '/environments':
@@ -188,6 +527,66 @@ class EAMExportHandler(BaseHTTPRequestHandler):
             self.send_header('Access-Control-Allow-Origin', '*')
             self.end_headers()
             self.wfile.write(json.dumps({'status': 'started', 'message': 'Export started in background'}).encode())
+        elif self.path == '/connect':
+            # Point the browser at the EAM login page.  After a disconnect the
+            # browser sits on a blank tab, so the noVNC console would show
+            # nothing to sign in to.
+            content_length = int(self.headers.get('Content-Length', 0) or 0)
+            body = self.rfile.read(content_length).decode('utf-8') if content_length else ''
+            try:
+                params = json.loads(body) if body.strip() else {}
+            except json.JSONDecodeError:
+                params = {}
+
+            endpoint = (params.get('cdpEndpoint') or '').strip() or DEFAULT_CDP_ENDPOINT
+            login_url = (params.get('loginUrl') or '').strip()
+
+            reachable, detail = check_cdp(endpoint)
+            if not reachable:
+                self._send_json(503, {
+                    'status': 'failed',
+                    'error': f'CDP unreachable: {detail}',
+                })
+                return
+
+            result = connect_eam_session(endpoint, login_url)
+            self._send_json(200, {
+                'status': 'connected' if result['opened'] else 'failed',
+                'opened': result['opened'],
+                'url': result['url'],
+                'errors': result['errors'],
+            })
+        elif self.path == '/disconnect':
+            # Cancel the EAM connection: close the EAM tabs and clear the
+            # EAM/SSO cookies so the next connect needs a fresh sign-in.
+            content_length = int(self.headers.get('Content-Length', 0) or 0)
+            body = self.rfile.read(content_length).decode('utf-8') if content_length else ''
+            try:
+                params = json.loads(body) if body.strip() else {}
+            except json.JSONDecodeError:
+                params = {}
+
+            endpoint = (params.get('cdpEndpoint') or '').strip() or DEFAULT_CDP_ENDPOINT
+            base_url = (params.get('baseUrl') or '').strip() or DEFAULT_EAM_BASE_URL
+
+            reachable, detail = check_cdp(endpoint)
+            if not reachable:
+                self._send_json(503, {
+                    'status': 'failed',
+                    'error': f'CDP unreachable: {detail}',
+                })
+                return
+
+            result = disconnect_eam_session(endpoint, base_url)
+            signed_in, session_detail, has_session = check_eam_session(endpoint, base_url)
+            self._send_json(200, {
+                'status': 'disconnected',
+                'closedTabs': result['closedTabs'],
+                'cookiesCleared': result['cookiesCleared'],
+                'errors': result['errors'],
+                'signedIn': signed_in,
+                'detail': session_detail,
+            })
         else:
             self.send_error(404)
     
@@ -314,10 +713,15 @@ class EAMExportHandler(BaseHTTPRequestHandler):
 
 
 def run_server(port=8765, host='0.0.0.0'):
-    server = HTTPServer((host, port), EAMExportHandler)
+    # A threading server is required: /disconnect talks to Chrome over CDP,
+    # which can take a moment, and a single-threaded server would block the
+    # monitor's status polling while that happens.
+    server = ThreadingHTTPServer((host, port), EAMExportHandler)
+    server.daemon_threads = True
     print(f"EAM Export Server running on http://{host}:{port}")
     print(f"Default CDP endpoint: {DEFAULT_CDP_ENDPOINT}")
     print("POST to /export with JSON body to trigger export")
+    print("POST to /disconnect to end the EAM session")
     print("Example:")
     print('  curl -X POST http://localhost:8765/export \\')
     print('    -H "Content-Type: application/json" \\')
