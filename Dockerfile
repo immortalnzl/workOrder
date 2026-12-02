@@ -43,15 +43,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libatk-bridge2.0-0 \
         libatk1.0-0 \
         libatspi2.0-0 \
+        libatomic1 \
         libcairo2 \
         libcups2 \
         libdbus-1-3 \
         libdrm2 \
         libgbm1 \
+        libgcc-s1 \
         libglib2.0-0 \
         libnspr4 \
         libnss3 \
         libpango-1.0-0 \
+        libstdc++6 \
         libx11-6 \
         libxcb1 \
         libxcomposite1 \
@@ -78,7 +81,17 @@ RUN pip install --no-cache-dir -r /app/browser_automation/requirements.txt
 # 127 ("command not found") on slim images and under rootless Docker.  The
 # system libraries Chromium needs are installed explicitly in the apt step
 # above, so the plain `install chromium` is all that is required.
+#
+# The `libatomic1` / `libgcc-s1` / `libstdc++6` packages above are what the
+# bundled Node.js driver links against.  Without them the driver fails to
+# start with "error while loading shared libraries: libatomic.so.1", which
+# also surfaces as exit code 127.
 RUN python -m playwright install chromium
+
+# Fail the build here rather than at run time if the Playwright driver cannot
+# load its shared libraries.  `playwright --version` starts the bundled Node
+# binary, so it exercises exactly the code path that was breaking.
+RUN python -m playwright --version
 
 # --- Application code --------------------------------------------------------
 COPY browser_automation/ /app/browser_automation/

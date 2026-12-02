@@ -30,6 +30,37 @@ Then open the monitor:
 http://<host>:8080/
 ```
 
+## Rootless Docker
+
+The stack runs unchanged under rootless Docker (`dockerd-rootless.sh`, or
+Docker Desktop's rootless mode). Nothing in the images needs privileges that
+rootless forbids:
+
+- The images never call `sudo` or `su`. The Playwright browser is installed
+  with `playwright install chromium` (no `--with-deps`), because `--with-deps`
+  shells out to `sudo`/`su` to install system packages and fails with exit
+  code 127 when neither is available.
+- All system libraries are installed explicitly with `apt-get` in the
+  Dockerfile, so no privilege escalation is needed at build time.
+- The Chromium container runs with `--no-sandbox`, which is required inside a
+  user namespace and is already set in `docker/chrome-entrypoint.sh`.
+
+Two things to be aware of:
+
+- **Ports.** Rootless Docker publishes ports above 1024 directly. The stack
+  uses 8080, 8765, 9222 and 6080, so no extra configuration is needed.
+- **Volumes.** Named volumes are stored under `~/.local/share/docker` rather
+  than `/var/lib/docker`. The EAM session and the exported work orders are
+  unaffected — they live in the `chrome-profile` and `export-data` volumes.
+
+If you use `systemd` for the rootless daemon, make sure it is enabled so the
+stack starts on boot:
+
+```bash
+systemctl --user enable --now docker
+loginctl enable-linger "$USER"
+```
+
 ## First-time sign-in to EAM
 
 The EAM session lives **inside the Chromium container**, not in your own
@@ -153,6 +184,24 @@ Exports are written to the `export-data` volume and served from
 `http://<host>:8765/download` after a successful run.
 
 ## Troubleshooting
+
+**Build fails with `exit code: 127`**
+Exit 127 from the Playwright step means a binary could not start. Two causes
+are covered by the current Dockerfiles:
+
+- `error while loading shared libraries: libatomic.so.1` — the bundled
+  Node.js driver needs `libatomic1`, `libgcc-s1` and `libstdc++6`, which the
+  `python:3.12-slim-bookworm` base image does not ship. Both Dockerfiles
+  install them explicitly.
+- `sudo: not found` — caused by `playwright install --with-deps`, which tries
+  to elevate privileges. The Dockerfiles use plain `playwright install
+  chromium` instead.
+
+If you built the images before this fix, rebuild them:
+
+```bash
+docker compose build --no-cache
+```
 
 **"CDP unreachable" / "Export server offline"**
 The browser cannot reach the export server. Check `docker compose ps` and
