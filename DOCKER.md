@@ -203,6 +203,30 @@ If you built the images before this fix, rebuild them:
 docker compose build --no-cache
 ```
 
+**Build fails with `unexpected end of statement while looking for matching double-quote`**
+This is a Dockerfile *parsing* error, not a runtime error. It happens when a
+`COPY`/`ADD` source path contains spaces and is written in the shell form:
+
+```dockerfile
+COPY "work-order-monitor 22 1.html" /app/monitor/   # BROKEN
+```
+
+BuildKit splits the source on whitespace *before* it honours the quotes, so
+the path is shredded into `"work-order-monitor`, `22` and `1.html"` and the
+leftover quote is unbalanced. Use the JSON (exec) form instead — it is parsed
+as a JSON array, so spaces are preserved:
+
+```dockerfile
+COPY ["work-order-monitor 22 1.html", "/app/monitor/index.html"]
+```
+
+The current `Dockerfile` already does this. If you hit this error, you are
+building an older revision — pull and rebuild:
+
+```bash
+git pull && docker compose build --no-cache
+```
+
 **"CDP unreachable" / "Export server offline"**
 The browser cannot reach the export server. Check `docker compose ps` and
 confirm the monitor is served over HTTP (not opened as a `file://` URL). If

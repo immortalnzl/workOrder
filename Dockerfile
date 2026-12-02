@@ -95,7 +95,14 @@ RUN python -m playwright --version
 
 # --- Application code --------------------------------------------------------
 COPY browser_automation/ /app/browser_automation/
-COPY "work-order-monitor 22 1.html" /app/monitor/
+# The monitor file name contains spaces.  It MUST be copied using the JSON
+# (exec) form: in the shell form, BuildKit splits the source on whitespace
+# before the quotes are honoured, so `"work-order-monitor 22 1.html"` is
+# shredded into `"work-order-monitor`, `22` and `1.html"` and the build dies
+# with "unexpected end of statement while looking for matching double-quote".
+# The JSON form is parsed as a JSON array, so the spaces are preserved.
+# It is renamed to index.html so the static server serves it at "/".
+COPY ["work-order-monitor 22 1.html", "/app/monitor/index.html"]
 COPY docker/entrypoint-monitor.sh /app/docker/entrypoint-monitor.sh
 RUN chmod +x /app/docker/entrypoint-monitor.sh
 
