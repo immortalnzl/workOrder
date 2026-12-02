@@ -37,11 +37,15 @@ EAM_LOGIN_URL="${EAM_LOGIN_URL:-}"
 
 mkdir -p "$CHROME_PROFILE"
 
-# Playwright installs Chromium under PLAYWRIGHT_BROWSERS_PATH.  Fall back to
-# a system Chrome if the Playwright build is not present.
+# Playwright installs Chromium under PLAYWRIGHT_BROWSERS_PATH.  The layout
+# changed in Playwright 1.49: the binary now lives in "chrome-linux64" rather
+# than "chrome-linux", so both are tried here.  Fall back to a system Chrome
+# if the Playwright build is not present.
 CHROME_BIN=""
 for candidate in \
+    "${PLAYWRIGHT_BROWSERS_PATH:-/ms-playwright}/chromium-*/chrome-linux64/chrome" \
     "${PLAYWRIGHT_BROWSERS_PATH:-/ms-playwright}/chromium-*/chrome-linux/chrome" \
+    "${PLAYWRIGHT_BROWSERS_PATH:-/ms-playwright}/chromium_headless_shell-*/chrome-linux64/headless_shell" \
     /usr/bin/chromium \
     /usr/bin/chromium-browser \
     /usr/bin/google-chrome
@@ -56,6 +60,7 @@ done
 
 if [ -z "$CHROME_BIN" ]; then
     echo "ERROR: no Chromium binary found." >&2
+    echo "       Looked under ${PLAYWRIGHT_BROWSERS_PATH:-/ms-playwright} and in /usr/bin." >&2
     exit 1
 fi
 

@@ -31,6 +31,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         fonts-liberation \
         fonts-noto-color-emoji \
         fonts-noto-cjk \
+        fonts-unifont \
+        fonts-freefont-ttf \
+        fonts-ipafont-gothic \
+        fonts-wqy-zenhei \
+        fonts-tlwg-loma-otf \
+        xfonts-scalable \
+        libfontconfig1 \
+        libfreetype6 \
         libasound2 \
         libatk-bridge2.0-0 \
         libatk1.0-0 \
@@ -52,6 +60,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libxfixes3 \
         libxkbcommon0 \
         libxrandr2 \
+        libxrender1 \
         xdg-utils \
     && rm -rf /var/lib/apt/lists/*
 
@@ -63,7 +72,13 @@ RUN pip install --no-cache-dir -r /app/browser_automation/requirements.txt
 
 # --- Playwright browser ------------------------------------------------------
 # Install the Chromium build that matches the Playwright Python package.
-RUN python -m playwright install --with-deps chromium
+#
+# NOTE: do NOT use `playwright install --with-deps` here.  That flag shells
+# out to `sudo`/`su` to install system packages, which fails with exit code
+# 127 ("command not found") on slim images and under rootless Docker.  The
+# system libraries Chromium needs are installed explicitly in the apt step
+# above, so the plain `install chromium` is all that is required.
+RUN python -m playwright install chromium
 
 # --- Application code --------------------------------------------------------
 COPY browser_automation/ /app/browser_automation/
