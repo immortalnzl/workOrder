@@ -104,7 +104,8 @@ COPY browser_automation/ /app/browser_automation/
 # It is renamed to index.html so the static server serves it at "/".
 COPY ["work-order-monitor 22 1.html", "/app/monitor/index.html"]
 COPY docker/entrypoint-monitor.sh /app/docker/entrypoint-monitor.sh
-RUN chmod +x /app/docker/entrypoint-monitor.sh
+COPY docker/monitor-server.py /app/docker/monitor-server.py
+RUN chmod +x /app/docker/entrypoint-monitor.sh /app/docker/monitor-server.py
 
 # Export output lives on a volume so the finished XLSX survives restarts.
 RUN mkdir -p /data /app/monitor

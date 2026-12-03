@@ -187,6 +187,22 @@ textarea.pastebox:focus{outline:none;border-color:var(--trace);}
 .import-log div{padding:3px 0;border-bottom:1px dotted var(--line);}
 .import-log span.tag{color:var(--trace);}
 
+/* ---------- EMBEDDED REMOTE CONSOLE ---------- */
+/* The noVNC canvas is scaled by noVNC itself (resize=scale), so the frame
+   only needs a fixed box; the canvas re-scales whenever the box changes. */
+.console-frame-wrap{
+  height:520px;overflow:hidden;border:1px solid var(--line);
+  border-radius:var(--radius);background:#313131;
+}
+.console-frame-wrap iframe{
+  display:block;width:100%;height:100%;border:0;background:#313131;
+}
+.console-note{
+  font-family:var(--sans);font-size:11.5px;color:var(--ink-faint);
+  margin-top:8px;line-height:1.5;
+}
+@media(max-width:880px){.console-frame-wrap{height:360px;}}
+
 /* ---------- FILTER BAR ---------- */
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
 .filters input[type=search]{
@@ -835,7 +851,7 @@ table#plannerTable tr.unassigned-row td{color:var(--amber);}
               <button class="btn primary" id="eamConnectBtn">🔗 Connect to EAM (Keep Session Alive)</button>
               <button class="btn danger" id="eamDisconnectBtn" style="display:none;">❌ Cancel Connection</button>
               <button class="btn" id="eamLaunchMapperBtn">📍 Launch Interactive Mapper (Playwright Codegen)</button>
-              <button class="btn" id="eamRemoteBrowserBtn" style="display:none;">🖥️ Remote Browser (sign in here)</button>
+              <button class="btn" id="eamRemoteBrowserBtn" style="display:none;">� Open Console in New Window</button>
             </div>
             
             <!-- Export Controls -->
@@ -869,6 +885,35 @@ table#plannerTable tr.unassigned-row td{color:var(--amber);}
             </div>
             
             <div class="import-log" id="eamLog" style="max-height:150px;"></div>
+          </section>
+
+          <!-- Embedded Remote Console (noVNC) -->
+          <!--
+            The console is published on the monitor's own origin under
+            `novncPath` and forwarded to the noVNC server in the Chromium
+            container.  Keeping it same-origin means no CORS or frame-header
+            work-arounds are needed, and the VNC password is prompted inside
+            the console rather than being put in a URL.
+
+            The iframe deliberately has no `src` attribute: `config.js` is
+            loaded after this markup, so the URL is assigned once from
+            JavaScript.  The iframe is never re-created - re-assigning `src`
+            would tear down the live WebSocket and force a reconnect.
+          -->
+          <section class="panel" id="eamConsolePanel" style="margin-top:18px;display:none;">
+            <h2>
+              <span>Remote Browser Console <span class="hint">live view of the container's browser - sign in to EAM here</span></span>
+              <span class="btn-row" style="margin-top:0;">
+                <button class="btn" id="eamConsoleToggle" aria-expanded="false" aria-controls="eamConsoleBody">▼ Show Console</button>
+                <button class="btn" id="eamConsolePopupBtn" style="display:none;">🗗 Open in New Window</button>
+              </span>
+            </h2>
+            <div id="eamConsoleBody" style="display:none;">
+              <div class="console-frame-wrap">
+                <iframe id="eamConsoleFrame" title="Remote Browser Console" allow="clipboard-read; clipboard-write"></iframe>
+              </div>
+              <div class="console-note">The console stays connected while you use the rest of the monitor. If the server asks for a VNC password, enter it in the console - it is never stored in a URL or a config file.</div>
+            </div>
           </section>
 
           <div class="import-log" id="importLog"></div>
@@ -1411,6 +1456,185 @@ function eamNovncBase(){
   return null;
 }
 
+// Resolve the path under which the remote console is published on the
+// monitor's own origin.
+//
+// The monitor container proxies the noVNC server under this prefix, so the
+// console can be embedded in an <iframe> without any cross-origin
+// work-arounds.  An empty string means the deployment has no embedded
+// console and the popup fallback is used instead.
+function eamNovncEmbeddedPath(){
+  const cfg = WOM_CONFIG || {};
+  const raw = cfg.novncPath;
+  if(raw === undefined || raw === null) return '';
+  return String(raw).trim().replace(/\/+$/, '');
+}
+
+// True when this deployment can show the remote console inside the page.
+function eamRemoteMode(){
+  return !!eamNovncEmbeddedPath();
+}
+
+// True when the exporter drives a browser that is not the user's own - the
+// sign-in then has to happen in a remote console, either embedded in the
+// page or in a separate window.
+function eamHasRemoteBrowser(){
+  return eamRemoteMode() || !!eamNovncBase();
+}
+
+// Build the WebSocket path of the embedded console.
+//
+// noVNC 1.3.0 builds its WebSocket URL as "ws://<host>:<port>/<path>", so
+// the path is *not* resolved relative to the page - it has to be absolute
+// from the server root.  The monitor's proxy publishes the noVNC server
+// under NOVNC_PREFIX, so the path is that prefix plus the websockify
+// endpoint.
+function eamNovncWsPath(){
+  const base = eamNovncEmbeddedPath();
+  if(!base) return '';
+  return `${base.replace(/^\/+/, '')}/websockify`;
+}
+
+// The host, port and scheme the console has to connect back to.
+//
+// The console is served from the monitor's own origin and the proxy
+// forwards the WebSocket on that same origin, so the console always talks
+// back to the host and port the page itself was loaded from.
+//
+// These are pinned in the URL on purpose.  noVNC keeps its settings under
+// bare localStorage names ("host", "port", "encrypt", ...), so a value
+// left behind by an earlier visit would otherwise send the console
+// somewhere else entirely.  Passing them explicitly also keeps the URL
+// working on noVNC 1.3.0, which refuses to connect without a host.
+function eamNovncOrigin(){
+  const loc = window.location || {};
+  const host = loc.hostname || '';
+  if(!host) return null;
+  return {
+    host,
+    port: loc.port || '',
+    encrypt: (loc.protocol === 'https:') ? '1' : '0'
+  };
+}
+
+// Build the URL of the embedded console.
+//
+// The console is served from the monitor's own origin, so the URL is
+// relative.  The parameters are pinned deliberately:
+//
+//   autoconnect=1
+//               connect as soon as the console loads
+//   resize=scale
+//               scale the canvas to the panel instead of clipping it
+//   reconnect=1
+//               reconnect automatically if the connection drops
+//   path=<prefix>/websockify
+//               the WebSocket endpoint, forwarded by the monitor's proxy
+//   host=<hostname> / port=<port>
+//               the console connects back to the origin it was served from
+//   encrypt=<0|1>
+//               follow the scheme of the page itself
+//
+// The VNC password is deliberately absent: noVNC prompts for it inside the
+// console, so it never appears in a URL, a log or a config file.
+function eamNovncEmbeddedUrl(){
+  const base = eamNovncEmbeddedPath();
+  const wsPath = eamNovncWsPath();
+  const origin = eamNovncOrigin();
+  if(!base || !wsPath || !origin) return '';
+  const params = [
+    'autoconnect=1',
+    'resize=scale',
+    'reconnect=1',
+    'reconnect_delay=5000',
+    `path=${encodeURIComponent(wsPath)}`,
+    `host=${encodeURIComponent(origin.host)}`,
+    `port=${encodeURIComponent(origin.port)}`,
+    `encrypt=${origin.encrypt}`
+  ].join('&');
+  return `${base}/vnc.html?${params}`;
+}
+
+// Build the URL of the standalone console window.
+//
+// The popup talks to the noVNC server directly, so it uses that server's
+// public address rather than the monitor's proxy.  The host and port are
+// pinned for the same reason as in the embedded console.
+function eamNovncPopupUrl(){
+  const base = eamNovncBase();
+  if(!base) return '';
+  let host = '', port = '', encrypt = '0';
+  try {
+    const u = new URL(base);
+    host = u.hostname || '';
+    port = u.port || (u.protocol === 'https:' ? '443' : '80');
+    encrypt = (u.protocol === 'https:') ? '1' : '0';
+  } catch(e){
+    return '';
+  }
+  if(!host) return '';
+  const params = [
+    'autoconnect=1',
+    'resize=scale',
+    'reconnect=1',
+    'reconnect_delay=5000',
+    'path=websockify',
+    `host=${encodeURIComponent(host)}`,
+    `port=${encodeURIComponent(port)}`,
+    `encrypt=${encrypt}`
+  ].join('&');
+  return `${base}/vnc.html?${params}`;
+}
+
+// The console iframe must be created exactly once and its `src` must never
+// be re-assigned: reloading it tears down the live WebSocket and forces the
+// user to reconnect.  This remembers the element the URL was set on so a
+// re-render can never accidentally reload it.
+let eamConsoleFrame = null;
+let eamConsoleOpen = false;
+
+function ensureEamConsole(){
+  const frame = document.getElementById('eamConsoleFrame');
+  const url = eamNovncEmbeddedUrl();
+  if(!frame || !url) return false;
+  if(eamConsoleFrame === frame && frame.getAttribute('src')) return true;
+  frame.setAttribute('src', url);
+  eamConsoleFrame = frame;
+  return true;
+}
+
+// Show or hide the embedded console.  The state is remembered so the
+// console comes back where the user left it.
+function toggleEamConsole(force){
+  const body = document.getElementById('eamConsoleBody');
+  const btn = document.getElementById('eamConsoleToggle');
+  if(!body) return;
+
+  const open = (typeof force === 'boolean') ? force : !eamConsoleOpen;
+  eamConsoleOpen = open;
+  body.style.display = open ? '' : 'none';
+  if(btn){
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? '▲ Hide Console' : '▼ Show Console';
+  }
+  try{ localStorage.setItem('wom_eam_console_open', open ? '1' : '0'); }catch(e){}
+  if(open) ensureEamConsole();
+}
+
+// Show the console panel and the popup buttons only when this deployment
+// actually has a remote browser to show.
+function updateEamConsoleVisibility(){
+  const panel = document.getElementById('eamConsolePanel');
+  const popupBtn = document.getElementById('eamConsolePopupBtn');
+  const remoteBtn = document.getElementById('eamRemoteBrowserBtn');
+  const remote = eamRemoteMode();
+  const canPopup = remote && !!eamNovncBase();
+  if(panel) panel.style.display = remote ? '' : 'none';
+  if(popupBtn) popupBtn.style.display = canPopup ? 'inline-flex' : 'none';
+  if(remoteBtn) remoteBtn.style.display = canPopup ? 'inline-flex' : 'none';
+  return remote;
+}
+
 // EAM environments. The host is the same for both; only the tenant code on
 // the login URL differs. PRD exposes many more grid columns than TST, so the
 // exporter keeps unknown headers instead of dropping them.
@@ -1466,12 +1690,11 @@ function updateEamSessionStatus(){
   const statusEl = document.getElementById('eamSessionStatus');
   const connectBtn = document.getElementById('eamConnectBtn');
   const disconnectBtn = document.getElementById('eamDisconnectBtn');
-  const remoteBtn = document.getElementById('eamRemoteBrowserBtn');
 
   // When the exporter drives a containerised browser, the sign-in happens
-  // in the noVNC console rather than in a popup on this machine.
-  const remote = !!eamNovncBase();
-  if(remoteBtn) remoteBtn.style.display = remote ? 'inline-flex' : 'none';
+  // in the remote console rather than in a popup on this machine.
+  const remote = eamHasRemoteBrowser();
+  updateEamConsoleVisibility();
 
   // In Docker the authoritative state comes from the server's /cdp-status
   // poll, which knows whether EAM is actually signed in.  Only fall back to
@@ -1504,12 +1727,11 @@ async function refreshCdpStatus(){
   const statusEl = document.getElementById('eamSessionStatus');
   const connectBtn = document.getElementById('eamConnectBtn');
   const disconnectBtn = document.getElementById('eamDisconnectBtn');
-  const remoteBtn = document.getElementById('eamRemoteBrowserBtn');
   const cdpEndpoint = eamCdpEndpoint();
   const serverBase = eamServerBase();
 
-  const remote = !!eamNovncBase();
-  if(remoteBtn) remoteBtn.style.display = remote ? 'inline-flex' : 'none';
+  const remote = eamHasRemoteBrowser();
+  updateEamConsoleVisibility();
 
   try {
     const res = await fetch(`${serverBase}/cdp-status?endpoint=${encodeURIComponent(cdpEndpoint)}`, {cache:'no-store'});
@@ -1562,8 +1784,7 @@ document.getElementById('eamConnectBtn').addEventListener('click', async ()=>{
   // In Docker the session lives in the container's browser.  Point the user
   // at the noVNC console instead of opening a popup that would sign in to
   // the wrong browser.
-  const novnc = eamNovncBase();
-  if(novnc){
+  if(eamHasRemoteBrowser()){
     // The container's browser may be sitting on a blank tab (for example
     // after a disconnect), so the noVNC console would show nothing to sign
     // in to.  Ask the server to navigate it to the EAM login page first.
@@ -1585,9 +1806,18 @@ document.getElementById('eamConnectBtn').addEventListener('click', async ()=>{
       eamLog(`⚠️ Could not reach the export server: ${err.message}`);
     }
 
-    eamLog(`This deployment drives a remote browser. Opening the remote console: ${novnc}/vnc.html`);
-    eamLog('Sign in to EAM there, then come back and run the export.');
-    window.open(`${novnc}/vnc.html?autoconnect=1&resize=scale`, 'eamRemoteBrowser', 'width=1400,height=900,menubar=yes,toolbar=yes,location=yes,status=yes,resizable=yes,scrollbars=yes');
+    if(eamRemoteMode()){
+      // The console is embedded in this page, so bring it into view rather
+      // than opening a second window.  The iframe is created once and then
+      // left alone, so the VNC session stays live.
+      toggleEamConsole(true);
+      eamLog('The remote console is now open below - sign in to EAM there, then come back and run the export.');
+    } else {
+      const novnc = eamNovncBase();
+      eamLog(`This deployment drives a remote browser. Opening the remote console: ${novnc}/vnc.html`);
+      eamLog('Sign in to EAM there, then come back and run the export.');
+      window.open(eamNovncPopupUrl(), 'eamRemoteBrowser', 'width=1400,height=900,menubar=yes,toolbar=yes,location=yes,status=yes,resizable=yes,scrollbars=yes');
+    }
     eamSessionAlive = true;
     updateEamSessionStatus();
     return;
@@ -1621,8 +1851,9 @@ document.getElementById('eamConnectBtn').addEventListener('click', async ()=>{
   updateEamSessionStatus();
 });
 
-// Remote Browser - opens the noVNC console showing the container's browser.
-// This is where the EAM sign-in happens in a Docker deployment.
+// Remote Browser - opens the noVNC console showing the container's browser
+// in a separate window.  This is the fallback for when the embedded console
+// is not available (or when the user simply wants a bigger window).
 document.getElementById('eamRemoteBrowserBtn').addEventListener('click', async ()=>{
   const novnc = eamNovncBase();
   if(!novnc){
@@ -1651,7 +1882,25 @@ document.getElementById('eamRemoteBrowserBtn').addEventListener('click', async (
   }
 
   eamLog(`Opening remote browser console: ${novnc}/vnc.html`);
-  window.open(`${novnc}/vnc.html?autoconnect=1&resize=scale`, 'eamRemoteBrowser', 'width=1400,height=900,menubar=yes,toolbar=yes,location=yes,status=yes,resizable=yes,scrollbars=yes');
+  window.open(eamNovncPopupUrl(), 'eamRemoteBrowser', 'width=1400,height=900,menubar=yes,toolbar=yes,location=yes,status=yes,resizable=yes,scrollbars=yes');
+});
+
+// Open the embedded console in a separate window.  The embedded iframe
+// stays connected; this just gives the user a bigger view of the same
+// session.
+document.getElementById('eamConsolePopupBtn').addEventListener('click', ()=>{
+  const url = eamNovncPopupUrl();
+  if(!url){
+    eamLog('No remote browser console is configured for this deployment.');
+    return;
+  }
+  eamLog(`Opening remote browser console: ${url}`);
+  window.open(url, 'eamRemoteBrowser', 'width=1400,height=900,menubar=yes,toolbar=yes,location=yes,status=yes,resizable=yes,scrollbars=yes');
+});
+
+// Show / hide the embedded console.
+document.getElementById('eamConsoleToggle').addEventListener('click', ()=>{
+  toggleEamConsole();
 });
 
 // Cancel the EAM connection.
@@ -3293,6 +3542,16 @@ loadDb().then(()=>{
   let savedView = 'dashboard';
   try{ savedView = localStorage.getItem('wom_active_view') || 'dashboard'; }catch(e){}
   setView(savedView);
+
+  // Restore the embedded console.  The iframe is only created when the
+  // console is actually opened, so a page load does not start a VNC
+  // connection the user did not ask for.
+  updateEamConsoleVisibility();
+  let consoleOpen = false;
+  try{ consoleOpen = localStorage.getItem('wom_eam_console_open') === '1'; }catch(e){}
+  if(consoleOpen && eamRemoteMode()){
+    toggleEamConsole(true);
+  }
 }).catch(err=>{
   console.error('Failed to load data', err);
   alert('Could not load saved data from this browser:\n\n' + (err && err.message ? err.message : err));

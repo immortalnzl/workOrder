@@ -677,11 +677,13 @@ class EAMExporter:
             await export.first.click()
 
         download = await download_info.value
-        download_path = await download.path()
 
-        # Move the downloaded file to the desired output path
-        import shutil
-        shutil.move(download_path, output_path)
+        # Save the download straight to the output path.  Using
+        # download.path() + shutil.move() breaks when the artifact lives on a
+        # different filesystem than the output (e.g. /tmp -> a Docker volume):
+        # the rename fails with EXDEV and the fallback copy then finds the
+        # artifact already gone.
+        await download.save_as(output_path)
 
         print(f"Work orders exported to: {output_path}")
         return output_path
@@ -841,10 +843,10 @@ class EAMExporter:
             await export.first.click()
 
         download = await download_info.value
-        download_path = await download.path()
 
-        import shutil
-        shutil.move(download_path, output_path)
+        # See export_work_orders_via_download() - save_as() avoids the
+        # cross-device rename problem.
+        await download.save_as(output_path)
 
         print(f"Assets exported to: {output_path}")
         return output_path
