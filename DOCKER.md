@@ -71,19 +71,35 @@ loginctl enable-linger "$USER"
 ## First-time sign-in to EAM
 
 The EAM session lives **inside the Chromium container**, not in your own
-browser. Sign in through the noVNC console:
+browser. Sign in through the **embedded console** in the monitor:
 
-```
-http://<host>:6080/vnc.html
-```
+1. Open the monitor at `http://<host>:8080/` and go to **Import & Data**.
+2. Click **Connect to EAM** — it navigates the container's browser to the EAM
+   login page and expands the **Remote Browser Console** panel right there in
+   the page.
+3. Sign in with your Microsoft credentials inside that console.
+4. The console **stays live** while you use the rest of the monitor — switching
+   views or collapsing the panel does not disconnect it (the VNC session
+   auto-reconnects after a network blip).
+5. Back in the monitor, click **Run Playwright Export & Download XLSX**.
 
-Or click **Connect to EAM** in the monitor — it navigates the container's
-browser to the EAM login page and then opens the same console.
+If you prefer a detached window, click **🗗 Open in New Window** in the console
+panel — that opens the classic noVNC page at `http://<host>:6080/vnc.html`.
 
-1. Open the console and sign in with your Microsoft credentials.
-2. Leave the console open (or just leave the container running — the session
-   is stored in the `chrome-profile` volume and survives restarts).
-3. Back in the monitor, click **Run Playwright Export & Download XLSX**.
+The console is served same-origin from the monitor itself under `/novnc/`
+(the monitor container reverse-proxies the noVNC server in the Chromium
+container), so it can be embedded in an `<iframe>` without any CORS or
+frame-header work-arounds. The bundled noVNC is version **1.3.0**, whose
+`connect()` requires an explicit `host`/`port` and builds the WebSocket URL as
+`ws://<host>:<port>/<path>` — the monitor therefore pins `host`, `port`,
+`encrypt` and `path` in the console URL.
+
+If `VNC_PASSWORD` is set, the password is prompted **inside the console** by
+noVNC's own credentials dialog — it is never placed in a URL, `config.js`, or
+any committed file.
+
+The session persists in the `chrome-profile` volume, so you normally only sign
+in once. To force a fresh sign-in:
 
 The session persists in the `chrome-profile` volume, so you normally only sign
 in once. To force a fresh sign-in:
@@ -156,7 +172,9 @@ All settings live in `.env` (copy `.env.example` to get started).
 | `MONITOR_PORT` | `8080` | Host port for the web UI |
 | `EAM_SERVER_PORT` | `8765` | Host port for the export API |
 | `CDP_PORT` | `9222` | Host port for Chrome's debugging protocol (via the proxy) |
-| `NOVNC_PORT` | `6080` | Host port for the noVNC console |
+| `NOVNC_PORT` | `6080` | Host port for the noVNC console (popup fallback only — the embedded console is served from the monitor on `MONITOR_PORT` under `/novnc/`) |
+| `NOVNC_UPSTREAM` | `chromium:6080` | Upstream address the monitor's `/novnc/` proxy forwards to |
+| `NOVNC_PREFIX` | `/novnc` | URL prefix under which the monitor publishes the embedded console |
 | `EAM_ENVIRONMENT` | `TST` | `TST` or `PRD` |
 | `EAM_TENANT` | `QVMKX1703101517_TST` | Tenant code on the login URL |
 | `EAM_BASE_URL` | `https://se2.eam.hxgnsmartcloud.com` | EAM host |
@@ -326,8 +344,17 @@ accepts — and which also makes the `webSocketDebuggerUrl` in `/json/version`
 point somewhere the client can actually reach.
 
 **"No EAM session and no credentials - sign in to EAM first"**
-The Chromium container has no valid EAM session. Open the noVNC console and
-sign in, or set `EAM_USERNAME`/`EAM_PASSWORD` in `.env`.
+The Chromium container has no valid EAM session. Open the monitor's **Import & Data** view, click **Connect to EAM** (which expands the embedded console), and sign in there — or set `EAM_USERNAME`/`EAM_PASSWORD` in `.env`.
+
+**The embedded console shows "Must set host" or does not connect**
+The container ships noVNC **1.3.0**, whose `connect()` hard-requires a non-empty
+`host` and has no relative-URL support. The monitor pins `host`/`port`/`encrypt`
+and sets `path` to `<NOVNC_PREFIX>/websockify` in the console URL. If you see
+this error, the monitor image predates that fix — rebuild:
+
+```bash
+docker compose build --no-cache monitor && docker compose up -d monitor
+```
 
 **The noVNC console is blank**
 The virtual display did not start. Check `docker compose logs chromium`. If
@@ -370,11 +397,12 @@ See [First-time sign-in](#first-time-sign-in-to-eam) — deleting the
 
 ## Security notes
 
-- The noVNC console gives full control of the container's browser to anyone
-  who can reach the port. Set `VNC_PASSWORD` and keep the port on a trusted
-  network, or tunnel it over SSH:
+- The noVNC console (embedded at `http://<host>:8080/novnc/` or the popup at
+  port 6080) gives full control of the container's browser to anyone who can
+  reach the monitor. Set `VNC_PASSWORD` and keep the ports on a trusted
+  network, or tunnel them over SSH:
   ```bash
-  ssh -L 6080:localhost:6080 user@host
+  ssh -L 8080:localhost:8080 -L 6080:localhost:6080 user@host
   ```
 - `.env` is git-ignored. Do not commit credentials.
 - The export API has no authentication. Keep port `8765` on a trusted network

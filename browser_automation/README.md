@@ -292,7 +292,8 @@ reuses an existing EAM, sign-in or blank tab when there is one.
 ## Work Order Monitor Integration
 
 The Import & Data tab now has:
-- **🔗 Connect to EAM (Keep Session Alive)** - Points the browser at the EAM login page and opens the remote console so you can sign in
+- **🔗 Connect to EAM (Keep Session Alive)** - Points the container's browser at the EAM login page and expands the **embedded Remote Browser Console** right in the page, so you can sign in without leaving the monitor
+- **Remote Browser Console** - A live noVNC view of the container's browser, served same-origin from the monitor under `/novnc/`. It stays connected while you switch views or collapse the panel, and auto-reconnects after a network blip. **🗗 Open in New Window** opens the classic console at `http://<host>:6080/vnc.html` as a fallback
 - **❌ Cancel Connection** - Ends the EAM session: closes the EAM/SSO tabs and clears the EAM/SSO cookies
 - **📍 Launch Interactive Mapper** - Opens Playwright Codegen for locator mapping
 - **▶ Run Playwright Export** - Triggers export via local server, waits for it to finish, then downloads and imports the file automatically
@@ -311,8 +312,11 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
-Open the monitor at `http://<host>:8080/`. The EAM sign-in happens inside the
-container's browser through a noVNC console at `http://<host>:6080/vnc.html`.
+Open the monitor at `http://<host>:8080/`, go to **Import & Data**, and click
+**Connect to EAM** — the embedded console (proxied from the monitor's own
+origin at `/novnc/`) opens in the page and you sign in there. The popup
+console at `http://<host>:6080/vnc.html` is still available via the
+**🗗 Open in New Window** button.
 
 See [DOCKER.md](../DOCKER.md) for the full deployment guide, configuration
 reference, and troubleshooting.
