@@ -35,6 +35,35 @@ except ImportError:
     print("Could not import EAMExporter. Make sure eam_export.py is in the same directory.")
     sys.exit(1)
 
+# RecorderEngine is the live-recording / playback engine (built in parallel in
+# recorder.py).  Import it guarded so this server can still start and serve the
+# existing endpoints before recorder.py exists.  The engine exposes:
+#
+#   RecorderEngine(storage_dir=None)              # one shared instance
+#   engine.start_recording(base_url, environment, tenant, name, description,
+#                          cdp_endpoint=None) -> {"session_id": ..., "status": "live", ...}
+#   engine.add_step(session_id, step)             # append a step to a live session
+#   engine.stop_recording(session_id) -> dict     # finalize + save to disk
+#   engine.run_recording_sync(recording_id, cdp_endpoint=None, headless=False,
+#                             username=None, password=None) -> dict  # playback
+#   engine.list_recordings() / get_recording(id) / delete_recording(id)
+#
+# A single shared RECORDER_ENGINE is created below; it manages its own
+# in-memory sessions (session_id -> recording) via start_recording/stop_recording.
+try:
+    from recorder import RecorderEngine
+except ImportError:  # pragma: no cover - recorder.py arrives in parallel
+    RecorderEngine = None
+
+if RecorderEngine is not None:
+    RECORDER_ENGINE = RecorderEngine(storage_dir=RECORDING_DIR)
+else:
+    RECORDER_ENGINE = None
+
+# One shared engine manages all live recording sessions and persisted
+# recordings.  It may be None if recorder.py is absent, in which case the
+# recording endpoints return 503.
+
 
 # Default Chrome DevTools Protocol endpoint.  Inside Docker Compose this is
 # the `chromium` service; on a workstation it is the locally launched Chrome.
@@ -60,6 +89,11 @@ SSO_DOMAINS = (
 EXPORT_DIR = Path(os.environ.get('EXPORT_DIR', str(BASE_DIR))).resolve()
 EXPORT_DIR.mkdir(parents=True, exist_ok=True)
 
+# Recordings are stored as JSON files next to the exports: EXPORT_DIR/recordings
+# (e.g. /data/recordings/ when EXPORT_DIR=/data).  Shared with recorder.py.
+RECORDING_DIR = EXPORT_DIR / 'recordings'
+RECORDING_DIR.mkdir(parents=True, exist_ok=True)
+
 
 # Tracks the state of the most recent export so the browser can poll for
 # completion and then download the finished file automatically.
@@ -81,6 +115,86 @@ STATE_LOCK = threading.Lock()
 def set_export_state(**kwargs):
     with STATE_LOCK:
         EXPORT_STATE.update(kwargs)
+
+
+# ---------------------------------------------------------------------------
+# Recording state
+# ---------------------------------------------------------------------------
+
+# Live recording session ids tracked by this server.  The RecorderEngine
+# itself owns the session -> recording mapping (start_recording/stop_recording);
+# this set just lets the server know which sessions are currently active.
+RECORDING_SESSIONS = set()
+SESSIONS_LOCK = threading.Lock()
+
+# Recording run state: recording_id -> state dict (mirrors EXPORT_STATE).
+# status: idle | running | done | failed
+RECORDING_RUN_STATE = {}
+RUN_STATE_LOCK = threading.Lock()
+
+
+def _recording_path(recording_id):
+    return RECORDING_DIR / f"{recording_id}.json"
+
+
+def _save_recording(recording):
+    path = _recording_path(recording['id'])
+    path.write_text(json.dumps(recording, indent=2))
+    return path
+
+
+def _load_recording(recording_id):
+    path = _recording_path(recording_id)
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text())
+    except Exception:
+        return None
+
+
+def _list_recordings():
+    recordings = []
+    if RECORDING_DIR.exists():
+        for path in sorted(RECORDING_DIR.glob('*.json')):
+            try:
+                rec = json.loads(path.read_text())
+            except Exception:
+                continue
+            recordings.append({
+                'id': rec.get('id') or path.stem,
+                'name': rec.get('name'),
+                'description': rec.get('description'),
+                'environment': rec.get('environment'),
+                'created_at': rec.get('created_at'),
+                'step_count': len(rec.get('steps') or []),
+            })
+    return recordings
+
+
+def set_recording_run_state(recording_id, **kwargs):
+    with RUN_STATE_LOCK:
+        state = RECORDING_RUN_STATE.setdefault(recording_id, {
+            'status': 'idle',
+            'error': None,
+            'startedAt': None,
+            'finishedAt': None,
+        })
+        state.update(kwargs)
+
+
+def _recording_id_from_route(route):
+    parts = [p for p in route.split('/') if p]
+    if len(parts) == 2 and parts[0] == 'recordings':
+        return parts[1]
+    return None
+
+
+def _recording_run_route(route):
+    parts = [p for p in route.split('/') if p]
+    if len(parts) == 3 and parts[0] == 'recordings' and parts[2] == 'run':
+        return parts[1]
+    return None
 
 
 def check_cdp(endpoint: str):
@@ -432,6 +546,14 @@ class EAMExportHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(json.dumps(payload).encode())
 
+    def _read_json_body(self):
+        content_length = int(self.headers.get('Content-Length', 0) or 0)
+        body = self.rfile.read(content_length).decode('utf-8') if content_length else ''
+        try:
+            return json.loads(body) if body.strip() else {}
+        except json.JSONDecodeError:
+            return None
+
     def do_GET(self):
         parsed = urlparse(self.path)
         route = parsed.path
@@ -503,31 +625,45 @@ class EAMExportHandler(BaseHTTPRequestHandler):
             self._send_json(200, {'service': 'EAM Export Server', 'status': 'ok'})
             return
 
+        if route == '/recordings':
+            self._send_json(200, {'recordings': _list_recordings()})
+            return
+
+        recording_id = _recording_id_from_route(route)
+        if recording_id is not None:
+            rec = _load_recording(recording_id)
+            if rec is None:
+                self._send_json(404, {'error': f'Recording not found: {recording_id}'})
+                return
+            self._send_json(200, rec)
+            return
+
         self.send_error(404)
 
     def do_POST(self):
-        if self.path == '/export':
+        route = urlparse(self.path).path
+        if route == '/export':
             content_length = int(self.headers.get('Content-Length', 0))
             body = self.rfile.read(content_length).decode('utf-8')
-            
+
             try:
                 params = json.loads(body)
             except json.JSONDecodeError:
                 self.send_error(400, 'Invalid JSON')
                 return
-            
+
             # Run export in background thread
             set_export_state(status='running', error=None, output=None,
                              fileName=None, startedAt=time.time())
             thread = threading.Thread(target=self.run_export, args=(params,), daemon=True)
             thread.start()
-            
+
             self.send_response(202)
             self.send_header('Content-Type', 'application/json')
             self.send_header('Access-Control-Allow-Origin', '*')
             self.end_headers()
             self.wfile.write(json.dumps({'status': 'started', 'message': 'Export started in background'}).encode())
-        elif self.path == '/connect':
+        elif route == '/connect':
             # Point the browser at the EAM login page.  After a disconnect the
             # browser sits on a blank tab, so the noVNC console would show
             # nothing to sign in to.
@@ -556,7 +692,7 @@ class EAMExportHandler(BaseHTTPRequestHandler):
                 'url': result['url'],
                 'errors': result['errors'],
             })
-        elif self.path == '/disconnect':
+        elif route == '/disconnect':
             # Cancel the EAM connection: close the EAM tabs and clear the
             # EAM/SSO cookies so the next connect needs a fresh sign-in.
             content_length = int(self.headers.get('Content-Length', 0) or 0)
@@ -587,6 +723,98 @@ class EAMExportHandler(BaseHTTPRequestHandler):
                 'signedIn': signed_in,
                 'detail': session_detail,
             })
+        elif route == '/record/start':
+            # Begin a live recording session.  The shared RECORDER_ENGINE owns
+            # the session -> recording mapping.
+            if RECORDER_ENGINE is None:
+                self._send_json(503, {'error': 'Recorder engine not available'})
+                return
+            params = self._read_json_body()
+            if params is None:
+                self._send_json(400, {'error': 'Invalid JSON'})
+                return
+            name = (params.get('name') or '').strip()
+            if not name:
+                self._send_json(400, {'error': 'name is required'})
+                return
+            session_info = RECORDER_ENGINE.start_recording(
+                base_url=params.get('base_url', DEFAULT_EAM_BASE_URL),
+                environment=params.get('environment', DEFAULT_ENVIRONMENT),
+                tenant=params.get('tenant'),
+                name=name,
+                description=params.get('description', ''),
+                cdp_endpoint=params.get('cdp_endpoint'),
+            )
+            session_id = session_info['session_id']
+            with SESSIONS_LOCK:
+                RECORDING_SESSIONS.add(session_id)
+            self._send_json(200, {'session_id': session_id, 'status': 'started'})
+        elif route == '/record/stop':
+            # Finalize and save the live recording.  stop_recording persists
+            # the recording JSON to RECORDING_DIR/{id}.json automatically.
+            if RECORDER_ENGINE is None:
+                self._send_json(503, {'error': 'Recorder engine not available'})
+                return
+            params = self._read_json_body()
+            if params is None:
+                self._send_json(400, {'error': 'Invalid JSON'})
+                return
+            session_id = (params.get('session_id') or '').strip()
+            if not session_id:
+                self._send_json(400, {'error': 'session_id is required'})
+                return
+            try:
+                recording = RECORDER_ENGINE.stop_recording(session_id)
+            except KeyError:
+                self._send_json(404, {'error': f'No active recording session: {session_id}'})
+                return
+            with SESSIONS_LOCK:
+                RECORDING_SESSIONS.discard(session_id)
+            self._send_json(200, recording)
+        elif route == '/record/step':
+            # Add one step to a live recording session.
+            if RECORDER_ENGINE is None:
+                self._send_json(503, {'error': 'Recorder engine not available'})
+                return
+            params = self._read_json_body()
+            if params is None:
+                self._send_json(400, {'error': 'Invalid JSON'})
+                return
+            session_id = (params.get('session_id') or '').strip()
+            if not session_id:
+                self._send_json(400, {'error': 'session_id is required'})
+                return
+            step = {k: v for k, v in params.items()
+                    if k != 'session_id' and v is not None}
+            try:
+                RECORDER_ENGINE.add_step(session_id, step)
+            except KeyError:
+                self._send_json(404, {'error': f'No active recording session: {session_id}'})
+                return
+            except ValueError as exc:
+                self._send_json(400, {'error': str(exc)})
+                return
+            self._send_json(200, {'status': 'added'})
+        elif _recording_run_route(route) is not None:
+            # Execute a saved recording against a browser in a background thread.
+            if RECORDER_ENGINE is None:
+                self._send_json(503, {'error': 'Recorder engine not available'})
+                return
+            recording_id = _recording_run_route(route)
+            params = self._read_json_body()
+            if params is None:
+                self._send_json(400, {'error': 'Invalid JSON'})
+                return
+            recording = _load_recording(recording_id)
+            if recording is None:
+                self._send_json(404, {'error': f'Recording not found: {recording_id}'})
+                return
+            set_recording_run_state(recording_id, status='running',
+                                    startedAt=time.time())
+            thread = threading.Thread(target=self.run_recording,
+                                      args=(recording_id, params), daemon=True)
+            thread.start()
+            self._send_json(202, {'status': 'started'})
         else:
             self.send_error(404)
     
@@ -710,6 +938,65 @@ class EAMExportHandler(BaseHTTPRequestHandler):
                 finishedAt=time.time(),
             )
             print(f"Export ready for download: {output_path}", flush=True)
+
+    def do_DELETE(self):
+        route = urlparse(self.path).path
+        recording_id = _recording_id_from_route(route)
+        if recording_id is None:
+            self.send_error(404)
+            return
+        path = _recording_path(recording_id)
+        if not path.exists():
+            self._send_json(404, {'error': f'Recording not found: {recording_id}'})
+            return
+        path.unlink()
+        self._send_json(200, {'status': 'deleted'})
+
+    def run_recording(self, recording_id, params):
+        """Run a recording in a separate thread using the shared engine."""
+        if RECORDER_ENGINE is None:
+            set_recording_run_state(recording_id, status='failed',
+                                    error='Recorder engine not available',
+                                    finishedAt=time.time())
+            return
+
+        recording = _load_recording(recording_id)
+        if recording is None:
+            set_recording_run_state(recording_id, status='failed',
+                                    error=f'Recording not found: {recording_id}',
+                                    finishedAt=time.time())
+            return
+
+        environment = recording.get('environment', DEFAULT_ENVIRONMENT)
+        tenant = recording.get('tenant')
+
+        set_recording_run_state(recording_id, status='running',
+                                error=None, startedAt=time.time(),
+                                finishedAt=None, environment=environment,
+                                tenant=tenant)
+
+        try:
+            result = RECORDER_ENGINE.run_recording_sync(
+                recording_id,
+                cdp_endpoint=params.get('cdp_endpoint'),
+                headless=params.get('headless', False),
+                username=params.get('username') or os.environ.get('EAM_USERNAME'),
+                password=params.get('password') or os.environ.get('EAM_PASSWORD'),
+            )
+            if result.get('status') == 'done':
+                set_recording_run_state(recording_id, status='done',
+                                        finishedAt=time.time())
+            else:
+                set_recording_run_state(recording_id, status='failed',
+                                        error=result.get('error', 'unknown error'),
+                                        finishedAt=time.time())
+        except Exception as e:
+            print(f"Recording run FAILED: {type(e).__name__}: {e}", flush=True)
+            import traceback
+            traceback.print_exc()
+            set_recording_run_state(recording_id, status='failed',
+                                    error=f'{type(e).__name__}: {e}',
+                                    finishedAt=time.time())
 
 
 def run_server(port=8765, host='0.0.0.0'):

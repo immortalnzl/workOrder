@@ -859,7 +859,19 @@ table#plannerTable tr.unassigned-row td{color:var(--amber);}
               <button class="btn primary" id="eamRunExportBtn">▶ Run Playwright Export & Download XLSX</button>
               <button class="btn" id="eamImportXlsxBtn">📥 Import Downloaded XLSX</button>
             </div>
-            
+
+            <!-- Recording Controls -->
+            <div class="btn-row" style="margin-bottom:10px;">
+              <button class="btn primary" id="eamRecordStartBtn">● Start Recording</button>
+              <button class="btn" id="eamRecordStopBtn" style="display:none;">⏹ Stop Recording</button>
+              <button class="btn" id="eamRecordRunBtn">▶ Run Recording</button>
+            </div>
+
+            <!-- Saved Recordings -->
+            <h3>Saved Recordings</h3>
+            <div id="eamRecordingsList"></div>
+            <div id="eamRecordStatus"></div>
+
             <!-- Options -->
             <div class="filters" style="margin-bottom:10px;">
               <label class="chip-toggle"><input type="checkbox" id="eamIncludeAssets"> Include Assets</label>
@@ -2173,6 +2185,283 @@ document.getElementById('eamRunExportBtn').addEventListener('click', async ()=>{
   }
   stopEamExportPolling();
   setEamLoading('eamRunExportBtn', false);
+});
+
+// ---------- Playwright recording controls ----------
+
+// Active recording session id (set by startRecording, cleared by stopRecording).
+let eamSessionId = null;
+
+// Timer for polling a recording run until it finishes.
+let eamRecordRunTimer = null;
+function stopEamRecordRunPolling(){
+  if(eamRecordRunTimer){
+    clearInterval(eamRecordRunTimer);
+    eamRecordRunTimer = null;
+  }
+}
+
+function eamEscapeHtml(text){
+  if(text == null) return '';
+  return String(text).replace(/[&<>"']/g, c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"
+  }[c]));
+}
+
+// Fetch the list of saved recordings from the export server and render it.
+async function fetchRecordings(){
+  const serverBase = eamServerBase();
+  const listEl = document.getElementById('eamRecordingsList');
+  if(!listEl) return;
+  try {
+    const res = await fetch(`${serverBase}/recordings`, {cache:'no-store'});
+    if(!res.ok) throw new Error(`HTTP ${res.status}`);
+    const recordings = await res.json();
+    renderRecordings(Array.isArray(recordings) ? recordings : []);
+  } catch(err){
+    listEl.innerHTML = `<div style="font-size:12px;color:var(--red);">⚠️ Could not load recordings: ${err.message}</div>`;
+  }
+}
+
+// Render the saved recordings list. Each recording shows its name,
+// description and [Run] / [Delete] buttons.
+function renderRecordings(recordings){
+  const listEl = document.getElementById('eamRecordingsList');
+  if(!listEl) return;
+  if(!recordings || !recordings.length){
+    listEl.innerHTML = '<div style="font-size:12px;color:var(--ink-faint);">No saved recordings yet. Click "● Start Recording" to create one.</div>';
+    return;
+  }
+  listEl.innerHTML = recordings.map(rec=>{
+    const id = rec.id || rec.recording_id || rec._id || '';
+    const name = rec.name || '(unnamed)';
+    const desc = rec.description || '';
+    const created = rec.createdAt || rec.created_at || '';
+    return `
+      <div class="recording-item" style="border:1px solid var(--border);border-radius:6px;padding:8px 10px;margin-bottom:8px;display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+          <div>
+            <div style="font-weight:600;">${eamEscapeHtml(name)}</div>
+            ${desc ? `<div style="font-size:12px;color:var(--ink-faint);">${eamEscapeHtml(desc)}</div>` : ''}
+            ${created ? `<div style="font-size:11px;color:var(--ink-faint);font-family:var(--mono);">${eamEscapeHtml(created)}</div>` : ''}
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn" data-action="run-recording" data-id="${eamEscapeHtml(id)}">▶ Run</button>
+            <button class="btn danger" data-action="delete-recording" data-id="${eamEscapeHtml(id)}">🗑 Delete</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  listEl.querySelectorAll('[data-action="run-recording"]').forEach(btn=>{
+    btn.addEventListener('click', ()=> runRecording(btn.dataset.id));
+  });
+  listEl.querySelectorAll('[data-action="delete-recording"]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      if(confirm('Delete this recording?')) deleteRecording(btn.dataset.id);
+    });
+  });
+}
+
+// Start a new recording session.
+async function startRecording(){
+  const serverBase = eamServerBase();
+  const env = document.getElementById('eamEnvironment').value;
+  const cfg = eamEnvironmentConfig(env);
+  if(!cfg){
+    eamLog('Error: Unknown EAM environment');
+    return;
+  }
+  const name = prompt('Recording name:');
+  if(!name) return;
+  const description = prompt('Recording description (optional):') || '';
+
+  const btnStart = document.getElementById('eamRecordStartBtn');
+  const btnStop = document.getElementById('eamRecordStopBtn');
+  setEamLoading('eamRecordStartBtn', true);
+  eamLog(`Starting recording "${eamEscapeHtml(name)}"...`);
+
+  try {
+    const res = await fetch(`${serverBase}/record/start`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name,
+        description,
+        environment: cfg.environment,
+        tenant: cfg.tenant,
+        base_url: cfg.baseUrl,
+        cdp_endpoint: eamCdpEndpoint()
+      })
+    });
+    const data = await res.json().catch(()=>({}));
+    if(!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    eamSessionId = data.session_id || data.id;
+    eamLog(`✅ Recording started (session ${eamSessionId}). Perform actions in the browser - each step is recorded.`);
+    btnStart.style.display = 'none';
+    btnStop.style.display = 'inline-flex';
+    document.getElementById('eamRecordStatus').textContent = `Recording: ${eamEscapeHtml(name)}`;
+  } catch(err){
+    eamLog(`❌ Could not start recording: ${err.message}`);
+  } finally {
+    setEamLoading('eamRecordStartBtn', false);
+  }
+}
+
+// Stop the current recording session.
+async function stopRecording(){
+  const serverBase = eamServerBase();
+  const sessionId = eamSessionId;
+  if(!sessionId){
+    eamLog('No active recording session to stop.');
+    return;
+  }
+  const btnStart = document.getElementById('eamRecordStartBtn');
+  const btnStop = document.getElementById('eamRecordStopBtn');
+  setEamLoading('eamRecordStopBtn', true);
+  eamLog(`Stopping recording session ${sessionId}...`);
+
+  try {
+    const res = await fetch(`${serverBase}/record/stop`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session_id: sessionId })
+    });
+    const data = await res.json().catch(()=>({}));
+    if(!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    eamLog(`✅ Recording stopped - ${data.steps || 0} step(s) saved.`);
+    document.getElementById('eamRecordStatus').textContent = '';
+    await fetchRecordings();
+  } catch(err){
+    eamLog(`❌ Could not stop recording: ${err.message}`);
+  } finally {
+    setEamLoading('eamRecordStopBtn', false);
+    btnStart.style.display = 'inline-flex';
+    btnStop.style.display = 'none';
+    eamSessionId = null;
+  }
+}
+
+// Record a single step during an active recording (called while recording).
+async function addStep(session_id, step){
+  const serverBase = eamServerBase();
+  try {
+    await fetch(`${serverBase}/record/step`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session_id, ...step })
+    });
+  } catch(err){
+    eamLog(`⚠️ Failed to record step: ${err.message}`);
+  }
+}
+
+// Run a saved recording and poll for completion.
+async function runRecording(recordingId){
+  const serverBase = eamServerBase();
+  const statusEl = document.getElementById('eamRecordStatus');
+  setEamLoading('eamRecordRunBtn', true);
+  eamLog(`Running recording ${recordingId}...`);
+  statusEl.textContent = 'Running recording...';
+  stopEamRecordRunPolling();
+
+  try {
+    const res = await fetch(`${serverBase}/recordings/${encodeURIComponent(recordingId)}/run`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' }
+    });
+    const data = await res.json().catch(()=>({}));
+    if(!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    const runId = data.run_id || data.id || recordingId;
+    eamLog(`✅ Recording run started (run ${runId}).`);
+
+    let elapsed = 0;
+    eamRecordRunTimer = setInterval(async ()=>{
+      elapsed += 2000;
+      try {
+        const st = await fetch(`${serverBase}/recordings/${encodeURIComponent(recordingId)}/runs/${encodeURIComponent(runId)}/status`, {cache:'no-store'});
+        if(!st.ok) throw new Error(`status ${st.status}`);
+        const state = await st.json();
+        if(state.status === 'done' || state.status === 'completed' || state.status === 'finished'){
+          stopEamRecordRunPolling();
+          setEamLoading('eamRecordRunBtn', false);
+          statusEl.textContent = 'Recording run complete.';
+          eamLog(`✅ Recording run complete${state.steps ? ` (${state.steps} steps)` : ''}.`);
+          await fetchRecordings();
+          return;
+        }
+        if(state.status === 'failed'){
+          stopEamRecordRunPolling();
+          setEamLoading('eamRecordRunBtn', false);
+          statusEl.textContent = 'Recording run failed.';
+          eamLog(`❌ Recording run failed: ${state.error || 'unknown error'}`);
+          return;
+        }
+        if(elapsed % 10000 === 0) eamLog(`Still running recording... (${Math.round(elapsed/1000)}s elapsed)`);
+        if(elapsed > 10 * 60 * 1000){
+          stopEamRecordRunPolling();
+          setEamLoading('eamRecordRunBtn', false);
+          eamLog('⚠️ Timed out waiting for the recording run to finish.');
+        }
+      } catch(err){
+        if(elapsed > 10 * 60 * 1000){
+          stopEamRecordRunPolling();
+          setEamLoading('eamRecordRunBtn', false);
+          eamLog(`⚠️ Lost contact with the export server: ${err.message}`);
+        }
+      }
+    }, 2000);
+  } catch(err){
+    eamLog(`❌ Could not run recording: ${err.message}`);
+    setEamLoading('eamRecordRunBtn', false);
+  }
+}
+
+// Delete a saved recording.
+async function deleteRecording(recordingId){
+  const serverBase = eamServerBase();
+  eamLog(`Deleting recording ${recordingId}...`);
+  try {
+    const res = await fetch(`${serverBase}/recordings/${encodeURIComponent(recordingId)}`, {method:'DELETE'});
+    const data = await res.json().catch(()=>({}));
+    if(!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    eamLog(`✅ Recording ${recordingId} deleted.`);
+    await fetchRecordings();
+  } catch(err){
+    eamLog(`❌ Could not delete recording: ${err.message}`);
+  }
+}
+
+// Recording controls wiring
+document.getElementById('eamRecordStartBtn').addEventListener('click', startRecording);
+document.getElementById('eamRecordStopBtn').addEventListener('click', stopRecording);
+document.getElementById('eamRecordRunBtn').addEventListener('click', async ()=>{
+  const name = prompt('Enter the name of the recording to run:');
+  if(!name) return;
+  const listEl = document.getElementById('eamRecordingsList');
+  let targetId = null;
+  if(listEl){
+    const item = Array.from(listEl.querySelectorAll('.recording-item')).find(el=>
+      el.textContent.trim().startsWith(name) || el.textContent.includes(name));
+    if(item){
+      const btn = item.querySelector('[data-action="run-recording"]');
+      if(btn) targetId = btn.dataset.id;
+    }
+  }
+  if(!targetId){
+    const serverBase = eamServerBase();
+    try {
+      const res = await fetch(`${serverBase}/recordings`, {cache:'no-store'});
+      const recordings = await res.json().catch(()=>[]);
+      const match = Array.isArray(recordings) ? recordings.find(r=>
+        (r.name||'') === name || String(r.name||'').toLowerCase() === String(name).toLowerCase()) : null;
+      if(match) targetId = match.id || match.recording_id || match._id;
+    } catch(err){
+      eamLog(`⚠️ Could not look up recording "${eamEscapeHtml(name)}": ${err.message}`);
+    }
+  }
+  if(targetId) runRecording(targetId);
+  else eamLog(`❌ No recording found with name "${eamEscapeHtml(name)}".`);
 });
 
 // Toggle CDP endpoint field visibility
