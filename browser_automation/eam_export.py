@@ -631,9 +631,16 @@ class EAMExporter:
 
     async def navigate_to_work_orders(self):
         """Navigate to Work Orders using the recorded workflow."""
-        # Always navigate to login URL first to ensure session is valid
-        # This redirects to COMMON with a fresh session
-        await self.goto_eam_shell(self.username, self.password)
+        # Check if we're already on the EAM shell (not on login page)
+        current_url = (self.page.url or '').lower()
+        if 'logindisp' in current_url or 'login.microsoftonline.com' in current_url:
+            # Need to establish session first
+            await self.goto_eam_shell(self.username, self.password)
+        else:
+            # Already on EAM shell, just ensure we're on COMMON page
+            if '/web/base/common' not in current_url:
+                await self.page.goto(f"{self.base_url}/web/base/COMMON", wait_until='domcontentloaded')
+                await self.page.wait_for_timeout(3000)
 
         print("Clicking Work Orders tab...")
         await self.click_tab("Work Orders")
@@ -671,21 +678,29 @@ class EAMExporter:
             )
 
         print("Clicking 'Save Grid To Excel' to download XLSX...")
-        # Use expect_download to capture the download - click within iframe context
+        # Use expect_download to capture the download URL - click within iframe context
         # Increase timeout for download to start
         async with self.page.expect_download(timeout=120000) as download_info:
             await export.first.click()
 
         download = await download_info.value
 
-        # Save the download straight to the output path.  Using
-        # download.path() + shutil.move() breaks when the artifact lives on a
-        # different filesystem than the output (e.g. /tmp -> a Docker volume):
-        # the rename fails with EXDEV and the fallback copy then finds the
-        # artifact already gone.
-        await download.save_as(output_path)
+        # The download artifact lives in /tmp (Playwright's temp dir) but our output
+        # is on a Docker volume (/data). The artifact gets deleted before save_as()
+        # can copy it across filesystems (EXDEV error). Instead, use the download URL
+        # with page.request.get() which uses the browser's authenticated session.
+        download_url = download.url
+        print(f"Download URL: {download_url}")
+        
+        response = await self.page.request.get(download_url)
+        if response.status != 200:
+            raise RuntimeError(f"Failed to download file: HTTP {response.status}")
+        
+        body = await response.body()
+        with open(output_path, 'wb') as f:
+            f.write(body)
 
-        print(f"Work orders exported to: {output_path}")
+        print(f"Work orders exported to: {output_path} ({len(body)} bytes)")
         return output_path
     
     async def export_work_orders(self, max_records: int = 0) -> List[Dict]:
@@ -707,7 +722,16 @@ class EAMExporter:
 
     async def navigate_to_assets(self):
         """Navigate to the Assets tab and reveal the grid toolbar."""
-        await self.goto_eam_shell(self.username, self.password)
+        # Check if we're already on the EAM shell (not on login page)
+        current_url = (self.page.url or '').lower()
+        if 'logindisp' in current_url or 'login.microsoftonline.com' in current_url:
+            # Need to establish session first
+            await self.goto_eam_shell(self.username, self.password)
+        else:
+            # Already on EAM shell, just ensure we're on COMMON page
+            if '/web/base/common' not in current_url:
+                await self.page.goto(f"{self.base_url}/web/base/COMMON", wait_until='domcontentloaded')
+                await self.page.wait_for_timeout(3000)
 
         print("Clicking Assets tab...")
         await self.click_tab("Assets")
@@ -844,11 +868,22 @@ class EAMExporter:
 
         download = await download_info.value
 
-        # See export_work_orders_via_download() - save_as() avoids the
-        # cross-device rename problem.
-        await download.save_as(output_path)
+        # The download artifact lives in /tmp (Playwright's temp dir) but our output
+        # is on a Docker volume (/data). The artifact gets deleted before save_as()
+        # can copy it across filesystems (EXDEV error). Instead, use the download URL
+        # with page.request.get() which uses the browser's authenticated session.
+        download_url = download.url
+        print(f"Download URL: {download_url}")
+        
+        response = await self.page.request.get(download_url)
+        if response.status != 200:
+            raise RuntimeError(f"Failed to download file: HTTP {response.status}")
+        
+        body = await response.body()
+        with open(output_path, 'wb') as f:
+            f.write(body)
 
-        print(f"Assets exported to: {output_path}")
+        print(f"Assets exported to: {output_path} ({len(body)} bytes)")
         return output_path
 
     async def export_assets(self, max_records: int = 0) -> List[Dict]:
