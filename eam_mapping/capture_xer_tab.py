@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""
+Capture the Elec.Safe.Results (xer) tab inside the OSOBJA asset-record iframe.
+Flow: Click Assets tab → wait for OSOBJA frame → Expand Left → click xer tab → dump HTML.
+NO page.goto — only tab clicks within the OSOBJA frame.
+"""
+import asyncio
+import json
+import re
+from pathlib import Path
+from datetime import datetime, timezone
+
+import sys
+sys.path.insert(0, "/home/kasm-user/Documents/workOrder/browser_automation")
+
+from playwright.async_api import async_playwright
+
+OUT_DIR = Path("/home/kasm-user/Documents/workOrder/eam_mapping")
+SCREENS_DIR = OUT_DIR / "screens"
+SCREENS_DIR.mkdir(parents=True, exist_ok=True)
+
+CDP_ENDPOINT = "http://localhost:9222"
+
+
+async def get_text_safe(locator):
+    try:
+        return (await locator.inner_text(timeout=3000)).strip()
+    except Exception:
+        return ""
+
+
+async def get_attr_safe(locator, attr):
+    try:
+        return await locator.get_attribute(attr, timeout=3000)
+    except Exception:
+        return None
+
+
+async def wait_for_mask_clear(page, timeout_ms=60000):
+    waited = 0
+    while waited < timeout_ms:
+        try:
+            masks = page.locator('div.x-mask:visible')
+            if await masks.count() == 0:
+                return
+        except Exception:
+            return
+        await page.wait_for_timeout(500)
+        waited += 500
+
+
+async def wait_for_tabs(page, timeout_ms=120000):
+    waited = 0
+    while waited < timeout_ms:
+        try:
+            tabs = page.locator("[role=tab]")
+            n = await tabs.count()
+            if n > 0:
+                for i in range(n):
+                    if await tabs.nth(i).is_visible():
+                        return tabs
+        except Exception:
+            pass
+        await page.wait_for_timeout(2000)
+        waited += 2000
+    return None
+
+
+async def wait_for_osobja_frame(page, timeout_ms=120000):
+    waited = 0
+    while waited < timeout_ms:
+        for f in page.frames:
+            if "SYSTEM_FUNCTION_NAME=OSOBJA" in f.url:
+                return f
+        await page.wait_for_timeout(2000)
+        waited += 2000
+    return None
+
+
+async def dump_frames(page, label, dump):
+    for f in page.frames:
+        src = f.url
+        if "about:blank" in src:
+            continue
+        m = re.search(r"SYSTEM_FUNCTION_NAME=([A-Z0-9]+)", src)
+        sfn = m.group(1) if m else ("top_level" if src == page.url else "unknown")
+        try:
+            html = await f.content()
+            safe = re.sub(r'[^A-Za-z0-9_-]', '_', label).lower()
+            fname = f"xer_{safe}_{sfn}.html"
+            (SCREENS_DIR / fname).write_text(html, encoding="utf-8")
+            dump["frames"].append({
+                "label": label,
+                "sfn": sfn,
+                "html_file": fname,
+                "html_bytes": len(html),
+                "url": src,
+            })
+            print(f"    Dumped {fname} ({len(html)} bytes)")
+        except Exception as e:
+            print(f"    Could not dump frame {src[:60]}: {e}")
+
+
+async def map_buttons_fields(page, dump, screen_label):
+    buttons = []
+    fields = []
+    for f in page.frames:
+        src = f.url
+        if "about:blank" in src:
+            continue
+        sfn_m = re.search(r"SYSTEM_FUNCTION_NAME=([A-Z0-9]+)", src)
+        sfn = sfn_m.group(1) if sfn_m else "unknown"
+        btns = f.locator("button, a, [role=button], div.x-btn")
+        bn = await btns.count()
+        for i in range(bn):
+            try:
+                el = btns.nth(i)
+                text = (await get_text_safe(el)) or ""
+                qtip = await get_attr_safe(el, "data-qtip")
+                cls = await get_attr_safe(el, "class") or ""
+                uft_ids = re.findall(r"uft-id-\w+", cls)
+                if text or qtip or uft_ids:
+                    buttons.append({
+                        "frame_sfn": sfn,
+                        "text": text,
+                        "tooltip": qtip,
+                        "uft_ids": uft_ids,
+                        "tag": await el.evaluate("el => el.tagName"),
+                    })
+            except Exception:
+                pass
+        flds = f.locator("input, select, textarea, [contenteditable='true']")
+        fn = await flds.count()
+        for i in range(fn):
+            try:
+                el = flds.nth(i)
+                name = await get_attr_safe(el, "name")
+                if not name:
+                    continue
+                fields.append({
+                    "frame_sfn": sfn,
+                    "name": name,
+                    "type": await get_attr_safe(el, "type") or "text",
+                    "label": await get_attr_safe(el, "aria-label") or "",
+                    "placeholder": await get_attr_safe(el, "placeholder"),
+                    "readonly": await get_attr_safe(el, "readonly") is not None,
+                    "disabled": await get_attr_safe(el, "disabled") is not None,
+                    "tag": await el.evaluate("el => el.tagName"),
+                })
+            except Exception:
+                pass
+    dump.setdefault("buttons_per_screen", {})[screen_label] = buttons
+    dump.setdefault("fields_per_screen", {})[screen_label] = fields
+    print(f"    Mapped {len(buttons)} buttons, {len(fields)} named fields for {screen_label}")
+    return buttons, fields
+
+
+async def main():
+    async with async_playwright() as p:
+        browser = await p.chromium.connect_over_cdp(CDP_ENDPOINT)
+        ctx = browser.contexts[0] if browser.contexts else await browser.new_context()
+        page = ctx.pages[0] if ctx.pages else await ctx.new_page()
+
+        print(f"Connected. URL: {page.url}")
+        await page.wait_for_timeout(3000)
+
+        dump = {"timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "steps": [], "frames": [], "buttons_per_screen": {}, "fields_per_screen": {}}
+
+        def log_step(msg):
+            print(f"  [STEP] {msg}")
+            dump["steps"].append(msg)
+
+        # 1. Wait for tabs
+        log_step("Waiting for top bar tabs...")
+        tabs = await wait_for_tabs(page)
+        if tabs is None:
+            log_step("FAILED: No tabs appeared")
+            await browser.close()
+            return
+        log_step(f"Found {await tabs.count()} tabs")
+
+        # 2. Click Assets tab
+        log_step("Clicking Assets tab...")
+        assets_tab = page.get_by_role("tab", name="Assets")
+        cnt = await assets_tab.count()
+        if cnt == 0:
+            log_step("FAILED: Assets tab not found")
+            await browser.close()
+            return
+        await assets_tab.first.click(timeout=15000)
+        await page.wait_for_timeout(10000)
+        await wait_for_mask_clear(page)
+
+        # 3. Wait for OSOBJA frame
+        log_step("Waiting for OSOBJA frame...")
+        osobja_frame = await wait_for_osobja_frame(page)
+        if osobja_frame is None:
+            log_step("FAILED: OSOBJA frame never appeared")
+            await browser.close()
+            return
+        log_step(f"OSOBJA frame found")
+
+        # 4. Expand Left
+        log_step("Clicking Expand Left...")
+        expand_left = osobja_frame.locator("a.uft-id-collapseleft").first
+        elc = await expand_left.count()
+        log_step(f"Expand Left count: {elc}")
+        if elc == 0:
+            log_step("FAILED: No Expand Left button")
+            await browser.close()
+            return
+        await expand_left.first.click(timeout=15000)
+        await page.wait_for_timeout(8000)
+        await wait_for_mask_clear(page)
+
+        # 5. Click xer tab
+        log_step("Clicking Elec.Safe.Results tab (uft-id-tab-xer)...")
+        xer_tab = page.locator("[role=tab][class*='uft-id-tab-xer']").first
+        xc = await xer_tab.count()
+        log_step(f"Elec.Safe.Results tab count: {xc}")
+        if xc == 0:
+            log_step("FAILED: Elec.Safe.Results tab not found")
+            await browser.close()
+            return
+        await xer_tab.first.click(timeout=15000)
+        await page.wait_for_timeout(8000)
+        await wait_for_mask_clear(page)
+
+        # 6. Dump and map
+        await dump_frames(page, "tab_elec_safe_results", dump)
+        await map_buttons_fields(page, dump, "tab_elec_safe_results")
+
+        # 7. Save
+        (OUT_DIR / "xer_tab_capture.json").write_text(json.dumps(dump, indent=2), encoding="utf-8")
+        log_step("\n=== XER CAPTURE COMPLETE ===")
+        log_step(f"Frames dumped: {len(dump['frames'])}")
+        for screen in dump.get("buttons_per_screen", {}):
+            btns = dump["buttons_per_screen"][screen]
+            flds = dump["fields_per_screen"][screen]
+            log_step(f"  {screen}: {len(btns)} buttons, {len(flds)} fields")
+
+        await browser.close()
+
+
+asyncio.run(main())

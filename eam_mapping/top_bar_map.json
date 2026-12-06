@@ -1,0 +1,5282 @@
+{
+  "environment": "PRD",
+  "tenant": "QVMKX1703101517_PRD",
+  "top_bar_tabs": [
+    {
+      "label": "START CENTRE",
+      "active": true,
+      "uft_id": "x-tab x-unselectable x-tab-active x-box-item x-tab-default x-bottom x-tab-bottom x-tab-default-bottom",
+      "tooltip": null,
+      "has_subitems": false,
+      "target_screen": null
+    },
+    {
+      "label": "Assets",
+      "active": false,
+      "uft_id": "x-tab tab-cached x-unselectable x-box-item x-tab-default x-bottom x-tab-bottom x-tab-default-bottom",
+      "tooltip": null,
+      "has_subitems": false,
+      "target_screen": "OSOBJA"
+    },
+    {
+      "label": "PO Receipts",
+      "active": false,
+      "uft_id": "x-tab tab-cached x-unselectable x-box-item x-tab-default x-bottom x-tab-bottom x-tab-default-bottom",
+      "tooltip": null,
+      "has_subitems": false,
+      "target_screen": "SSRECV"
+    },
+    {
+      "label": "Parts",
+      "active": false,
+      "uft_id": "x-tab tab-cached x-unselectable x-box-item x-tab-default x-bottom x-tab-bottom x-tab-default-bottom",
+      "tooltip": null,
+      "has_subitems": false,
+      "target_screen": "SSPART"
+    },
+    {
+      "label": "Purchase Orders",
+      "active": false,
+      "uft_id": "x-tab tab-cached x-unselectable x-box-item x-tab-default x-bottom x-tab-bottom x-tab-default-bottom",
+      "tooltip": null,
+      "has_subitems": false,
+      "target_screen": "PSPORD"
+    },
+    {
+      "label": "Work Orders",
+      "active": false,
+      "uft_id": "x-tab tab-cached x-unselectable x-box-item x-tab-default x-bottom x-tab-bottom x-tab-default-bottom",
+      "tooltip": null,
+      "has_subitems": false,
+      "target_screen": "WSJOBS"
+    },
+    {
+      "label": "Materials",
+      "active": false,
+      "uft_id": null,
+      "tooltip": null,
+      "has_subitems": true,
+      "target_screen": null
+    },
+    {
+      "label": "Equipment",
+      "active": false,
+      "uft_id": null,
+      "tooltip": null,
+      "has_subitems": true,
+      "target_screen": null
+    },
+    {
+      "label": "Purchasing",
+      "active": false,
+      "uft_id": null,
+      "tooltip": null,
+      "has_subitems": true,
+      "target_screen": null
+    },
+    {
+      "label": "Operations",
+      "active": false,
+      "uft_id": null,
+      "tooltip": null,
+      "has_subitems": true,
+      "target_screen": null
+    },
+    {
+      "label": "Administration",
+      "active": false,
+      "uft_id": null,
+      "tooltip": null,
+      "has_subitems": true,
+      "target_screen": null
+    },
+    {
+      "label": "Vehicles",
+      "active": false,
+      "uft_id": null,
+      "tooltip": null,
+      "has_subitems": true,
+      "target_screen": null
+    },
+    {
+      "label": "Work",
+      "active": false,
+      "uft_id": null,
+      "tooltip": null,
+      "has_subitems": true,
+      "target_screen": null
+    }
+  ],
+  "masthead_menus": [
+    {
+      "label": "Materials",
+      "has_subitems": true,
+      "subitems": [
+        {
+          "label": "Setup",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18774",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Manufacturers",
+              "sfn": "SSMANU",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssmanu-ssmanu",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Setup > Manufacturers"
+            },
+            {
+              "label": "Reasons for Return",
+              "sfn": "SSREJR",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssrejr-ssrejr",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Setup > Reasons for Return"
+            },
+            {
+              "label": "Stores",
+              "sfn": "SSSTOR",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssstor-ssstor",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Setup > Stores"
+            },
+            {
+              "label": "Suppliers",
+              "sfn": "SSSUPP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-sssupp-sssupp",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Setup > Suppliers"
+            },
+            {
+              "label": "Units of Measure",
+              "sfn": "BSUOMS",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsuoms-bsuoms",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Setup > Units of Measure"
+            }
+          ],
+          "path": "Materials > Setup"
+        },
+        {
+          "label": "Reports",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18790",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Average Monthly Usage Analysis",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szusal",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > Average Monthly Usage Analysis"
+            },
+            {
+              "label": "Consignment Activity",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szcons",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > Consignment Activity"
+            },
+            {
+              "label": "Goods Received Note",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szrcvf",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > Goods Received Note"
+            },
+            {
+              "label": "Goods Return Note",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szretf",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > Goods Return Note"
+            },
+            {
+              "label": "Inventory Standard",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szinst",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > Inventory Standard"
+            },
+            {
+              "label": "List of Outstanding Requisition Items",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szreql",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > List of Outstanding Requisition Items"
+            },
+            {
+              "label": "List of Stock",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szlowl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > List of Stock"
+            },
+            {
+              "label": "Monthly Usage Trends",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szustl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > Monthly Usage Trends"
+            },
+            {
+              "label": "Parts Currently Reserved/Allocated",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szresl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > Parts Currently Reserved/Allocated"
+            },
+            {
+              "label": "Physical Inventory Discrepancy",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szstdl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > Physical Inventory Discrepancy"
+            },
+            {
+              "label": "Print Physical Inventory List",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szsttl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > Print Physical Inventory List"
+            },
+            {
+              "label": "Print Pick Ticket",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szpick",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > Print Pick Ticket"
+            },
+            {
+              "label": "Print Requisition",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szreqf",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > Print Requisition"
+            },
+            {
+              "label": "Purchase History Per Item/Supplier",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szhisl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > Purchase History Per Item/Supplier"
+            },
+            {
+              "label": "Return Summary",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szretn",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > Return Summary"
+            },
+            {
+              "label": "Stock Issues History by Part",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szpold",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > Stock Issues History by Part"
+            },
+            {
+              "label": "Stock Transactions",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-sztral",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > Stock Transactions"
+            },
+            {
+              "label": "Stock Value Listing by Part Type",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szstol",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > Stock Value Listing by Part Type"
+            },
+            {
+              "label": "CE Monthly Part Transaction Summary",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-szce07",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > CE Monthly Part Transaction Summary"
+            },
+            {
+              "label": "CE Preferred Supplier Parts in Store",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-szce01",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > CE Preferred Supplier Parts in Store"
+            },
+            {
+              "label": "CE Stock List",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-szce04",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > CE Stock List"
+            },
+            {
+              "label": "CE Stock Value Summary by Store",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-szce03",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Reports > CE Stock Value Summary by Store"
+            }
+          ],
+          "path": "Materials > Reports"
+        },
+        {
+          "label": "Overview",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18751",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Manufacturer Part Numbers",
+              "sfn": "SSMANP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssmanp-ssmanp",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Overview > Manufacturer Part Numbers"
+            },
+            {
+              "label": "Supplier Part Numbers",
+              "sfn": "SSSUPT",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-sssupt-sssupt",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Overview > Supplier Part Numbers"
+            },
+            {
+              "label": "Part Reservations",
+              "sfn": "SSPRES",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-sspres-sspres",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Overview > Part Reservations"
+            },
+            {
+              "label": "Part Number History",
+              "sfn": "SSPHST",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssphst-ssphst",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Overview > Part Number History"
+            },
+            {
+              "label": "Associated Parts Lookup (CE)",
+              "sfn": "EWSUSR",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ewsusr-suaplu",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Overview > Associated Parts Lookup (CE)"
+            }
+          ],
+          "path": "Materials > Overview"
+        },
+        {
+          "label": "Process",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18768",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Calculate EOQ",
+              "sfn": "SSEOQA",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-sseoqa-sseoqa",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Process > Calculate EOQ"
+            },
+            {
+              "label": "Generate ABC Analysis",
+              "sfn": "SSABCA",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssabca-ssabca",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Process > Generate ABC Analysis"
+            },
+            {
+              "label": "Generate Requisitions",
+              "sfn": "SSREQF",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssreqf-ssreqf",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Process > Generate Requisitions"
+            },
+            {
+              "label": "Generate POs",
+              "sfn": "SSASGN",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssasgn-ssasgn",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Process > Generate POs"
+            }
+          ],
+          "path": "Materials > Process"
+        },
+        {
+          "label": "Transactions",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18757",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Non-PO Receipts",
+              "sfn": "SSCOMP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-sscomp-sscomp",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Transactions > Non-PO Receipts"
+            },
+            {
+              "label": "Physical Inventory",
+              "sfn": "SSPINV",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-sspinv-sspinv",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Transactions > Physical Inventory"
+            },
+            {
+              "label": "PO Receipts",
+              "sfn": "SSRECV",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssrecv-ssrecv",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Transactions > PO Receipts"
+            },
+            {
+              "label": "Quick Store-to-Store Transfer",
+              "sfn": "SSSTOS",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssstos-ssstos",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Transactions > Quick Store-to-Store Transfer"
+            },
+            {
+              "label": "Supplier Returns",
+              "sfn": "SSRETN",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssretn-ssretn",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Materials > Transactions > Supplier Returns"
+            }
+          ],
+          "path": "Materials > Transactions"
+        },
+        {
+          "label": "Parts",
+          "sfn": "SSPART",
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-sspart-sspart",
+          "has_subitems": false,
+          "subitems": [],
+          "path": "Materials > Parts"
+        },
+        {
+          "label": "Requisitions",
+          "sfn": "SSREQU",
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssrequ-ssrequ",
+          "has_subitems": false,
+          "subitems": [],
+          "path": "Materials > Requisitions"
+        },
+        {
+          "label": "CE Print Requisition Detail",
+          "sfn": "COGREPC",
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-szce06",
+          "has_subitems": false,
+          "subitems": [],
+          "path": "Materials > CE Print Requisition Detail"
+        },
+        {
+          "label": "Outstanding Requisition Lines (CE)",
+          "sfn": "EWSUSR",
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ewsusr-surspo",
+          "has_subitems": false,
+          "subitems": [],
+          "path": "Materials > Outstanding Requisition Lines (CE)"
+        },
+        {
+          "label": "Reserved Parts Availability (CE)",
+          "sfn": "EWSUSR",
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ewsusr-surepa",
+          "has_subitems": false,
+          "subitems": [],
+          "path": "Materials > Reserved Parts Availability (CE)"
+        },
+        {
+          "label": "Supplier Part Number Overview (CE)",
+          "sfn": "EWSUSR",
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ewsusr-supnov",
+          "has_subitems": false,
+          "subitems": [],
+          "path": "Materials > Supplier Part Number Overview (CE)"
+        }
+      ]
+    },
+    {
+      "label": "Equipment",
+      "has_subitems": true,
+      "subitems": [
+        {
+          "label": "Setup",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18817",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Models",
+              "sfn": "OSOBJC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-osobjc-osobjc",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Setup > Models"
+            },
+            {
+              "label": "Closing Codes",
+              "sfn": "OSCLCD",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-osclcd-osclcd",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Setup > Closing Codes"
+            },
+            {
+              "label": "RC Codes",
+              "sfn": "BSCSTC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bscstc-bscstc",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Setup > RC Codes"
+            },
+            {
+              "label": "Documents",
+              "sfn": "BSDOCU",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsdocu-bsdocu",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Setup > Documents"
+            },
+            {
+              "label": "Service Contacts",
+              "sfn": "BSDEPT",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsdept-bsdept",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Setup > Service Contacts"
+            },
+            {
+              "label": "Locations",
+              "sfn": "OSOBJL",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-osobjl-osobjl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Setup > Locations"
+            }
+          ],
+          "path": "Equipment > Setup"
+        },
+        {
+          "label": "Reports",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18828",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Calibration Equipment",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozcaeq",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > Calibration Equipment"
+            },
+            {
+              "label": "Calibration History",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozcahi",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > Calibration History"
+            },
+            {
+              "label": "Cost of WOs Per Equipment",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozocol",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > Cost of WOs Per Equipment"
+            },
+            {
+              "label": "Equipment Hierarchies",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozchll",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > Equipment Hierarchies"
+            },
+            {
+              "label": "Equipment History",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozhisl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > Equipment History"
+            },
+            {
+              "label": "Equipment Transfer Log",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-oztras",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > Equipment Transfer Log"
+            },
+            {
+              "label": "Fault Trend Analysis",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozfltg",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > Fault Trend Analysis"
+            },
+            {
+              "label": "List of Classes",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozclsl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > List of Classes"
+            },
+            {
+              "label": "List of Categories Per Class",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozcatl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > List of Categories Per Class"
+            },
+            {
+              "label": "List of Equipment",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozobjl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > List of Equipment"
+            },
+            {
+              "label": "List of Equipment Details",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozobjf",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > List of Equipment Details"
+            },
+            {
+              "label": "Mean Time Between Failures",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozjmfl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > Mean Time Between Failures"
+            },
+            {
+              "label": "Mean Time Between Failures Per Equipment",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozomfl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > Mean Time Between Failures Per Equipment"
+            },
+            {
+              "label": "Meter History",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozmhst",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > Meter History"
+            },
+            {
+              "label": "Table of Equipment with Custom Fields",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-oztecl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > Table of Equipment with Custom Fields"
+            },
+            {
+              "label": "Warranty Claims",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozclai",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > Warranty Claims"
+            },
+            {
+              "label": "WO Cost by Equipment",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozocst",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > WO Cost by Equipment"
+            },
+            {
+              "label": "WO Cost by Type, Cost Code, or Dept",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozccol",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > WO Cost by Type, Cost Code, or Dept"
+            },
+            {
+              "label": "WO Cost of Equipment Per Location",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozlcol",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > WO Cost of Equipment Per Location"
+            },
+            {
+              "label": "WO Cost Summary",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozcstl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > WO Cost Summary"
+            },
+            {
+              "label": "CE Staff Experience",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-ozce11",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > CE Staff Experience"
+            },
+            {
+              "label": "MOH Asset Summary List",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-ozce90",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > MOH Asset Summary List"
+            },
+            {
+              "label": "CE Asset Detail",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-ozce02",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > CE Asset Detail"
+            },
+            {
+              "label": "CE Asset List",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-ozce03",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > CE Asset List"
+            },
+            {
+              "label": "CE Asset Performance Measures",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-ozce20",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > CE Asset Performance Measures"
+            },
+            {
+              "label": "CE Asset Replacement Planning",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-ozce25",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > CE Asset Replacement Planning"
+            },
+            {
+              "label": "CE Asset RC Listing",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-ozce04",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > CE Asset RC Listing"
+            },
+            {
+              "label": "CE Equipment Schedule",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-ozce10",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > CE Equipment Schedule"
+            },
+            {
+              "label": "CE Monthly Asset Extract to Oracle FAR",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-ozorac",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > CE Monthly Asset Extract to Oracle FAR"
+            },
+            {
+              "label": "CERAF Data Extract",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-ozce21",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Reports > CERAF Data Extract"
+            }
+          ],
+          "path": "Equipment > Reports"
+        },
+        {
+          "label": "Warranty/Contract",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18867",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Warranties",
+              "sfn": "OSWARR",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-oswarr-oswarr",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Warranty/Contract > Warranties"
+            },
+            {
+              "label": "Contracts (HNZ)",
+              "sfn": "OSWARR",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-oswarr-oswarc",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Equipment > Warranty/Contract > Contracts (HNZ)"
+            }
+          ],
+          "path": "Equipment > Warranty/Contract"
+        },
+        {
+          "label": "Assets",
+          "sfn": "OSOBJA",
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-osobja-osobja",
+          "has_subitems": false,
+          "subitems": [],
+          "path": "Equipment > Assets"
+        },
+        {
+          "label": "CE Asset Full Details Grid",
+          "sfn": "EWSUSR",
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ewsusr-ouce01",
+          "has_subitems": false,
+          "subitems": [],
+          "path": "Equipment > CE Asset Full Details Grid"
+        }
+      ]
+    },
+    {
+      "label": "Purchasing",
+      "has_subitems": true,
+      "subitems": [
+        {
+          "label": "Setup",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18385",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Delivery Addresses",
+              "sfn": "BSDELA",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsdela-bsdela",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Purchasing > Setup > Delivery Addresses"
+            },
+            {
+              "label": "PO Terms",
+              "sfn": "PSORDT",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-psordt-psordt",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Purchasing > Setup > PO Terms"
+            },
+            {
+              "label": "Purchasing Clauses",
+              "sfn": "PSCLAU",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-psclau-psclau",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Purchasing > Setup > Purchasing Clauses"
+            }
+          ],
+          "path": "Purchasing > Setup"
+        },
+        {
+          "label": "Reports",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18392",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Contracts",
+              "sfn": null,
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18394",
+              "has_subitems": true,
+              "subitems": [
+                {
+                  "label": "List of Debit Discounts",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-czdebl",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Purchasing > Reports > Contracts > List of Debit Discounts"
+                },
+                {
+                  "label": "Print Contract",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-czconf",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Purchasing > Reports > Contracts > Print Contract"
+                },
+                {
+                  "label": "Contract Classes",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-czcotl",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Purchasing > Reports > Contracts > Contract Classes"
+                },
+                {
+                  "label": "List of Purchases Under Contract",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-czordl",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Purchasing > Reports > Contracts > List of Purchases Under Contract"
+                },
+                {
+                  "label": "List of Existing Contracts",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-czconl",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Purchasing > Reports > Contracts > List of Existing Contracts"
+                },
+                {
+                  "label": "Request Discount Based on Purchases",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-czusgf",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Purchasing > Reports > Contracts > Request Discount Based on Purchases"
+                }
+              ],
+              "path": "Purchasing > Reports > Contracts"
+            },
+            {
+              "label": "Quotes",
+              "sfn": null,
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18401",
+              "has_subitems": true,
+              "subitems": [
+                {
+                  "label": "Request for Quotation",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzprfq",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Purchasing > Reports > Quotes > Request for Quotation"
+                },
+                {
+                  "label": "Request for Quotation Summary",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzrfqs",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Purchasing > Reports > Quotes > Request for Quotation Summary"
+                },
+                {
+                  "label": "Quotation Summary",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzquos",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Purchasing > Reports > Quotes > Quotation Summary"
+                }
+              ],
+              "path": "Purchasing > Reports > Quotes"
+            },
+            {
+              "label": "Approved POs Awaiting Delivery",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzonol",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Purchasing > Reports > Approved POs Awaiting Delivery"
+            },
+            {
+              "label": "Blanket Order List",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzbpol",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Purchasing > Reports > Blanket Order List"
+            },
+            {
+              "label": "List of Invoices",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzinvl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Purchasing > Reports > List of Invoices"
+            },
+            {
+              "label": "Pricing Variance",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzpvar",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Purchasing > Reports > Pricing Variance"
+            },
+            {
+              "label": "Print PO",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzordf",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Purchasing > Reports > Print PO"
+            },
+            {
+              "label": "Purchase History Per PO/Supplier",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzhisl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Purchasing > Reports > Purchase History Per PO/Supplier"
+            },
+            {
+              "label": "PO Cost Summary",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzpocs",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Purchasing > Reports > PO Cost Summary"
+            },
+            {
+              "label": "PO Status",
+              "sfn": "COGQREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogqrepc-pzords",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Purchasing > Reports > PO Status"
+            },
+            {
+              "label": "POs Awaiting Invoicing",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzonil",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Purchasing > Reports > POs Awaiting Invoicing"
+            },
+            {
+              "label": "CE Supplier Order Receipts",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-pzce01",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Purchasing > Reports > CE Supplier Order Receipts"
+            }
+          ],
+          "path": "Purchasing > Reports"
+        },
+        {
+          "label": "Contracts",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18420",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Clauses of Contract Class",
+              "sfn": "PSCOTP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-pscotp-pscotp",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Purchasing > Contracts > Clauses of Contract Class"
+            },
+            {
+              "label": "Purchasing Contracts",
+              "sfn": "PSCONT",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-pscont-pscont",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Purchasing > Contracts > Purchasing Contracts"
+            },
+            {
+              "label": "Purchasing Contract Text",
+              "sfn": "PSPROM",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-psprom-psprom",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Purchasing > Contracts > Purchasing Contract Text"
+            }
+          ],
+          "path": "Purchasing > Contracts"
+        },
+        {
+          "label": "Overview",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18416",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Invoice Lines per Buyer",
+              "sfn": "PSINVL",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-psinvl-psinvl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Purchasing > Overview > Invoice Lines per Buyer"
+            }
+          ],
+          "path": "Purchasing > Overview"
+        },
+        {
+          "label": "Blanket Orders",
+          "sfn": "PSBORD",
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-psbord-psbord",
+          "has_subitems": false,
+          "subitems": [],
+          "path": "Purchasing > Blanket Orders"
+        },
+        {
+          "label": "Purchase Orders",
+          "sfn": "PSPORD",
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-pspord-pspord",
+          "has_subitems": false,
+          "subitems": [],
+          "path": "Purchasing > Purchase Orders"
+        },
+        {
+          "label": "PO Revision History",
+          "sfn": "PSPORH",
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-psporh-psporh",
+          "has_subitems": false,
+          "subitems": [],
+          "path": "Purchasing > PO Revision History"
+        }
+      ]
+    },
+    {
+      "label": "Operations",
+      "has_subitems": true,
+      "subitems": [
+        {
+          "label": "Setup",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18443",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Call Center Setup",
+              "sfn": "CSCCSP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-csccsp-csccsp",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Operations > Setup > Call Center Setup"
+            },
+            {
+              "label": "Contact Information",
+              "sfn": "CSCINF",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cscinf-cscinf",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Operations > Setup > Contact Information"
+            },
+            {
+              "label": "Create Service Request",
+              "sfn": "CSSRPT",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cssrpt-cssrpt",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Operations > Setup > Create Service Request"
+            },
+            {
+              "label": "Service Categories",
+              "sfn": "CSPSCT",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cspsct-cspsct",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Operations > Setup > Service Categories"
+            },
+            {
+              "label": "Service Codes",
+              "sfn": "CSSVPB",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cssvpb-cssvpb",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Operations > Setup > Service Codes"
+            }
+          ],
+          "path": "Operations > Setup"
+        },
+        {
+          "label": "Call Center",
+          "sfn": "CSCCTR",
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cscctr-cscctr",
+          "has_subitems": false,
+          "subitems": [],
+          "path": "Operations > Call Center"
+        },
+        {
+          "label": "Bulletin History",
+          "sfn": "BSBHST",
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsbhst-bsbhst",
+          "has_subitems": false,
+          "subitems": [],
+          "path": "Operations > Bulletin History"
+        }
+      ]
+    },
+    {
+      "label": "Administration",
+      "has_subitems": true,
+      "subitems": [
+        {
+          "label": "Bulletins",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-21456",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Bulletin Setup",
+              "sfn": "BSBUST",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsbust-bsbust",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Bulletins > Bulletin Setup"
+            },
+            {
+              "label": "Bulletin History",
+              "sfn": "BSBHST",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsbhst-bsbhst",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Bulletins > Bulletin History"
+            }
+          ],
+          "path": "Administration > Bulletins"
+        },
+        {
+          "label": "Reports",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18553",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Access Violations",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-bzviol",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Reports > Access Violations"
+            },
+            {
+              "label": "Audit Log",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-bzaudt",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Reports > Audit Log"
+            },
+            {
+              "label": "Electronic Records",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-bzsnap",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Reports > Electronic Records"
+            },
+            {
+              "label": "List of Documents",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-bzdocl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Reports > List of Documents"
+            },
+            {
+              "label": "List of Infor EAM Codes",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-bzucol",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Reports > List of Infor EAM Codes"
+            },
+            {
+              "label": "List of Electronic Records",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-bzsign",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Reports > List of Electronic Records"
+            },
+            {
+              "label": "List of Functions",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-bzfunl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Reports > List of Functions"
+            },
+            {
+              "label": "List of Tampered Records",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-bztmpr",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Reports > List of Tampered Records"
+            },
+            {
+              "label": "User Group Configuration",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-bzusrl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Reports > User Group Configuration"
+            },
+            {
+              "label": "Print Flex Business Rules List",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-bzflxl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Reports > Print Flex Business Rules List"
+            }
+          ],
+          "path": "Administration > Reports"
+        },
+        {
+          "label": "Custom Fields",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18525",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Custom Fields",
+              "sfn": "BSPROM",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsprom-bsprom",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Custom Fields > Custom Fields"
+            },
+            {
+              "label": "Associate Custom Fields",
+              "sfn": "BSCSTF",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bscstf-bscstf",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Custom Fields > Associate Custom Fields"
+            }
+          ],
+          "path": "Administration > Custom Fields"
+        },
+        {
+          "label": "E-Mail Messenger",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18533",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "E-mail Viewer",
+              "sfn": "BSMVIW",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsmviw-bsmviw",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > E-Mail Messenger > E-mail Viewer"
+            }
+          ],
+          "path": "Administration > E-Mail Messenger"
+        },
+        {
+          "label": "Security",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18537",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Organizations",
+              "sfn": "BSORGS",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsorgs-bsorgs",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Security > Organizations"
+            },
+            {
+              "label": "User Setup",
+              "sfn": "BSUSER",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsuser-bsuser",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Security > User Setup"
+            },
+            {
+              "label": "CE User List",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-bzceus",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Security > CE User List"
+            },
+            {
+              "label": "CE Organization Related Settings",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-bzceoc",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Security > CE Organization Related Settings"
+            }
+          ],
+          "path": "Administration > Security"
+        },
+        {
+          "label": "Start Center Setup",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18549",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Inbox Setup",
+              "sfn": "BSINBX",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsinbx-bsinbx",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Start Center Setup > Inbox Setup"
+            },
+            {
+              "label": "KPI Setup",
+              "sfn": "BSKPIC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bskpic-bskpic",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Start Center Setup > KPI Setup"
+            },
+            {
+              "label": "Queries",
+              "sfn": "BSQUER",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsquer-bsquer",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > Start Center Setup > Queries"
+            }
+          ],
+          "path": "Administration > Start Center Setup"
+        },
+        {
+          "label": "HNZ Data Setup",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18563",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "UMDNS Codes",
+              "sfn": "BSUDSC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-uumdns",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > HNZ Data Setup > UMDNS Codes"
+            },
+            {
+              "label": "UMDNS Specialty Codes",
+              "sfn": "BSUDSC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-uuspec",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > HNZ Data Setup > UMDNS Specialty Codes"
+            },
+            {
+              "label": "UNSPSC Codes",
+              "sfn": "BSUDSC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-uunsps",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > HNZ Data Setup > UNSPSC Codes"
+            },
+            {
+              "label": "CE UMDNS Cross Reference Codes",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-uuce01",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > HNZ Data Setup > CE UMDNS Cross Reference Codes"
+            },
+            {
+              "label": "Elect. Class/Type",
+              "sfn": "BSUDSC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-euesct",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > HNZ Data Setup > Elect. Class/Type"
+            },
+            {
+              "label": "HNZ Asset Category",
+              "sfn": "BSUDSC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-eucata",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > HNZ Data Setup > HNZ Asset Category"
+            },
+            {
+              "label": "HNZ Asset Condition",
+              "sfn": "BSUDSC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-eucond",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > HNZ Data Setup > HNZ Asset Condition"
+            },
+            {
+              "label": "HNZ Fleet Category",
+              "sfn": "BSUDSC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-euflet",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > HNZ Data Setup > HNZ Fleet Category"
+            },
+            {
+              "label": "HNZ Health & Safety Impact",
+              "sfn": "BSUDSC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-eurisk",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > HNZ Data Setup > HNZ Health & Safety Impact"
+            },
+            {
+              "label": "HNZ Service Delivery Impact",
+              "sfn": "BSUDSC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-euimpa",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > HNZ Data Setup > HNZ Service Delivery Impact"
+            },
+            {
+              "label": "HTM Planning Category",
+              "sfn": "BSUDSC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-uuplag",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > HNZ Data Setup > HTM Planning Category"
+            },
+            {
+              "label": "HTM Capital Group",
+              "sfn": "BSUDSC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-uucapg",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Administration > HNZ Data Setup > HTM Capital Group"
+            }
+          ],
+          "path": "Administration > HNZ Data Setup"
+        }
+      ]
+    },
+    {
+      "label": "Vehicles",
+      "has_subitems": true,
+      "subitems": [
+        {
+          "label": "National Asset Base",
+          "sfn": "OSOBJA",
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-osobja-uuveh",
+          "has_subitems": false,
+          "subitems": [],
+          "path": "Vehicles > National Asset Base"
+        },
+        {
+          "label": "Dashboards",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-24384",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "FY28 Vehicle Replacement Plan",
+              "sfn": "EWSWEB",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ewsweb-u5ssd1",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Vehicles > Dashboards > FY28 Vehicle Replacement Plan"
+            },
+            {
+              "label": "FY28 Vehicle Focus Districts",
+              "sfn": "EWSWEB",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ewsweb-u5ssd2",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Vehicles > Dashboards > FY28 Vehicle Focus Districts"
+            }
+          ],
+          "path": "Vehicles > Dashboards"
+        },
+        {
+          "label": "Reporting",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-24414",
+          "has_subitems": true,
+          "subitems": [],
+          "path": "Vehicles > Reporting"
+        },
+        {
+          "label": "Fleet References",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-24416",
+          "has_subitems": true,
+          "subitems": [],
+          "path": "Vehicles > Fleet References"
+        },
+        {
+          "label": "Fleet Administration",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-24415",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Meters",
+              "sfn": null,
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-24418",
+              "has_subitems": true,
+              "subitems": [],
+              "path": "Vehicles > Fleet Administration > Meters"
+            }
+          ],
+          "path": "Vehicles > Fleet Administration"
+        },
+        {
+          "label": "Specialised Vehicles",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-24417",
+          "has_subitems": true,
+          "subitems": [],
+          "path": "Vehicles > Specialised Vehicles"
+        }
+      ],
+      "prd_only": true
+    },
+    {
+      "label": "Work",
+      "has_subitems": true,
+      "subitems": [
+        {
+          "label": "Setup",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18585",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Employees",
+              "sfn": "WSEMPS",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsemps-wsemps",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Setup > Employees"
+            },
+            {
+              "label": "Qualifications",
+              "sfn": "WSQUAL",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsqual-wsqual",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Setup > Qualifications"
+            },
+            {
+              "label": "Shifts",
+              "sfn": "WSSHIF",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsshif-wsshif",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Setup > Shifts"
+            },
+            {
+              "label": "Supervisors",
+              "sfn": "WSSUPR",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wssupr-wssupr",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Setup > Supervisors"
+            },
+            {
+              "label": "Tools",
+              "sfn": "WSTOOL",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wstool-wstool",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Setup > Tools"
+            },
+            {
+              "label": "Trades",
+              "sfn": "WSTRAD",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wstrad-wstrad",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Setup > Trades"
+            },
+            {
+              "label": "CE Qualification Definitions",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wsce91",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Setup > CE Qualification Definitions"
+            },
+            {
+              "label": "Training/Qualifications (CE)",
+              "sfn": "EWSUSR",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ewsusr-quce01",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Setup > Training/Qualifications (CE)"
+            },
+            {
+              "label": "Archived Events",
+              "sfn": "WSJOBA",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsjoba-wsjoba",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Setup > Archived Events"
+            }
+          ],
+          "path": "Work > Setup"
+        },
+        {
+          "label": "Reports",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18655",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Asset Management Services",
+              "sfn": null,
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18720",
+              "has_subitems": true,
+              "subitems": [
+                {
+                  "label": "Print Customer Charges",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzcjob",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Asset Management Services > Print Customer Charges"
+                },
+                {
+                  "label": "Print Invoice",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzinvs",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Asset Management Services > Print Invoice"
+                },
+                {
+                  "label": "Print Customer Contract",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzagrs",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Asset Management Services > Print Customer Contract"
+                }
+              ],
+              "path": "Work > Reports > Asset Management Services"
+            },
+            {
+              "label": "Projects",
+              "sfn": null,
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18682",
+              "has_subitems": true,
+              "subitems": [
+                {
+                  "label": "Cost Summary By Project and Area",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-jzacos",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Projects > Cost Summary By Project and Area"
+                },
+                {
+                  "label": "List of WOs for Project",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-jzjobl",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Projects > List of WOs for Project"
+                },
+                {
+                  "label": "Project Cost Breakdown",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-jzcodl",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Projects > Project Cost Breakdown"
+                },
+                {
+                  "label": "Project Cost Summary",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-jzcosl",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Projects > Project Cost Summary"
+                },
+                {
+                  "label": "Project POs",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-jzordl",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Projects > Project POs"
+                },
+                {
+                  "label": "Project Budget Code Cost Summary",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-jzpbcs",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Projects > Project Budget Code Cost Summary"
+                }
+              ],
+              "path": "Work > Reports > Projects"
+            },
+            {
+              "label": "Qualifications",
+              "sfn": null,
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18692",
+              "has_subitems": true,
+              "subitems": [
+                {
+                  "label": "Qualification Expiration Report",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzqexp",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Qualifications > Qualification Expiration Report"
+                },
+                {
+                  "label": "Qualification Requirement Report",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzqreq",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Qualifications > Qualification Requirement Report"
+                }
+              ],
+              "path": "Work > Reports > Qualifications"
+            },
+            {
+              "label": "Scheduling",
+              "sfn": null,
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18695",
+              "has_subitems": true,
+              "subitems": [
+                {
+                  "label": "Daily Trade Schedule",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wztrds",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Scheduling > Daily Trade Schedule"
+                },
+                {
+                  "label": "Labor Required Per Day or Trade",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzrldg",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Scheduling > Labor Required Per Day or Trade"
+                },
+                {
+                  "label": "List of All PM Schedules",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzppml",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Scheduling > List of All PM Schedules"
+                },
+                {
+                  "label": "Material Requirements Analysis",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzmatl",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Scheduling > Material Requirements Analysis"
+                },
+                {
+                  "label": "Meter Based PM Due Report",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzpmmd",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Scheduling > Meter Based PM Due Report"
+                },
+                {
+                  "label": "Schedule Attainment",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzschs",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Scheduling > Schedule Attainment"
+                },
+                {
+                  "label": "Scheduled Activities",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzscha",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Scheduling > Scheduled Activities"
+                },
+                {
+                  "label": "Scheduled vs. Actual - Detail",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzschd",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Scheduling > Scheduled vs. Actual - Detail"
+                },
+                {
+                  "label": "Shift Employee",
+                  "sfn": "COGREP",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzsper",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Scheduling > Shift Employee"
+                }
+              ],
+              "path": "Work > Reports > Scheduling"
+            },
+            {
+              "label": "Monthly Reporting",
+              "sfn": null,
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18658",
+              "has_subitems": true,
+              "subitems": [
+                {
+                  "label": "CE Chargeable Utilization",
+                  "sfn": "COGREPC",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce08",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Monthly Reporting > CE Chargeable Utilization"
+                },
+                {
+                  "label": "CE Monthly Invoicing (By Org) - Accounting",
+                  "sfn": "COGREPC",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce65",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Monthly Reporting > CE Monthly Invoicing (By Org) - Accounting"
+                },
+                {
+                  "label": "CE Monthly Invoicing (By Org) - Standard",
+                  "sfn": "COGREPC",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce60",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Monthly Reporting > CE Monthly Invoicing (By Org) - Standard"
+                },
+                {
+                  "label": "CE Monthly Invoicing - ADHB",
+                  "sfn": "COGREPC",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce01",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Monthly Reporting > CE Monthly Invoicing - ADHB"
+                },
+                {
+                  "label": "CE Monthly Invoicing - ASCOT-MERCY",
+                  "sfn": "COGREPC",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce04",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Monthly Reporting > CE Monthly Invoicing - ASCOT-MERCY"
+                },
+                {
+                  "label": "CE Monthly Invoicing - NZBS",
+                  "sfn": "COGREPC",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce03",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Monthly Reporting > CE Monthly Invoicing - NZBS"
+                },
+                {
+                  "label": "CE Monthly Invoicing - OTHER",
+                  "sfn": "COGREPC",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce05",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Monthly Reporting > CE Monthly Invoicing - OTHER"
+                },
+                {
+                  "label": "CE Monthly IPM-Asset KPI History",
+                  "sfn": "COGREPC",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce44",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Monthly Reporting > CE Monthly IPM-Asset KPI History"
+                },
+                {
+                  "label": "CE Repeat Jobs",
+                  "sfn": "COGREPC",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce09",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Monthly Reporting > CE Repeat Jobs"
+                },
+                {
+                  "label": "CE Work Orders closed in period but currently open",
+                  "sfn": "COGREPC",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce06",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Monthly Reporting > CE Work Orders closed in period but currently open"
+                },
+                {
+                  "label": "CE Work Orders Modified after original reporting month",
+                  "sfn": "COGREPC",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce07",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Monthly Reporting > CE Work Orders Modified after original reporting month"
+                },
+                {
+                  "label": "CE Current Month IPM Statistics",
+                  "sfn": "COGREPC",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce40",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Monthly Reporting > CE Current Month IPM Statistics"
+                },
+                {
+                  "label": "CE Overdue IPM History",
+                  "sfn": "COGREPC",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce41",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Monthly Reporting > CE Overdue IPM History"
+                },
+                {
+                  "label": "CE Risk/Incident Report",
+                  "sfn": "COGREPC",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce50",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Monthly Reporting > CE Risk/Incident Report"
+                },
+                {
+                  "label": "CE Work Completed Statistics",
+                  "sfn": "COGREPC",
+                  "tooltip": null,
+                  "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce42",
+                  "has_subitems": false,
+                  "subitems": [],
+                  "path": "Work > Reports > Monthly Reporting > CE Work Completed Statistics"
+                }
+              ],
+              "path": "Work > Reports > Monthly Reporting"
+            },
+            {
+              "label": "Actual Labor Hours Against Estimated",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzhrel",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > Actual Labor Hours Against Estimated"
+            },
+            {
+              "label": "Daily Hours Worked Per Employee",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzbool",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > Daily Hours Worked Per Employee"
+            },
+            {
+              "label": "Expired Warranties",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzerrf",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > Expired Warranties"
+            },
+            {
+              "label": "Future Maintenance Cost",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzwfmc",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > Future Maintenance Cost"
+            },
+            {
+              "label": "Hours Needed for Tasks",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzhril",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > Hours Needed for Tasks"
+            },
+            {
+              "label": "List of WOs Bypassed due to Nesting",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzbypl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > List of WOs Bypassed due to Nesting"
+            },
+            {
+              "label": "Long Term WO List",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzjoll",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > Long Term WO List"
+            },
+            {
+              "label": "Print Short WO Cards",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzwosh",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > Print Short WO Cards"
+            },
+            {
+              "label": "Print Work Order",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzjobf",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > Print Work Order"
+            },
+            {
+              "label": "Call Center WO",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-czcctr",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > Call Center WO"
+            },
+            {
+              "label": "Short Term WO List (Activities)",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzactl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > Short Term WO List (Activities)"
+            },
+            {
+              "label": "Short Term WO List (WOs)",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzjobl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > Short Term WO List (WOs)"
+            },
+            {
+              "label": "Tool Usage",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wztoco",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > Tool Usage"
+            },
+            {
+              "label": "WO Backlog Report",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzblog",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > WO Backlog Report"
+            },
+            {
+              "label": "WO Aging",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzwoag",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > WO Aging"
+            },
+            {
+              "label": "WO Cost List",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzcosl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > WO Cost List"
+            },
+            {
+              "label": "WO Cost Summary Graph",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozwocs",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > WO Cost Summary Graph"
+            },
+            {
+              "label": "WO On-Time Delivery By Employee",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzotde",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > WO On-Time Delivery By Employee"
+            },
+            {
+              "label": "WO On-Time Delivery by Trade",
+              "sfn": "COGREP",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzotdt",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > WO On-Time Delivery by Trade"
+            },
+            {
+              "label": "WO Statistics",
+              "sfn": "COGQREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogqrepc-wzwost",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > WO Statistics"
+            },
+            {
+              "label": "CE WO Full Details Grid",
+              "sfn": "EWSUSR",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ewsusr-wuce02",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > CE WO Full Details Grid"
+            },
+            {
+              "label": "CE Customer Service Listing",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce20",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > CE Customer Service Listing"
+            },
+            {
+              "label": "CE IPM Schedule Plan",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce11",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > CE IPM Schedule Plan"
+            },
+            {
+              "label": "CE IPM Status List",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce10",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > CE IPM Status List"
+            },
+            {
+              "label": "CE IPM Status List (Estim Hrs)",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce1x",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > CE IPM Status List (Estim Hrs)"
+            },
+            {
+              "label": "CE Print WO Detail (Customer)",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce3c",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > CE Print WO Detail (Customer)"
+            },
+            {
+              "label": "CE Training/Qualifications",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wsce01",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > CE Training/Qualifications"
+            },
+            {
+              "label": "CE WO Listing",
+              "sfn": "COGREPC",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce32",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Reports > CE WO Listing"
+            }
+          ],
+          "path": "Work > Reports"
+        },
+        {
+          "label": "WO Planning",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18607",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Material Lists",
+              "sfn": "WSMATL",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsmatl-wsmatl",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > WO Planning > Material Lists"
+            },
+            {
+              "label": "IPM Schedules",
+              "sfn": "WSPPMS",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsppms-wsppms",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > WO Planning > IPM Schedules"
+            },
+            {
+              "label": "Standard WOs",
+              "sfn": "WSSTWO",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsstwo-wsstwo",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > WO Planning > Standard WOs"
+            },
+            {
+              "label": "Task Plans",
+              "sfn": "WSTASK",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wstask-wstask",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > WO Planning > Task Plans"
+            },
+            {
+              "label": "WO Scheduling",
+              "sfn": "WSSCHD",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsschd-wsschd",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > WO Planning > WO Scheduling"
+            }
+          ],
+          "path": "Work > WO Planning"
+        },
+        {
+          "label": "Process",
+          "sfn": null,
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-menu-18629",
+          "has_subitems": true,
+          "subitems": [
+            {
+              "label": "Generate WOs",
+              "sfn": "WSBWOG",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsbwog-wsbwog",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Process > Generate WOs"
+            },
+            {
+              "label": "Release Individual PM WOs",
+              "sfn": "WSRELJ",
+              "tooltip": null,
+              "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsrelj-wsrelj",
+              "has_subitems": false,
+              "subitems": [],
+              "path": "Work > Process > Release Individual PM WOs"
+            }
+          ],
+          "path": "Work > Process"
+        },
+        {
+          "label": "Work Orders",
+          "sfn": "WSJOBS",
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsjobs-wsjobs",
+          "has_subitems": false,
+          "subitems": [],
+          "path": "Work > Work Orders"
+        },
+        {
+          "label": "WO Quick Entry",
+          "sfn": "WSVITE",
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsvite-wsvite",
+          "has_subitems": false,
+          "subitems": [],
+          "path": "Work > WO Quick Entry"
+        },
+        {
+          "label": "Work Requests",
+          "sfn": "WSWREQ",
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wswreq-wswreq",
+          "has_subitems": false,
+          "subitems": [],
+          "path": "Work > Work Requests"
+        },
+        {
+          "label": "CE Print WO Detail",
+          "sfn": "COGREPC",
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce30",
+          "has_subitems": false,
+          "subitems": [],
+          "path": "Work > CE Print WO Detail"
+        },
+        {
+          "label": "CE Supplier Address Label",
+          "sfn": "COGREPC",
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-szce05",
+          "has_subitems": false,
+          "subitems": [],
+          "path": "Work > CE Supplier Address Label"
+        },
+        {
+          "label": "EST Results",
+          "sfn": "BSUDSC",
+          "tooltip": null,
+          "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-cuest1",
+          "has_subitems": false,
+          "subitems": [],
+          "path": "Work > EST Results"
+        }
+      ]
+    }
+  ],
+  "menu_tree": [
+    {
+      "path": "Materials > Setup > Manufacturers",
+      "label": "Manufacturers",
+      "sfn": "SSMANU",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssmanu-ssmanu",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Setup > Reasons for Return",
+      "label": "Reasons for Return",
+      "sfn": "SSREJR",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssrejr-ssrejr",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Setup > Stores",
+      "label": "Stores",
+      "sfn": "SSSTOR",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssstor-ssstor",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Setup > Suppliers",
+      "label": "Suppliers",
+      "sfn": "SSSUPP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-sssupp-sssupp",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Setup > Units of Measure",
+      "label": "Units of Measure",
+      "sfn": "BSUOMS",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsuoms-bsuoms",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > Average Monthly Usage Analysis",
+      "label": "Average Monthly Usage Analysis",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szusal",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > Consignment Activity",
+      "label": "Consignment Activity",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szcons",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > Goods Received Note",
+      "label": "Goods Received Note",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szrcvf",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > Goods Return Note",
+      "label": "Goods Return Note",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szretf",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > Inventory Standard",
+      "label": "Inventory Standard",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szinst",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > List of Outstanding Requisition Items",
+      "label": "List of Outstanding Requisition Items",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szreql",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > List of Stock",
+      "label": "List of Stock",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szlowl",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > Monthly Usage Trends",
+      "label": "Monthly Usage Trends",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szustl",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > Parts Currently Reserved/Allocated",
+      "label": "Parts Currently Reserved/Allocated",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szresl",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > Physical Inventory Discrepancy",
+      "label": "Physical Inventory Discrepancy",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szstdl",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > Print Physical Inventory List",
+      "label": "Print Physical Inventory List",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szsttl",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > Print Pick Ticket",
+      "label": "Print Pick Ticket",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szpick",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > Print Requisition",
+      "label": "Print Requisition",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szreqf",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > Purchase History Per Item/Supplier",
+      "label": "Purchase History Per Item/Supplier",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szhisl",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > Return Summary",
+      "label": "Return Summary",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szretn",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > Stock Issues History by Part",
+      "label": "Stock Issues History by Part",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szpold",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > Stock Transactions",
+      "label": "Stock Transactions",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-sztral",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > Stock Value Listing by Part Type",
+      "label": "Stock Value Listing by Part Type",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-szstol",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > CE Monthly Part Transaction Summary",
+      "label": "CE Monthly Part Transaction Summary",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-szce07",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > CE Preferred Supplier Parts in Store",
+      "label": "CE Preferred Supplier Parts in Store",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-szce01",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > CE Stock List",
+      "label": "CE Stock List",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-szce04",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reports > CE Stock Value Summary by Store",
+      "label": "CE Stock Value Summary by Store",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-szce03",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Overview > Manufacturer Part Numbers",
+      "label": "Manufacturer Part Numbers",
+      "sfn": "SSMANP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssmanp-ssmanp",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Overview > Supplier Part Numbers",
+      "label": "Supplier Part Numbers",
+      "sfn": "SSSUPT",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-sssupt-sssupt",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Overview > Part Reservations",
+      "label": "Part Reservations",
+      "sfn": "SSPRES",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-sspres-sspres",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Overview > Part Number History",
+      "label": "Part Number History",
+      "sfn": "SSPHST",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssphst-ssphst",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Overview > Associated Parts Lookup (CE)",
+      "label": "Associated Parts Lookup (CE)",
+      "sfn": "EWSUSR",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ewsusr-suaplu",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Process > Calculate EOQ",
+      "label": "Calculate EOQ",
+      "sfn": "SSEOQA",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-sseoqa-sseoqa",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Process > Generate ABC Analysis",
+      "label": "Generate ABC Analysis",
+      "sfn": "SSABCA",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssabca-ssabca",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Process > Generate Requisitions",
+      "label": "Generate Requisitions",
+      "sfn": "SSREQF",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssreqf-ssreqf",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Process > Generate POs",
+      "label": "Generate POs",
+      "sfn": "SSASGN",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssasgn-ssasgn",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Transactions > Non-PO Receipts",
+      "label": "Non-PO Receipts",
+      "sfn": "SSCOMP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-sscomp-sscomp",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Transactions > Physical Inventory",
+      "label": "Physical Inventory",
+      "sfn": "SSPINV",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-sspinv-sspinv",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Transactions > PO Receipts",
+      "label": "PO Receipts",
+      "sfn": "SSRECV",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssrecv-ssrecv",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Transactions > Quick Store-to-Store Transfer",
+      "label": "Quick Store-to-Store Transfer",
+      "sfn": "SSSTOS",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssstos-ssstos",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Transactions > Supplier Returns",
+      "label": "Supplier Returns",
+      "sfn": "SSRETN",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssretn-ssretn",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Parts",
+      "label": "Parts",
+      "sfn": "SSPART",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-sspart-sspart",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Requisitions",
+      "label": "Requisitions",
+      "sfn": "SSREQU",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ssrequ-ssrequ",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > CE Print Requisition Detail",
+      "label": "CE Print Requisition Detail",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-szce06",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Outstanding Requisition Lines (CE)",
+      "label": "Outstanding Requisition Lines (CE)",
+      "sfn": "EWSUSR",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ewsusr-surspo",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Reserved Parts Availability (CE)",
+      "label": "Reserved Parts Availability (CE)",
+      "sfn": "EWSUSR",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ewsusr-surepa",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Materials > Supplier Part Number Overview (CE)",
+      "label": "Supplier Part Number Overview (CE)",
+      "sfn": "EWSUSR",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ewsusr-supnov",
+      "has_subitems": false,
+      "module": "Materials"
+    },
+    {
+      "path": "Equipment > Setup > Models",
+      "label": "Models",
+      "sfn": "OSOBJC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-osobjc-osobjc",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Setup > Closing Codes",
+      "label": "Closing Codes",
+      "sfn": "OSCLCD",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-osclcd-osclcd",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Setup > RC Codes",
+      "label": "RC Codes",
+      "sfn": "BSCSTC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bscstc-bscstc",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Setup > Documents",
+      "label": "Documents",
+      "sfn": "BSDOCU",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsdocu-bsdocu",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Setup > Service Contacts",
+      "label": "Service Contacts",
+      "sfn": "BSDEPT",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsdept-bsdept",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Setup > Locations",
+      "label": "Locations",
+      "sfn": "OSOBJL",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-osobjl-osobjl",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > Calibration Equipment",
+      "label": "Calibration Equipment",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozcaeq",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > Calibration History",
+      "label": "Calibration History",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozcahi",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > Cost of WOs Per Equipment",
+      "label": "Cost of WOs Per Equipment",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozocol",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > Equipment Hierarchies",
+      "label": "Equipment Hierarchies",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozchll",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > Equipment History",
+      "label": "Equipment History",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozhisl",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > Equipment Transfer Log",
+      "label": "Equipment Transfer Log",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-oztras",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > Fault Trend Analysis",
+      "label": "Fault Trend Analysis",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozfltg",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > List of Classes",
+      "label": "List of Classes",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozclsl",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > List of Categories Per Class",
+      "label": "List of Categories Per Class",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozcatl",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > List of Equipment",
+      "label": "List of Equipment",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozobjl",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > List of Equipment Details",
+      "label": "List of Equipment Details",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozobjf",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > Mean Time Between Failures",
+      "label": "Mean Time Between Failures",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozjmfl",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > Mean Time Between Failures Per Equipment",
+      "label": "Mean Time Between Failures Per Equipment",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozomfl",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > Meter History",
+      "label": "Meter History",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozmhst",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > Table of Equipment with Custom Fields",
+      "label": "Table of Equipment with Custom Fields",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-oztecl",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > Warranty Claims",
+      "label": "Warranty Claims",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozclai",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > WO Cost by Equipment",
+      "label": "WO Cost by Equipment",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozocst",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > WO Cost by Type, Cost Code, or Dept",
+      "label": "WO Cost by Type, Cost Code, or Dept",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozccol",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > WO Cost of Equipment Per Location",
+      "label": "WO Cost of Equipment Per Location",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozlcol",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > WO Cost Summary",
+      "label": "WO Cost Summary",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozcstl",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > CE Staff Experience",
+      "label": "CE Staff Experience",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-ozce11",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > MOH Asset Summary List",
+      "label": "MOH Asset Summary List",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-ozce90",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > CE Asset Detail",
+      "label": "CE Asset Detail",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-ozce02",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > CE Asset List",
+      "label": "CE Asset List",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-ozce03",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > CE Asset Performance Measures",
+      "label": "CE Asset Performance Measures",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-ozce20",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > CE Asset Replacement Planning",
+      "label": "CE Asset Replacement Planning",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-ozce25",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > CE Asset RC Listing",
+      "label": "CE Asset RC Listing",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-ozce04",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > CE Equipment Schedule",
+      "label": "CE Equipment Schedule",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-ozce10",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > CE Monthly Asset Extract to Oracle FAR",
+      "label": "CE Monthly Asset Extract to Oracle FAR",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-ozorac",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Reports > CERAF Data Extract",
+      "label": "CERAF Data Extract",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-ozce21",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Warranty/Contract > Warranties",
+      "label": "Warranties",
+      "sfn": "OSWARR",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-oswarr-oswarr",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Warranty/Contract > Contracts (HNZ)",
+      "label": "Contracts (HNZ)",
+      "sfn": "OSWARR",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-oswarr-oswarc",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > Assets",
+      "label": "Assets",
+      "sfn": "OSOBJA",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-osobja-osobja",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Equipment > CE Asset Full Details Grid",
+      "label": "CE Asset Full Details Grid",
+      "sfn": "EWSUSR",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ewsusr-ouce01",
+      "has_subitems": false,
+      "module": "Equipment"
+    },
+    {
+      "path": "Purchasing > Setup > Delivery Addresses",
+      "label": "Delivery Addresses",
+      "sfn": "BSDELA",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsdela-bsdela",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Setup > PO Terms",
+      "label": "PO Terms",
+      "sfn": "PSORDT",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-psordt-psordt",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Setup > Purchasing Clauses",
+      "label": "Purchasing Clauses",
+      "sfn": "PSCLAU",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-psclau-psclau",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Reports > Contracts > List of Debit Discounts",
+      "label": "List of Debit Discounts",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-czdebl",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Reports > Contracts > Print Contract",
+      "label": "Print Contract",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-czconf",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Reports > Contracts > Contract Classes",
+      "label": "Contract Classes",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-czcotl",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Reports > Contracts > List of Purchases Under Contract",
+      "label": "List of Purchases Under Contract",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-czordl",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Reports > Contracts > List of Existing Contracts",
+      "label": "List of Existing Contracts",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-czconl",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Reports > Contracts > Request Discount Based on Purchases",
+      "label": "Request Discount Based on Purchases",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-czusgf",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Reports > Quotes > Request for Quotation",
+      "label": "Request for Quotation",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzprfq",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Reports > Quotes > Request for Quotation Summary",
+      "label": "Request for Quotation Summary",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzrfqs",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Reports > Quotes > Quotation Summary",
+      "label": "Quotation Summary",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzquos",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Reports > Approved POs Awaiting Delivery",
+      "label": "Approved POs Awaiting Delivery",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzonol",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Reports > Blanket Order List",
+      "label": "Blanket Order List",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzbpol",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Reports > List of Invoices",
+      "label": "List of Invoices",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzinvl",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Reports > Pricing Variance",
+      "label": "Pricing Variance",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzpvar",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Reports > Print PO",
+      "label": "Print PO",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzordf",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Reports > Purchase History Per PO/Supplier",
+      "label": "Purchase History Per PO/Supplier",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzhisl",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Reports > PO Cost Summary",
+      "label": "PO Cost Summary",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzpocs",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Reports > PO Status",
+      "label": "PO Status",
+      "sfn": "COGQREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogqrepc-pzords",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Reports > POs Awaiting Invoicing",
+      "label": "POs Awaiting Invoicing",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-pzonil",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Reports > CE Supplier Order Receipts",
+      "label": "CE Supplier Order Receipts",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-pzce01",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Contracts > Clauses of Contract Class",
+      "label": "Clauses of Contract Class",
+      "sfn": "PSCOTP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-pscotp-pscotp",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Contracts > Purchasing Contracts",
+      "label": "Purchasing Contracts",
+      "sfn": "PSCONT",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-pscont-pscont",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Contracts > Purchasing Contract Text",
+      "label": "Purchasing Contract Text",
+      "sfn": "PSPROM",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-psprom-psprom",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Overview > Invoice Lines per Buyer",
+      "label": "Invoice Lines per Buyer",
+      "sfn": "PSINVL",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-psinvl-psinvl",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Blanket Orders",
+      "label": "Blanket Orders",
+      "sfn": "PSBORD",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-psbord-psbord",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > Purchase Orders",
+      "label": "Purchase Orders",
+      "sfn": "PSPORD",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-pspord-pspord",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Purchasing > PO Revision History",
+      "label": "PO Revision History",
+      "sfn": "PSPORH",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-psporh-psporh",
+      "has_subitems": false,
+      "module": "Purchasing"
+    },
+    {
+      "path": "Operations > Setup > Call Center Setup",
+      "label": "Call Center Setup",
+      "sfn": "CSCCSP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-csccsp-csccsp",
+      "has_subitems": false,
+      "module": "Operations"
+    },
+    {
+      "path": "Operations > Setup > Contact Information",
+      "label": "Contact Information",
+      "sfn": "CSCINF",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cscinf-cscinf",
+      "has_subitems": false,
+      "module": "Operations"
+    },
+    {
+      "path": "Operations > Setup > Create Service Request",
+      "label": "Create Service Request",
+      "sfn": "CSSRPT",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cssrpt-cssrpt",
+      "has_subitems": false,
+      "module": "Operations"
+    },
+    {
+      "path": "Operations > Setup > Service Categories",
+      "label": "Service Categories",
+      "sfn": "CSPSCT",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cspsct-cspsct",
+      "has_subitems": false,
+      "module": "Operations"
+    },
+    {
+      "path": "Operations > Setup > Service Codes",
+      "label": "Service Codes",
+      "sfn": "CSSVPB",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cssvpb-cssvpb",
+      "has_subitems": false,
+      "module": "Operations"
+    },
+    {
+      "path": "Operations > Call Center",
+      "label": "Call Center",
+      "sfn": "CSCCTR",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cscctr-cscctr",
+      "has_subitems": false,
+      "module": "Operations"
+    },
+    {
+      "path": "Operations > Bulletin History",
+      "label": "Bulletin History",
+      "sfn": "BSBHST",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsbhst-bsbhst",
+      "has_subitems": false,
+      "module": "Operations"
+    },
+    {
+      "path": "Administration > Bulletins > Bulletin Setup",
+      "label": "Bulletin Setup",
+      "sfn": "BSBUST",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsbust-bsbust",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > Bulletins > Bulletin History",
+      "label": "Bulletin History",
+      "sfn": "BSBHST",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsbhst-bsbhst",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > Reports > Access Violations",
+      "label": "Access Violations",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-bzviol",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > Reports > Audit Log",
+      "label": "Audit Log",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-bzaudt",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > Reports > Electronic Records",
+      "label": "Electronic Records",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-bzsnap",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > Reports > List of Documents",
+      "label": "List of Documents",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-bzdocl",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > Reports > List of Infor EAM Codes",
+      "label": "List of Infor EAM Codes",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-bzucol",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > Reports > List of Electronic Records",
+      "label": "List of Electronic Records",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-bzsign",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > Reports > List of Functions",
+      "label": "List of Functions",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-bzfunl",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > Reports > List of Tampered Records",
+      "label": "List of Tampered Records",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-bztmpr",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > Reports > User Group Configuration",
+      "label": "User Group Configuration",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-bzusrl",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > Reports > Print Flex Business Rules List",
+      "label": "Print Flex Business Rules List",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-bzflxl",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > Custom Fields > Custom Fields",
+      "label": "Custom Fields",
+      "sfn": "BSPROM",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsprom-bsprom",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > Custom Fields > Associate Custom Fields",
+      "label": "Associate Custom Fields",
+      "sfn": "BSCSTF",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bscstf-bscstf",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > E-Mail Messenger > E-mail Viewer",
+      "label": "E-mail Viewer",
+      "sfn": "BSMVIW",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsmviw-bsmviw",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > Security > Organizations",
+      "label": "Organizations",
+      "sfn": "BSORGS",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsorgs-bsorgs",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > Security > User Setup",
+      "label": "User Setup",
+      "sfn": "BSUSER",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsuser-bsuser",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > Security > CE User List",
+      "label": "CE User List",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-bzceus",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > Security > CE Organization Related Settings",
+      "label": "CE Organization Related Settings",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-bzceoc",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > Start Center Setup > Inbox Setup",
+      "label": "Inbox Setup",
+      "sfn": "BSINBX",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsinbx-bsinbx",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > Start Center Setup > KPI Setup",
+      "label": "KPI Setup",
+      "sfn": "BSKPIC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bskpic-bskpic",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > Start Center Setup > Queries",
+      "label": "Queries",
+      "sfn": "BSQUER",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsquer-bsquer",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > HNZ Data Setup > UMDNS Codes",
+      "label": "UMDNS Codes",
+      "sfn": "BSUDSC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-uumdns",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > HNZ Data Setup > UMDNS Specialty Codes",
+      "label": "UMDNS Specialty Codes",
+      "sfn": "BSUDSC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-uuspec",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > HNZ Data Setup > UNSPSC Codes",
+      "label": "UNSPSC Codes",
+      "sfn": "BSUDSC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-uunsps",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > HNZ Data Setup > CE UMDNS Cross Reference Codes",
+      "label": "CE UMDNS Cross Reference Codes",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-uuce01",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > HNZ Data Setup > Elect. Class/Type",
+      "label": "Elect. Class/Type",
+      "sfn": "BSUDSC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-euesct",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > HNZ Data Setup > HNZ Asset Category",
+      "label": "HNZ Asset Category",
+      "sfn": "BSUDSC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-eucata",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > HNZ Data Setup > HNZ Asset Condition",
+      "label": "HNZ Asset Condition",
+      "sfn": "BSUDSC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-eucond",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > HNZ Data Setup > HNZ Fleet Category",
+      "label": "HNZ Fleet Category",
+      "sfn": "BSUDSC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-euflet",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > HNZ Data Setup > HNZ Health & Safety Impact",
+      "label": "HNZ Health & Safety Impact",
+      "sfn": "BSUDSC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-eurisk",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > HNZ Data Setup > HNZ Service Delivery Impact",
+      "label": "HNZ Service Delivery Impact",
+      "sfn": "BSUDSC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-euimpa",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > HNZ Data Setup > HTM Planning Category",
+      "label": "HTM Planning Category",
+      "sfn": "BSUDSC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-uuplag",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Administration > HNZ Data Setup > HTM Capital Group",
+      "label": "HTM Capital Group",
+      "sfn": "BSUDSC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-uucapg",
+      "has_subitems": false,
+      "module": "Administration"
+    },
+    {
+      "path": "Vehicles > National Asset Base",
+      "label": "National Asset Base",
+      "sfn": "OSOBJA",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-osobja-uuveh",
+      "has_subitems": false,
+      "module": "Vehicles"
+    },
+    {
+      "path": "Vehicles > Dashboards > FY28 Vehicle Replacement Plan",
+      "label": "FY28 Vehicle Replacement Plan",
+      "sfn": "EWSWEB",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ewsweb-u5ssd1",
+      "has_subitems": false,
+      "module": "Vehicles"
+    },
+    {
+      "path": "Vehicles > Dashboards > FY28 Vehicle Focus Districts",
+      "label": "FY28 Vehicle Focus Districts",
+      "sfn": "EWSWEB",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ewsweb-u5ssd2",
+      "has_subitems": false,
+      "module": "Vehicles"
+    },
+    {
+      "path": "Work > Setup > Employees",
+      "label": "Employees",
+      "sfn": "WSEMPS",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsemps-wsemps",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Setup > Qualifications",
+      "label": "Qualifications",
+      "sfn": "WSQUAL",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsqual-wsqual",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Setup > Shifts",
+      "label": "Shifts",
+      "sfn": "WSSHIF",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsshif-wsshif",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Setup > Supervisors",
+      "label": "Supervisors",
+      "sfn": "WSSUPR",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wssupr-wssupr",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Setup > Tools",
+      "label": "Tools",
+      "sfn": "WSTOOL",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wstool-wstool",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Setup > Trades",
+      "label": "Trades",
+      "sfn": "WSTRAD",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wstrad-wstrad",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Setup > CE Qualification Definitions",
+      "label": "CE Qualification Definitions",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wsce91",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Setup > Training/Qualifications (CE)",
+      "label": "Training/Qualifications (CE)",
+      "sfn": "EWSUSR",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ewsusr-quce01",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Setup > Archived Events",
+      "label": "Archived Events",
+      "sfn": "WSJOBA",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsjoba-wsjoba",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Asset Management Services > Print Customer Charges",
+      "label": "Print Customer Charges",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzcjob",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Asset Management Services > Print Invoice",
+      "label": "Print Invoice",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzinvs",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Asset Management Services > Print Customer Contract",
+      "label": "Print Customer Contract",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzagrs",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Projects > Cost Summary By Project and Area",
+      "label": "Cost Summary By Project and Area",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-jzacos",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Projects > List of WOs for Project",
+      "label": "List of WOs for Project",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-jzjobl",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Projects > Project Cost Breakdown",
+      "label": "Project Cost Breakdown",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-jzcodl",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Projects > Project Cost Summary",
+      "label": "Project Cost Summary",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-jzcosl",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Projects > Project POs",
+      "label": "Project POs",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-jzordl",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Projects > Project Budget Code Cost Summary",
+      "label": "Project Budget Code Cost Summary",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-jzpbcs",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Qualifications > Qualification Expiration Report",
+      "label": "Qualification Expiration Report",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzqexp",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Qualifications > Qualification Requirement Report",
+      "label": "Qualification Requirement Report",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzqreq",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Scheduling > Daily Trade Schedule",
+      "label": "Daily Trade Schedule",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wztrds",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Scheduling > Labor Required Per Day or Trade",
+      "label": "Labor Required Per Day or Trade",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzrldg",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Scheduling > List of All PM Schedules",
+      "label": "List of All PM Schedules",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzppml",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Scheduling > Material Requirements Analysis",
+      "label": "Material Requirements Analysis",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzmatl",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Scheduling > Meter Based PM Due Report",
+      "label": "Meter Based PM Due Report",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzpmmd",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Scheduling > Schedule Attainment",
+      "label": "Schedule Attainment",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzschs",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Scheduling > Scheduled Activities",
+      "label": "Scheduled Activities",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzscha",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Scheduling > Scheduled vs. Actual - Detail",
+      "label": "Scheduled vs. Actual - Detail",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzschd",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Scheduling > Shift Employee",
+      "label": "Shift Employee",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzsper",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Monthly Reporting > CE Chargeable Utilization",
+      "label": "CE Chargeable Utilization",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce08",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Monthly Reporting > CE Monthly Invoicing (By Org) - Accounting",
+      "label": "CE Monthly Invoicing (By Org) - Accounting",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce65",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Monthly Reporting > CE Monthly Invoicing (By Org) - Standard",
+      "label": "CE Monthly Invoicing (By Org) - Standard",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce60",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Monthly Reporting > CE Monthly Invoicing - ADHB",
+      "label": "CE Monthly Invoicing - ADHB",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce01",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Monthly Reporting > CE Monthly Invoicing - ASCOT-MERCY",
+      "label": "CE Monthly Invoicing - ASCOT-MERCY",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce04",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Monthly Reporting > CE Monthly Invoicing - NZBS",
+      "label": "CE Monthly Invoicing - NZBS",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce03",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Monthly Reporting > CE Monthly Invoicing - OTHER",
+      "label": "CE Monthly Invoicing - OTHER",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce05",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Monthly Reporting > CE Monthly IPM-Asset KPI History",
+      "label": "CE Monthly IPM-Asset KPI History",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce44",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Monthly Reporting > CE Repeat Jobs",
+      "label": "CE Repeat Jobs",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce09",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Monthly Reporting > CE Work Orders closed in period but currently open",
+      "label": "CE Work Orders closed in period but currently open",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce06",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Monthly Reporting > CE Work Orders Modified after original reporting month",
+      "label": "CE Work Orders Modified after original reporting month",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce07",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Monthly Reporting > CE Current Month IPM Statistics",
+      "label": "CE Current Month IPM Statistics",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce40",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Monthly Reporting > CE Overdue IPM History",
+      "label": "CE Overdue IPM History",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce41",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Monthly Reporting > CE Risk/Incident Report",
+      "label": "CE Risk/Incident Report",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce50",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Monthly Reporting > CE Work Completed Statistics",
+      "label": "CE Work Completed Statistics",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce42",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Actual Labor Hours Against Estimated",
+      "label": "Actual Labor Hours Against Estimated",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzhrel",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Daily Hours Worked Per Employee",
+      "label": "Daily Hours Worked Per Employee",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzbool",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Expired Warranties",
+      "label": "Expired Warranties",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzerrf",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Future Maintenance Cost",
+      "label": "Future Maintenance Cost",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzwfmc",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Hours Needed for Tasks",
+      "label": "Hours Needed for Tasks",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzhril",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > List of WOs Bypassed due to Nesting",
+      "label": "List of WOs Bypassed due to Nesting",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzbypl",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Long Term WO List",
+      "label": "Long Term WO List",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzjoll",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Print Short WO Cards",
+      "label": "Print Short WO Cards",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzwosh",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Print Work Order",
+      "label": "Print Work Order",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzjobf",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Call Center WO",
+      "label": "Call Center WO",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-czcctr",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Short Term WO List (Activities)",
+      "label": "Short Term WO List (Activities)",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzactl",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Short Term WO List (WOs)",
+      "label": "Short Term WO List (WOs)",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzjobl",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > Tool Usage",
+      "label": "Tool Usage",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wztoco",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > WO Backlog Report",
+      "label": "WO Backlog Report",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzblog",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > WO Aging",
+      "label": "WO Aging",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzwoag",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > WO Cost List",
+      "label": "WO Cost List",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzcosl",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > WO Cost Summary Graph",
+      "label": "WO Cost Summary Graph",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-ozwocs",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > WO On-Time Delivery By Employee",
+      "label": "WO On-Time Delivery By Employee",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzotde",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > WO On-Time Delivery by Trade",
+      "label": "WO On-Time Delivery by Trade",
+      "sfn": "COGREP",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrep-wzotdt",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > WO Statistics",
+      "label": "WO Statistics",
+      "sfn": "COGQREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogqrepc-wzwost",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > CE WO Full Details Grid",
+      "label": "CE WO Full Details Grid",
+      "sfn": "EWSUSR",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-ewsusr-wuce02",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > CE Customer Service Listing",
+      "label": "CE Customer Service Listing",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce20",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > CE IPM Schedule Plan",
+      "label": "CE IPM Schedule Plan",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce11",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > CE IPM Status List",
+      "label": "CE IPM Status List",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce10",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > CE IPM Status List (Estim Hrs)",
+      "label": "CE IPM Status List (Estim Hrs)",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce1x",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > CE Print WO Detail (Customer)",
+      "label": "CE Print WO Detail (Customer)",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce3c",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > CE Training/Qualifications",
+      "label": "CE Training/Qualifications",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wsce01",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Reports > CE WO Listing",
+      "label": "CE WO Listing",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce32",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > WO Planning > Material Lists",
+      "label": "Material Lists",
+      "sfn": "WSMATL",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsmatl-wsmatl",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > WO Planning > IPM Schedules",
+      "label": "IPM Schedules",
+      "sfn": "WSPPMS",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsppms-wsppms",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > WO Planning > Standard WOs",
+      "label": "Standard WOs",
+      "sfn": "WSSTWO",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsstwo-wsstwo",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > WO Planning > Task Plans",
+      "label": "Task Plans",
+      "sfn": "WSTASK",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wstask-wstask",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > WO Planning > WO Scheduling",
+      "label": "WO Scheduling",
+      "sfn": "WSSCHD",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsschd-wsschd",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Process > Generate WOs",
+      "label": "Generate WOs",
+      "sfn": "WSBWOG",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsbwog-wsbwog",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Process > Release Individual PM WOs",
+      "label": "Release Individual PM WOs",
+      "sfn": "WSRELJ",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsrelj-wsrelj",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Work Orders",
+      "label": "Work Orders",
+      "sfn": "WSJOBS",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsjobs-wsjobs",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > WO Quick Entry",
+      "label": "WO Quick Entry",
+      "sfn": "WSVITE",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wsvite-wsvite",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > Work Requests",
+      "label": "Work Requests",
+      "sfn": "WSWREQ",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-wswreq-wswreq",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > CE Print WO Detail",
+      "label": "CE Print WO Detail",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-wzce30",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > CE Supplier Address Label",
+      "label": "CE Supplier Address Label",
+      "sfn": "COGREPC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-cogrepc-szce05",
+      "has_subitems": false,
+      "module": "Work"
+    },
+    {
+      "path": "Work > EST Results",
+      "label": "EST Results",
+      "sfn": "BSUDSC",
+      "url": null,
+      "tooltip": null,
+      "css_class": "x-menu-item x-menu-item-default x-box-item uft-id-menuitem-bsudsc-cuest1",
+      "has_subitems": false,
+      "module": "Work"
+    }
+  ],
+  "modules": {
+    "Materials": [
+      "Associated Parts Lookup (CE)",
+      "Average Monthly Usage Analysis",
+      "CE Monthly Part Transaction Summary",
+      "Calculate EOQ",
+      "Generate ABC Analysis",
+      "Generate POs",
+      "Generate Requisitions",
+      "Manufacturer Part Numbers",
+      "Manufacturers",
+      "Non-PO Receipts",
+      "PO Receipts",
+      "Part Number History",
+      "Part Reservations",
+      "Parts",
+      "Physical Inventory",
+      "Quick Store-to-Store Transfer",
+      "Reasons for Return",
+      "Requisitions",
+      "Stores",
+      "Supplier Part Numbers",
+      "Supplier Returns",
+      "Suppliers",
+      "Units of Measure"
+    ],
+    "Equipment": [
+      "Assets",
+      "Closing Codes",
+      "Documents",
+      "Locations",
+      "Models",
+      "RC Codes",
+      "Service Contacts",
+      "Warranties"
+    ],
+    "Purchasing": [
+      "Blanket Orders",
+      "Clauses of Contract Class",
+      "Delivery Addresses",
+      "Invoice Lines per Buyer",
+      "PO Revision History",
+      "PO Status",
+      "PO Terms",
+      "Purchase Orders",
+      "Purchasing Clauses",
+      "Purchasing Contract Text",
+      "Purchasing Contracts"
+    ],
+    "Operations": [
+      "Bulletin History",
+      "Call Center",
+      "Call Center Setup",
+      "Contact Information",
+      "Create Service Request",
+      "Service Categories",
+      "Service Codes"
+    ],
+    "Administration": [
+      "Associate Custom Fields",
+      "Bulletin Setup",
+      "Custom Fields",
+      "E-mail Viewer",
+      "Inbox Setup",
+      "KPI Setup",
+      "Organizations",
+      "Queries",
+      "UMDNS Codes",
+      "User Setup"
+    ],
+    "Vehicles": [
+      "FY28 Vehicle Replacement Plan"
+    ],
+    "Work": [
+      "Archived Events",
+      "Employees",
+      "Generate WOs",
+      "IPM Schedules",
+      "Material Lists",
+      "Qualifications",
+      "Release Individual PM WOs",
+      "Shifts",
+      "Standard WOs",
+      "Supervisors",
+      "Task Plans",
+      "Tools",
+      "Trades",
+      "WO Quick Entry",
+      "WO Scheduling",
+      "Work Orders",
+      "Work Requests"
+    ]
+  },
+  "unresolved_tabs": [
+    "START CENTRE",
+    "Materials",
+    "Equipment",
+    "Purchasing",
+    "Operations",
+    "Administration",
+    "Vehicles",
+    "Work"
+  ],
+  "note": "EAM reuses a single tab iframe whose SYSTEM_FUNCTION_NAME is stuck at SSRECV, so screen identity comes from each screen entry's sfn/nav_path/title (navigation_dump.json), not from iframe src. Tooltips (data-qtip) and URLs are null throughout: ExtJS masthead menus are built client-side on click and capture only href='#'; the top-level shell HTML contains no navigable menu URLs. Top tabs resolve to a screen when a screen of the same name exists (Assets->OSOBJA, PO Receipts->SSRECV, Parts->SSPART, Purchase Orders->PSPORD, Work Orders->WSJOBS); START CENTRE is the home dashboard (initpath BSSTRT) and the seven masthead menus are containers, so none of those resolve to a single screen. The Vehicles module and its FY28 Vehicle Replacement Plan dashboards (EWSWEB) are PRD-only content. 77 screens were dumped across the 7 modules."
+}

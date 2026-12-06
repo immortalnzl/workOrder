@@ -187,6 +187,10 @@ textarea.pastebox:focus{outline:none;border-color:var(--trace);}
 .import-log div{padding:3px 0;border-bottom:1px dotted var(--line);}
 .import-log span.tag{color:var(--trace);}
 
+/* ---------- IPM CHANGE ---------- */
+.ipm-pill-ok{background:rgba(57,217,138,.12);color:var(--trace);}
+.ipm-pill-failed{background:rgba(242,84,91,.14);color:var(--red);}
+
 /* ---------- EMBEDDED REMOTE CONSOLE ---------- */
 /* The noVNC canvas is scaled by noVNC itself (resize=scale), so the frame
    only needs a fixed box; the canvas re-scales whenever the box changes. */
@@ -897,6 +901,47 @@ table#plannerTable tr.unassigned-row td{color:var(--amber);}
             </div>
             
             <div class="import-log" id="eamLog" style="max-height:150px;"></div>
+          </section>
+
+          <!-- IPM Change -->
+          <section class="panel" style="margin-top:18px;">
+            <h2>IPM Change <span class="hint">update IPM codes &amp; dates across assets via browser automation (input sheet: "IPM Changes")</span></h2>
+
+            <div class="btn-row" style="margin-bottom:10px;align-items:center;flex-wrap:wrap;">
+              <input type="file" id="ipmFileInput" accept=".xlsx,.xls" style="display:none;">
+              <button class="btn" id="ipmChooseFileBtn">Choose IPM changes spreadsheet&hellip;</button>
+              <span id="ipmFileName" style="font-family:var(--mono);font-size:12px;color:var(--ink-dim);margin-left:10px;"></span>
+              <span id="ipmRowCount" style="font-family:var(--mono);font-size:12px;color:var(--ink-faint);margin-left:10px;"></span>
+            </div>
+
+            <div class="btn-row" style="margin-bottom:10px;flex-wrap:wrap;align-items:center;">
+              <button class="btn primary" id="ipmRunBtn" disabled>Run IPM Change</button>
+              <span id="ipmStatus" style="font-family:var(--mono);font-size:12px;color:var(--ink-dim);margin-left:12px;">Ready</span>
+            </div>
+
+            <div class="import-log" id="ipmLog" style="max-height:150px;"></div>
+
+            <div id="ipmResultsWrap" style="display:none;margin-top:12px;">
+              <div class="table-scroll">
+                <table id="ipmResultsTable">
+                  <thead>
+                    <tr>
+                      <th>Asset Number</th>
+                      <th>Current IPM</th>
+                      <th>New IPM Code</th>
+                      <th>New IPM Date</th>
+                      <th>Status</th>
+                      <th>Error Message</th>
+                      <th>Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ipmResultsTbody"></tbody>
+                </table>
+              </div>
+              <div class="btn-row" style="margin-top:8px;">
+                <button class="btn" id="ipmDownloadResultsBtn">Download Results</button>
+              </div>
+            </div>
           </section>
 
           <!-- Embedded Remote Console (noVNC) -->
@@ -2483,6 +2528,226 @@ document.getElementById('eamEnvironment').addEventListener('change', (e) => {
 document.getElementById('eamImportXlsxBtn').addEventListener('click', ()=>{
   document.getElementById('fileInput').click();
 });
+
+// ---------- IPM Change ----------
+let ipmRows = [];           // parsed input rows ready to send
+let ipmInputFile = null;    // selected input file
+let ipmResultsBlobUrl = null; // blob URL of the finished result XLSX
+let ipmPollTimer = null;
+
+function stopIpMChangePolling(){
+  if(ipmPollTimer){
+    clearInterval(ipmPollTimer);
+    ipmPollTimer = null;
+  }
+}
+
+function ipmLog(msg){
+  const el = document.getElementById('ipmLog');
+  if(!el) return;
+  const line = document.createElement('div');
+  line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+  el.prepend(line);
+}
+
+// Parse the uploaded IPM-changes spreadsheet into rows matching the shared spec
+// columns: Asset Number, Current IPM, New IPM Code, New IPM Date, Notes.
+// Header names are matched case-insensitively and trimmed, with the aliases
+// from IPM_CHANGE_SPEC.md §1 accepted as well.
+function readIpMChanges(arrayBuffer){
+  const wb = XLSX.read(arrayBuffer, {type:'array', cellDates:false});
+  const sheetName = wb.SheetNames.find(n => String(n).trim().toLowerCase() === 'ipm changes') || wb.SheetNames[0];
+  const ws = wb.Sheets[sheetName];
+  const raw = XLSX.utils.sheet_to_json(ws);
+  const rows = [];
+  raw.forEach(rec=>{
+    const o = {};
+    Object.keys(rec).forEach(k => { o[String(k).trim().toLowerCase()] = rec[k]; });
+    const asset = String(o['asset number'] || o['asset_number'] || o['asset'] || '').trim();
+    if(!asset) return; // skip blank / non-asset rows
+    const newIpMDate = normalizeDateStr(o['new ipm date'] || o['new_ipm_date'] || '') || '';
+    rows.push({
+      'Asset Number': asset,
+      'Current IPM': String(o['current ipm'] || o['current_ipm'] || '').trim(),
+      'New IPM Code': String(o['new ipm code'] || o['new_ipm_code'] || o['new ipm'] || '').trim(),
+      'New IPM Date': newIpMDate,
+      'Notes': String(o['notes'] || '').trim(),
+    });
+  });
+  return rows;
+}
+
+document.getElementById('ipmChooseFileBtn').addEventListener('click', ()=>{
+  document.getElementById('ipmFileInput').click();
+});
+document.getElementById('ipmFileInput').addEventListener('change', e=>{
+  const file = e.target.files[0];
+  e.target.value = '';
+  if(!file) return;
+  if(!/\.(xlsx|xls)$/i.test(file.name)){
+    toast('Please choose an .xlsx spreadsheet.');
+    return;
+  }
+  file.arrayBuffer().then(buf=>{
+    try{
+      ipmRows = readIpMChanges(buf);
+      if(!ipmRows.length){
+        toast('No asset rows found (expected columns: Asset Number, Current IPM, New IPM Code, New IPM Date).');
+        return;
+      }
+      ipmInputFile = file;
+      document.getElementById('ipmFileName').textContent = file.name;
+      document.getElementById('ipmRowCount').textContent = `(${ipmRows.length} asset${ipmRows.length===1?'':'s'})`;
+      document.getElementById('ipmRunBtn').disabled = false;
+      document.getElementById('ipmResultsWrap').style.display = 'none';
+      ipmLog(`Loaded ${ipmRows.length} asset row(s) from ${esc(file.name)}`);
+    }catch(err){
+      toast('Could not read that spreadsheet: ' + err.message);
+    }
+  });
+});
+
+document.getElementById('ipmRunBtn').addEventListener('click', async ()=>{
+  if(!ipmRows.length){ toast('Choose an IPM changes spreadsheet first.'); return; }
+  const envCfg = eamEnvironmentConfig(document.getElementById('eamEnvironment').value);
+  if(!envCfg){ toast('Unknown EAM environment'); return; }
+  const serverBase = eamServerBase();
+  const serverUrl = `${serverBase}/export`;
+  const btn = document.getElementById('ipmRunBtn');
+  const status = document.getElementById('ipmStatus');
+  btn.classList.add('loading'); btn.disabled = true;
+  status.textContent = 'Running...';
+  document.getElementById('ipmResultsWrap').style.display = 'none';
+  ipmLog(`Starting IPM change job (${envCfg.environment} / ${envCfg.tenant}) — ${ipmRows.length} asset(s)...`);
+  try {
+    const response = await fetch(serverUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'ipm_change',
+        fileName: ipmInputFile.name,
+        environment: envCfg.environment,
+        tenant: envCfg.tenant,
+        rows: ipmRows,
+      }),
+    });
+    if(!response.ok){
+      const err = await response.json().catch(()=>({}));
+      throw new Error(err.error || `server error ${response.status}`);
+    }
+    const result = await response.json();
+    ipmLog(`✅ Server accepted: ${result.message || 'IPM change job started'}`);
+    pollIpMChange(serverBase);
+  } catch(err){
+    btn.classList.remove('loading'); btn.disabled = false;
+    status.textContent = 'Ready';
+    ipmLog(`⚠️ Could not start IPM change job: ${err.message}`);
+    ipmLog('Make sure the export server is running: cd browser_automation && .venv/bin/python eam_server.py --port 8765');
+    toast('Could not start IPM change job.');
+  }
+});
+
+// Poll the export server's /status endpoint until the IPM change job finishes,
+// then fetch the result spreadsheet via /download and render it.
+function pollIpMChange(serverBase){
+  stopIpMChangePolling();
+  let elapsed = 0;
+  const maxWaitMs = 15 * 60 * 1000; // give up after 15 minutes
+  const btn = document.getElementById('ipmRunBtn');
+  const status = document.getElementById('ipmStatus');
+  ipmPollTimer = setInterval(async ()=>{
+    elapsed += 2000;
+    try {
+      const res = await fetch(`${serverBase}/status`, {cache:'no-store'});
+      if(!res.ok) throw new Error(`status ${res.status}`);
+      const state = await res.json();
+      const done = state.done || 0;
+      const total = state.total || ipmRows.length || 0;
+      status.textContent = total ? `Processed ${done} of ${total} asset(s)...` : 'Running...';
+      if(state.status === 'done'){
+        stopIpMChangePolling();
+        btn.classList.remove('loading'); btn.disabled = false;
+        ipmLog('✅ IPM change complete — downloading results...');
+        await downloadIpMChangeResults(serverBase, state.fileName || 'ipm_change_results.xlsx');
+        return;
+      }
+      if(state.status === 'failed'){
+        stopIpMChangePolling();
+        btn.classList.remove('loading'); btn.disabled = false;
+        status.textContent = 'Ready';
+        ipmLog(`❌ IPM change failed: ${state.error || 'unknown error'}`);
+        toast('IPM change job failed.');
+        return;
+      }
+      if(elapsed % 10000 === 0) ipmLog(`Still running... (${Math.round(elapsed/1000)}s elapsed)`);
+      if(elapsed > maxWaitMs){
+        stopIpMChangePolling();
+        btn.classList.remove('loading'); btn.disabled = false;
+        status.textContent = 'Ready';
+        ipmLog('⚠️ Timed out waiting for the IPM change job to finish.');
+      }
+    } catch(err){
+      if(elapsed > maxWaitMs){
+        stopIpMChangePolling();
+        btn.classList.remove('loading'); btn.disabled = false;
+        status.textContent = 'Ready';
+        ipmLog(`⚠️ Lost contact with the export server: ${err.message}`);
+      }
+    }
+  }, 2000);
+}
+
+async function downloadIpMChangeResults(serverBase, fileName){
+  try {
+    const res = await fetch(`${serverBase}/download`, {cache:'no-store'});
+    if(!res.ok){
+      const err = await res.json().catch(()=>({}));
+      throw new Error(err.error || `download failed (${res.status})`);
+    }
+    const blob = await res.blob();
+    const buf = await blob.arrayBuffer();
+    const wb = XLSX.read(buf, {type:'array'});
+    const sheetName = wb.SheetNames.find(n => /ipm results/i.test(String(n))) || wb.SheetNames[0];
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName]);
+    renderIpMChangeResults(rows);
+    document.getElementById('ipmResultsWrap').style.display = '';
+    if(ipmResultsBlobUrl) URL.revokeObjectURL(ipmResultsBlobUrl);
+    ipmResultsBlobUrl = URL.createObjectURL(blob);
+    document.getElementById('ipmDownloadResultsBtn').onclick = ()=>{
+      const a = document.createElement('a');
+      a.href = ipmResultsBlobUrl;
+      a.download = fileName || 'ipm_change_results.xlsx';
+      a.click();
+    };
+    const ok = rows.filter(r => String(r.Status || '').toUpperCase() === 'OK').length;
+    ipmLog(`✅ Results: ${rows.length} asset(s) — ${ok} OK, ${rows.length - ok} FAILED`);
+  } catch(err){
+    ipmLog(`⚠️ Could not download results: ${err.message}`);
+    const btn = document.getElementById('ipmRunBtn');
+    btn.classList.remove('loading'); btn.disabled = false;
+    document.getElementById('ipmStatus').textContent = 'Ready';
+    toast('Could not download results.');
+  }
+}
+
+function renderIpMChangeResults(rows){
+  const tbody = document.getElementById('ipmResultsTbody');
+  const status = document.getElementById('ipmStatus');
+  tbody.innerHTML = rows.map(r=>{
+    const ok = String(r.Status || '').toUpperCase() === 'OK';
+    return `<tr>
+      <td>${esc(r['Asset Number']||'')}</td>
+      <td>${esc(r['Current IPM']||'')}</td>
+      <td>${esc(r['New IPM Code']||'')}</td>
+      <td>${esc(r['New IPM Date']||'')}</td>
+      <td><span class="pill ${ok ? 'ipm-pill-ok' : 'ipm-pill-failed'}">${ok ? 'OK' : 'FAILED'}</span></td>
+      <td class="desc">${esc(r['Error Message']||'')}</td>
+      <td class="desc">${esc(r.Notes||'')}</td>
+    </tr>`;
+  }).join('');
+  const okCount = rows.filter(r => String(r.Status || '').toUpperCase() === 'OK').length;
+  status.textContent = `${rows.length} asset(s) — ${okCount} OK, ${rows.length - okCount} FAILED`;
+}
 
 // Periodic session status check
 setInterval(updateEamSessionStatus, 5000);

@@ -1,0 +1,114 @@
+{
+  "timestamp": "2026-12-06T06:50:15Z",
+  "cdp_endpoint": "http://localhost:9222",
+  "top_bar": [
+    {
+      "label": "START CENTRE",
+      "class": "x-tab x-unselectable x-tab-active x-box-item x-tab-default x-bottom x-tab-bottom x-tab-default-bottom",
+      "tooltip": null,
+      "selector": "[role=tab]"
+    },
+    {
+      "label": "Assets",
+      "class": "x-tab tab-cached x-unselectable x-box-item x-tab-default x-bottom x-tab-bottom x-tab-default-bottom",
+      "tooltip": null,
+      "selector": "[role=tab]"
+    },
+    {
+      "label": "PO Receipts",
+      "class": "x-tab tab-cached x-unselectable x-box-item x-tab-default x-bottom x-tab-bottom x-tab-default-bottom",
+      "tooltip": null,
+      "selector": "[role=tab]"
+    },
+    {
+      "label": "Parts",
+      "class": "x-tab tab-cached x-unselectable x-box-item x-tab-default x-bottom x-tab-bottom x-tab-default-bottom",
+      "tooltip": null,
+      "selector": "[role=tab]"
+    },
+    {
+      "label": "Purchase Orders",
+      "class": "x-tab tab-cached x-unselectable x-box-item x-tab-default x-bottom x-tab-bottom x-tab-default-bottom",
+      "tooltip": null,
+      "selector": "[role=tab]"
+    },
+    {
+      "label": "Work Orders",
+      "class": "x-tab tab-cached x-unselectable x-box-item x-tab-default x-bottom x-tab-bottom x-tab-default-bottom",
+      "tooltip": null,
+      "selector": "[role=tab]"
+    }
+  ],
+  "screens": [
+    {
+      "label": "Assets",
+      "sfn": "unknown",
+      "html_file": "live_assets_unknown.html",
+      "html_bytes": 429848,
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/COMMON"
+    },
+    {
+      "label": "Assets",
+      "sfn": "OSOBJA",
+      "html_file": "live_assets_OSOBJA.html",
+      "html_bytes": 751164,
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSOBJA&USER_FUNCTION_NAME=OSOBJA&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=OSOBJA&uitheme=theme-default&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "label": "Work Orders",
+      "sfn": "unknown",
+      "html_file": "live_work_orders_unknown.html",
+      "html_bytes": 430756,
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/COMMON"
+    },
+    {
+      "label": "Work Orders",
+      "sfn": "OSOBJA",
+      "html_file": "live_work_orders_OSOBJA.html",
+      "html_bytes": 751042,
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSOBJA&USER_FUNCTION_NAME=OSOBJA&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=OSOBJA&uitheme=theme-default&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "label": "Work Orders",
+      "sfn": "WSJOBS",
+      "html_file": "live_work_orders_WSJOBS.html",
+      "html_bytes": 728279,
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSJOBS&USER_FUNCTION_NAME=WSJOBS&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSJOBS&uitheme=theme-default&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST"
+    }
+  ],
+  "iframes": [
+    {
+      "sfn": "unknown",
+      "src": "https://se2.eam.hxgnsmartcloud.com/web/base/COMMON",
+      "html_file": "live_assets_unknown.html",
+      "screen_label": "Assets"
+    },
+    {
+      "sfn": "OSOBJA",
+      "src": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSOBJA&USER_FUNCTION_NAME=OSOBJA&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=OSOBJA&uitheme=theme-default&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST",
+      "html_file": "live_assets_OSOBJA.html",
+      "screen_label": "Assets"
+    },
+    {
+      "sfn": "unknown",
+      "src": "https://se2.eam.hxgnsmartcloud.com/web/base/COMMON",
+      "html_file": "live_work_orders_unknown.html",
+      "screen_label": "Work Orders"
+    },
+    {
+      "sfn": "OSOBJA",
+      "src": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSOBJA&USER_FUNCTION_NAME=OSOBJA&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=OSOBJA&uitheme=theme-default&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST",
+      "html_file": "live_work_orders_OSOBJA.html",
+      "screen_label": "Work Orders"
+    },
+    {
+      "sfn": "WSJOBS",
+      "src": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSJOBS&USER_FUNCTION_NAME=WSJOBS&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSJOBS&uitheme=theme-default&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST",
+      "html_file": "live_work_orders_WSJOBS.html",
+      "screen_label": "Work Orders"
+    }
+  ],
+  "tabs_per_screen": {},
+  "buttons_per_screen": {},
+  "fields_per_screen": {}
+}

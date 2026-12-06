@@ -1,0 +1,3992 @@
+{
+  "hdr": {
+    "file": "wso_initial_record_view_WSJOBS.html",
+    "html_bytes": 727765,
+    "button_count": 39,
+    "field_count": 112,
+    "buttons": [
+      {
+        "text": "",
+        "tooltip": "Save Record (Ctrl+S)",
+        "uft_ids": [
+          "uft-id-saverec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "New Record (F6)",
+        "uft_ids": [
+          "uft-id-newrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Delete Record (Ctrl+D)",
+        "uft_ids": [
+          "uft-id-deleterec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-previousrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Next Record (Ctrl+Down)",
+        "uft_ids": [
+          "uft-id-nextrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Copy Record (Ctrl+F)",
+        "uft_ids": [
+          "uft-id-copyrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Reset Screen (Ctrl+R)",
+        "uft_ids": [
+          "uft-id-resetrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Copy Link",
+        "uft_ids": [
+          "uft-id-copylink"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Print Record (Alt+P)",
+        "uft_ids": [
+          "uft-id-printrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Print Preview",
+        "uft_ids": [
+          "uft-id-printpreviewrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Help (Alt+H)",
+        "uft_ids": [
+          "uft-id-help"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Create/Upload Document",
+        "uft_ids": [
+          "uft-id-uploaddocument"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "EPAK (Alt+K)",
+        "uft_ids": [
+          "uft-id-epak"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Screen Designer (Alt+E)",
+        "uft_ids": [
+          "uft-id-enterdesigner"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Next Screen (Ctrl+Right)",
+        "uft_ids": [
+          "uft-id-goforward"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Expand Left (Alt+Left)",
+        "uft_ids": [
+          "uft-id-collapseleft"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Split View (Ctrl+Home)",
+        "uft_ids": [
+          "uft-id-split"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Expand Right (Alt+Right)",
+        "uft_ids": [
+          "uft-id-collapseright"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Tabs",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tablist"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Record View",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Comments",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Activities",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Book Labour",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Book Vendor Hours",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Parts",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Checklist",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Tools Usage",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Additional Costs",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Closing",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Documents",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      }
+    ],
+    "fields": [
+      {
+        "name": "summarysearch",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": "Search within My Work Monitor"
+      },
+      {
+        "name": "organization",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workordernum",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "description",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "equipment",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "equipmentdesc",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar12",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "location",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "locationdesc",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar10",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar15",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workordertype",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "department",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "costcode",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CODE_EVNT_IPM-0045PF",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CODE_EVNT_EST-0045230",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar07",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar13",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar11",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar14",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "alias",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar16",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workorderstatus",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "safety",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "warranty",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchkbox01",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar02",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "createdby",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "datecreated",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045NAME",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045TEL",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045LOC",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "servicecustomerrequest",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_NUM_EVNT_WO-0045MAXRC",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "frompoint",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "frompointuom_display",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "topoint",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "topointuom_display",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_RENT_EVNT_EST-0045010",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_DATI_EVNT_EST-0045020",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      }
+    ]
+  },
+  "cmt": {
+    "file": "wso_cmt_comments_WSJOBS.html",
+    "html_bytes": 733878,
+    "button_count": 42,
+    "field_count": 112,
+    "buttons": [
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-saverec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "New Record (F6)",
+        "uft_ids": [
+          "uft-id-newrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-deleterec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-previousrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Next Record (Ctrl+Down)",
+        "uft_ids": [
+          "uft-id-nextrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-copyrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Reset Screen (Ctrl+R)",
+        "uft_ids": [
+          "uft-id-resetrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Copy Link",
+        "uft_ids": [
+          "uft-id-copylink"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Print Record (Alt+P)",
+        "uft_ids": [
+          "uft-id-printrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Print Preview",
+        "uft_ids": [
+          "uft-id-printpreviewrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Help (Alt+H)",
+        "uft_ids": [
+          "uft-id-help"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Create/Upload Document",
+        "uft_ids": [
+          "uft-id-uploaddocument"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "EPAK (Alt+K)",
+        "uft_ids": [
+          "uft-id-epak"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Screen Designer (Alt+E)",
+        "uft_ids": [
+          "uft-id-enterdesigner"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Next Screen (Ctrl+Right)",
+        "uft_ids": [
+          "uft-id-goforward"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Expand Left (Alt+Left)",
+        "uft_ids": [
+          "uft-id-collapseleft"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Split View (Ctrl+Home)",
+        "uft_ids": [
+          "uft-id-split"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Expand Right (Alt+Right)",
+        "uft_ids": [
+          "uft-id-collapseright"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Tabs",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tablist"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Record View",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Comments",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Activities",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Book Labour",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Book Vendor Hours",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Parts",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Checklist",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Tools Usage",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Additional Costs",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Closing",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Documents",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      }
+    ],
+    "fields": [
+      {
+        "name": "summarysearch",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": "Search within My Work Monitor"
+      },
+      {
+        "name": "organization",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workordernum",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "description",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "equipment",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "equipmentdesc",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar12",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "location",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "locationdesc",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar10",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar15",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workordertype",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "department",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "costcode",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CODE_EVNT_IPM-0045PF",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CODE_EVNT_EST-0045230",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar07",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar13",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar11",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar14",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "alias",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar16",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workorderstatus",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "safety",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "warranty",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchkbox01",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar02",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "createdby",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "datecreated",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045NAME",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045TEL",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045LOC",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "servicecustomerrequest",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_NUM_EVNT_WO-0045MAXRC",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "frompoint",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "frompointuom_display",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "topoint",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "topointuom_display",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_RENT_EVNT_EST-0045010",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_DATI_EVNT_EST-0045020",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      }
+    ]
+  },
+  "act": {
+    "file": "wso_act_activities_WSJOBS.html",
+    "html_bytes": 913910,
+    "button_count": 77,
+    "field_count": 153,
+    "buttons": [
+      {
+        "text": "",
+        "tooltip": "Save Record (Ctrl+S)",
+        "uft_ids": [
+          "uft-id-saverec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "New Record (F6)",
+        "uft_ids": [
+          "uft-id-newrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-deleterec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-previousrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Next Record (Ctrl+Down)",
+        "uft_ids": [
+          "uft-id-nextrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-copyrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Reset Screen (Ctrl+R)",
+        "uft_ids": [
+          "uft-id-resetrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Copy Link",
+        "uft_ids": [
+          "uft-id-copylink"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Print Record (Alt+P)",
+        "uft_ids": [
+          "uft-id-printrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Print Preview",
+        "uft_ids": [
+          "uft-id-printpreviewrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Help (Alt+H)",
+        "uft_ids": [
+          "uft-id-help"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Create/Upload Document",
+        "uft_ids": [
+          "uft-id-uploaddocument"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "EPAK (Alt+K)",
+        "uft_ids": [
+          "uft-id-epak"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Screen Designer (Alt+E)",
+        "uft_ids": [
+          "uft-id-enterdesigner"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Next Screen (Ctrl+Right)",
+        "uft_ids": [
+          "uft-id-goforward"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Expand Left (Alt+Left)",
+        "uft_ids": [
+          "uft-id-collapseleft"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Split View (Ctrl+Home)",
+        "uft_ids": [
+          "uft-id-split"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Expand Right (Alt+Right)",
+        "uft_ids": [
+          "uft-id-collapseright"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Tabs",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tablist"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Record View",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Comments",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Activities",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Book Labour",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Book Vendor Hours",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Parts",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Checklist",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Tools Usage",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Additional Costs",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Closing",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Documents",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      }
+    ],
+    "fields": [
+      {
+        "name": "summarysearch",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": "Search within My Work Monitor"
+      },
+      {
+        "name": "organization",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workordernum",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "description",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "equipment",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "equipmentdesc",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar12",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "location",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "locationdesc",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar10",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar15",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workordertype",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "department",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "costcode",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CODE_EVNT_IPM-0045PF",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CODE_EVNT_EST-0045230",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar07",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar13",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar11",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar14",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "alias",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar16",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workorderstatus",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "safety",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "warranty",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchkbox01",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar02",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "createdby",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "datecreated",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045NAME",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045TEL",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045LOC",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "servicecustomerrequest",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_NUM_EVNT_WO-0045MAXRC",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "frompoint",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "frompointuom_display",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "topoint",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "topointuom_display",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_RENT_EVNT_EST-0045010",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_DATI_EVNT_EST-0045020",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      }
+    ]
+  },
+  "boo": {
+    "file": "wso_boo_book_labour_WSJOBS.html",
+    "html_bytes": 879219,
+    "button_count": 62,
+    "field_count": 147,
+    "buttons": [
+      {
+        "text": "",
+        "tooltip": "Save Record (Ctrl+S)",
+        "uft_ids": [
+          "uft-id-saverec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "New Record (F6)",
+        "uft_ids": [
+          "uft-id-newrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-deleterec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-previousrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Next Record (Ctrl+Down)",
+        "uft_ids": [
+          "uft-id-nextrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-copyrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Reset Screen (Ctrl+R)",
+        "uft_ids": [
+          "uft-id-resetrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Copy Link",
+        "uft_ids": [
+          "uft-id-copylink"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Print Record (Alt+P)",
+        "uft_ids": [
+          "uft-id-printrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Print Preview",
+        "uft_ids": [
+          "uft-id-printpreviewrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Help (Alt+H)",
+        "uft_ids": [
+          "uft-id-help"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Create/Upload Document",
+        "uft_ids": [
+          "uft-id-uploaddocument"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "EPAK (Alt+K)",
+        "uft_ids": [
+          "uft-id-epak"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Screen Designer (Alt+E)",
+        "uft_ids": [
+          "uft-id-enterdesigner"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Next Screen (Ctrl+Right)",
+        "uft_ids": [
+          "uft-id-goforward"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Expand Left (Alt+Left)",
+        "uft_ids": [
+          "uft-id-collapseleft"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Split View (Ctrl+Home)",
+        "uft_ids": [
+          "uft-id-split"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Expand Right (Alt+Right)",
+        "uft_ids": [
+          "uft-id-collapseright"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Tabs",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tablist"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Record View",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Comments",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Activities",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Book Labour",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Book Vendor Hours",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Parts",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Checklist",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Tools Usage",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Additional Costs",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Closing",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Documents",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      }
+    ],
+    "fields": [
+      {
+        "name": "summarysearch",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": "Search within My Work Monitor"
+      },
+      {
+        "name": "organization",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workordernum",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "description",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "equipment",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "equipmentdesc",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar12",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "location",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "locationdesc",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar10",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar15",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workordertype",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "department",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "costcode",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CODE_EVNT_IPM-0045PF",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CODE_EVNT_EST-0045230",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar07",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar13",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar11",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar14",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "alias",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar16",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workorderstatus",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "safety",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "warranty",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchkbox01",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar02",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "createdby",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "datecreated",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045NAME",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045TEL",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045LOC",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "servicecustomerrequest",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_NUM_EVNT_WO-0045MAXRC",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "frompoint",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "frompointuom_display",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "topoint",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "topointuom_display",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_RENT_EVNT_EST-0045010",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_DATI_EVNT_EST-0045020",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      }
+    ]
+  },
+  "vbh": {
+    "file": "wso_vbh_book_vendor_hours_WSJOBS.html",
+    "html_bytes": 912081,
+    "button_count": 64,
+    "field_count": 158,
+    "buttons": [
+      {
+        "text": "",
+        "tooltip": "Save Record (Ctrl+S)",
+        "uft_ids": [
+          "uft-id-saverec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "New Record (F6)",
+        "uft_ids": [
+          "uft-id-newrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-deleterec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-previousrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Next Record (Ctrl+Down)",
+        "uft_ids": [
+          "uft-id-nextrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-copyrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Reset Screen (Ctrl+R)",
+        "uft_ids": [
+          "uft-id-resetrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Copy Link",
+        "uft_ids": [
+          "uft-id-copylink"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Print Record (Alt+P)",
+        "uft_ids": [
+          "uft-id-printrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Print Preview",
+        "uft_ids": [
+          "uft-id-printpreviewrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Help (Alt+H)",
+        "uft_ids": [
+          "uft-id-help"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Create/Upload Document",
+        "uft_ids": [
+          "uft-id-uploaddocument"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "EPAK (Alt+K)",
+        "uft_ids": [
+          "uft-id-epak"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Screen Designer (Alt+E)",
+        "uft_ids": [
+          "uft-id-enterdesigner"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Next Screen (Ctrl+Right)",
+        "uft_ids": [
+          "uft-id-goforward"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Expand Left (Alt+Left)",
+        "uft_ids": [
+          "uft-id-collapseleft"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Split View (Ctrl+Home)",
+        "uft_ids": [
+          "uft-id-split"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Expand Right (Alt+Right)",
+        "uft_ids": [
+          "uft-id-collapseright"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Tabs",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tablist"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Record View",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Comments",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Activities",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Book Labour",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Book Vendor Hours",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Parts",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Checklist",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Tools Usage",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Additional Costs",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Closing",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Documents",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      }
+    ],
+    "fields": [
+      {
+        "name": "summarysearch",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": "Search within My Work Monitor"
+      },
+      {
+        "name": "organization",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workordernum",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "description",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "equipment",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "equipmentdesc",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar12",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "location",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "locationdesc",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar10",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar15",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workordertype",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "department",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "costcode",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CODE_EVNT_IPM-0045PF",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CODE_EVNT_EST-0045230",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar07",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar13",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar11",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar14",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "alias",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar16",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workorderstatus",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "safety",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "warranty",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchkbox01",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar02",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "createdby",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "datecreated",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045NAME",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045TEL",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045LOC",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "servicecustomerrequest",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_NUM_EVNT_WO-0045MAXRC",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "frompoint",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "frompointuom_display",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "topoint",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "topointuom_display",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_RENT_EVNT_EST-0045010",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_DATI_EVNT_EST-0045020",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      }
+    ]
+  },
+  "par": {
+    "file": "wso_par_parts_WSJOBS.html",
+    "html_bytes": 902351,
+    "button_count": 66,
+    "field_count": 154,
+    "buttons": [
+      {
+        "text": "",
+        "tooltip": "Save Record (Ctrl+S)",
+        "uft_ids": [
+          "uft-id-saverec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "New Record (F6)",
+        "uft_ids": [
+          "uft-id-newrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-deleterec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-previousrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Next Record (Ctrl+Down)",
+        "uft_ids": [
+          "uft-id-nextrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-copyrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Reset Screen (Ctrl+R)",
+        "uft_ids": [
+          "uft-id-resetrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Copy Link",
+        "uft_ids": [
+          "uft-id-copylink"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Print Record (Alt+P)",
+        "uft_ids": [
+          "uft-id-printrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Print Preview",
+        "uft_ids": [
+          "uft-id-printpreviewrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Help (Alt+H)",
+        "uft_ids": [
+          "uft-id-help"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Create/Upload Document",
+        "uft_ids": [
+          "uft-id-uploaddocument"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "EPAK (Alt+K)",
+        "uft_ids": [
+          "uft-id-epak"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Screen Designer (Alt+E)",
+        "uft_ids": [
+          "uft-id-enterdesigner"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Next Screen (Ctrl+Right)",
+        "uft_ids": [
+          "uft-id-goforward"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Expand Left (Alt+Left)",
+        "uft_ids": [
+          "uft-id-collapseleft"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Split View (Ctrl+Home)",
+        "uft_ids": [
+          "uft-id-split"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Expand Right (Alt+Right)",
+        "uft_ids": [
+          "uft-id-collapseright"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Tabs",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tablist"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Record View",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Comments",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Activities",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Book Labour",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Book Vendor Hours",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Parts",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Checklist",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Tools Usage",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Additional Costs",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Closing",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Documents",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      }
+    ],
+    "fields": [
+      {
+        "name": "summarysearch",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": "Search within My Work Monitor"
+      },
+      {
+        "name": "organization",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workordernum",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "description",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "equipment",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "equipmentdesc",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar12",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "location",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "locationdesc",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar10",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar15",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workordertype",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "department",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "costcode",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CODE_EVNT_IPM-0045PF",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CODE_EVNT_EST-0045230",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar07",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar13",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar11",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar14",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "alias",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar16",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workorderstatus",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "safety",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "warranty",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchkbox01",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar02",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "createdby",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "datecreated",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045NAME",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045TEL",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045LOC",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "servicecustomerrequest",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_NUM_EVNT_WO-0045MAXRC",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "frompoint",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "frompointuom_display",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "topoint",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "topointuom_display",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_RENT_EVNT_EST-0045010",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_DATI_EVNT_EST-0045020",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      }
+    ]
+  },
+  "ack": {
+    "file": "wso_ack_checklist_WSJOBS.html",
+    "html_bytes": 830108,
+    "button_count": 59,
+    "field_count": 133,
+    "buttons": [
+      {
+        "text": "",
+        "tooltip": "Save Record (Ctrl+S)",
+        "uft_ids": [
+          "uft-id-saverec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "New Record (F6)",
+        "uft_ids": [
+          "uft-id-newrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-deleterec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-previousrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Next Record (Ctrl+Down)",
+        "uft_ids": [
+          "uft-id-nextrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-copyrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-resetrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Copy Link",
+        "uft_ids": [
+          "uft-id-copylink"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Print Record (Alt+P)",
+        "uft_ids": [
+          "uft-id-printrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Print Preview",
+        "uft_ids": [
+          "uft-id-printpreviewrec"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Help (Alt+H)",
+        "uft_ids": [
+          "uft-id-help"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Create/Upload Document",
+        "uft_ids": [
+          "uft-id-uploaddocument"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "EPAK (Alt+K)",
+        "uft_ids": [
+          "uft-id-epak"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Screen Designer (Alt+E)",
+        "uft_ids": [
+          "uft-id-enterdesigner"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Next Screen (Ctrl+Right)",
+        "uft_ids": [
+          "uft-id-goforward"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Expand Left (Alt+Left)",
+        "uft_ids": [
+          "uft-id-collapseleft"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Split View (Ctrl+Home)",
+        "uft_ids": [
+          "uft-id-split"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "",
+        "tooltip": "Expand Right (Alt+Right)",
+        "uft_ids": [
+          "uft-id-collapseright"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Tabs",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tablist"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Record View",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Comments",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Activities",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Book Labour",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Book Vendor Hours",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Parts",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Checklist",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Tools Usage",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Additional Costs",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Closing",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      },
+      {
+        "text": "Documents",
+        "tooltip": "",
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "a"
+      }
+    ],
+    "fields": [
+      {
+        "name": "summarysearch",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": "Search within My Work Monitor"
+      },
+      {
+        "name": "organization",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workordernum",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "description",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "equipment",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "equipmentdesc",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar12",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "location",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "locationdesc",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar10",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar15",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workordertype",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "department",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "costcode",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CODE_EVNT_IPM-0045PF",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CODE_EVNT_EST-0045230",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar07",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar13",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar11",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar14",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "alias",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar16",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "workorderstatus",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "safety",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "warranty",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchkbox01",
+        "type": "checkbox",
+        "readonly": false,
+        "disabled": true,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "udfchar02",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "createdby",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "datecreated",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045NAME",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045TEL",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_CHAR_EVNT_WO-0045LOC",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "servicecustomerrequest",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_NUM_EVNT_WO-0045MAXRC",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "frompoint",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "frompointuom_display",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "topoint",
+        "type": "text",
+        "readonly": false,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "topointuom_display",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_RENT_EVNT_EST-0045010",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cust_1_DATI_EVNT_EST-0045020",
+        "type": "text",
+        "readonly": true,
+        "disabled": false,
+        "label": "",
+        "placeholder": ""
+      }
+    ]
+  }
+}

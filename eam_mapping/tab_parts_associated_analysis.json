@@ -1,0 +1,1848 @@
+{
+  "tab_label": "Parts Associated",
+  "html_file": "alltabs_tab_parts_associated_OSOBJA.html",
+  "html_bytes": 948343,
+  "buttons": [
+    {
+      "text": "",
+      "tooltip": "Save Record (Ctrl+S)",
+      "uft_ids": [
+        "uft-id-saverec"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "New Record (F6)",
+      "uft_ids": [
+        "uft-id-newrec"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-deleterec"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-previousrec"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Next Record (Ctrl+Down)",
+      "uft_ids": [
+        "uft-id-nextrec"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-copyrec"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Reset Screen (Ctrl+R)",
+      "uft_ids": [
+        "uft-id-resetrec"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Copy Link",
+      "uft_ids": [
+        "uft-id-copylink"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Print Record (Alt+P)",
+      "uft_ids": [
+        "uft-id-printrec"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Print Preview",
+      "uft_ids": [
+        "uft-id-printpreviewrec"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Help (Alt+H)",
+      "uft_ids": [
+        "uft-id-help"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Create/Upload Document",
+      "uft_ids": [
+        "uft-id-uploaddocument"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "EPAK (Alt+K)",
+      "uft_ids": [
+        "uft-id-epak"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Screen Designer (Alt+E)",
+      "uft_ids": [
+        "uft-id-enterdesigner"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Next Screen (Ctrl+Right)",
+      "uft_ids": [
+        "uft-id-goforward"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Expand Left (Alt+Left)",
+      "uft_ids": [
+        "uft-id-collapseleft"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Split View (Ctrl+Home)",
+      "uft_ids": [
+        "uft-id-split"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Expand Right (Alt+Right)",
+      "uft_ids": [
+        "uft-id-collapseright"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "Tabs",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-tablist"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "Record View",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-tab"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "Comments",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-tab"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "Events",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-tab"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "IPM Schedules",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-tab"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "Parts Associated",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-tab"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "Costs",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-tab"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "Warranties",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-tab"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "Material Usage",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-tab"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "Structure",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-tab"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "Documents",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-tab"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "Experience",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-tab"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "Elec.Safe.Results",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-tab"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "More",
+      "tooltip": null,
+      "uft_ids": [],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Perform Map Search",
+      "uft_ids": [],
+      "tag": "div"
+    },
+    {
+      "text": "Edit",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-edit"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Contains",
+      "uft_ids": [
+        "uft-id-btnfilteroperator"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "Run",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-run"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Contains",
+      "uft_ids": [],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Contains",
+      "uft_ids": [],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Contains",
+      "uft_ids": [],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Equals",
+      "uft_ids": [],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Contains",
+      "uft_ids": [],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Either Selected or Not Selected",
+      "uft_ids": [],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Contains",
+      "uft_ids": [],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Show Total Record Count",
+      "uft_ids": [],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Run Filter",
+      "uft_ids": [
+        "uft-id-runfilter"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Clear Filter",
+      "uft_ids": [
+        "uft-id-clearfilter"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Save Grid To Excel",
+      "uft_ids": [
+        "uft-id-gridexportexcel"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Save Grid Layout",
+      "uft_ids": [
+        "uft-id-savegridlayout"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Submit",
+      "uft_ids": [
+        "uft-id-saverec"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Add Part",
+      "uft_ids": [
+        "uft-id-newrec"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Remove Part",
+      "uft_ids": [
+        "uft-id-deleterec"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Clear",
+      "uft_ids": [
+        "uft-id-clearrec"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "Actions",
+      "tooltip": null,
+      "uft_ids": [],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-togglecollapse"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "Checklists",
+      "tooltip": null,
+      "uft_ids": [],
+      "tag": "a"
+    },
+    {
+      "text": "Service Codes",
+      "tooltip": null,
+      "uft_ids": [],
+      "tag": "a"
+    },
+    {
+      "text": "",
+      "tooltip": "Create/Upload Document",
+      "uft_ids": [],
+      "tag": "div"
+    },
+    {
+      "text": "OK",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-ok"
+      ],
+      "tag": "a"
+    },
+    {
+      "text": "More",
+      "tooltip": null,
+      "uft_ids": [
+        "uft-id-more"
+      ],
+      "tag": "a"
+    }
+  ],
+  "fields": [
+    {
+      "name": "summarysearch",
+      "type": "text",
+      "label": "",
+      "placeholder": "Search within *All Active Assets (My Org)",
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "organization",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "equipmentno",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "equipmentdesc",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "assetstatus",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "operationalstatus",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EQ-0045UM",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfchar12",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "ownershiptype",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "primaryuse",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfchar01",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "category",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "class",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "department",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "purchasingassetid",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "oemsitesystemid",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "alias",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "serialnumber",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfchar06",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "model",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "costcode",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_RENT_OBJ_AM-0045CAT1",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_RENT_OBJ_AM-0045ECT1",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "safety",
+      "type": "checkbox",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_NUM_OBJ_EQ-0045REPYR",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "syslevel",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "asslevel",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "complevel",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "commissiondate",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "equipmentvalue",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "purchaseorder",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfnum01",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfnum02",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "manufacturer",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfchar03",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfchar02",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_DATE_OBJ_AM-0045EOL",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_DATE_OBJ_AM-0045EOS",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_RENT_OBJ_AM-0045IPM",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_AM-0045GTIN",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_AM-0045UNSPS",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_AM-0045SDECL",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "biomedicalassetid",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "umdnscode",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "vendor",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfchar20",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfchar21",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfchar11",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_RENT_OBJ_AM-0045RSK1",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_RENT_OBJ_AM-0045IMP1",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_NUM_OBJ_AM-0045REPV",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_RENT_OBJ_AM-0045FLE1",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfchar09",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfchar10",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "availabilitystatus",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CODE_OBJ_EC_DEX",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CODE_OBJ_EC_NW",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "softwareversion",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CODE_OBJ_EC_MAN",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CODE_OBJ_EC_PD",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_OS",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_MACL",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_MACL2",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_MACW",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CODE_OBJ_EC_WWW",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CODE_OBJ_EC_REMA",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_REMAM",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CODE_OBJ_EC_IPAM",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_IPL",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_IPL2",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_IPW",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_NWSPD",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "hardwareversion",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_CPU",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_RAM",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_AC",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "hipaaconfidentiality",
+      "type": "checkbox",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_BIOS",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_HDD",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_SUBNM",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_GATEW",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_VLAN",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_PORT",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_AE",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_INT",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_DICOM",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_AV",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_PATCH",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EC_SEC",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfchar19",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_AS-0045MANUF",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_AS-0045SUPP",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_AS-0045AGENT",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_AS-0045RC",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_AS-0045DESCR",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfchar18",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "parentasset",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "costrollupparentasset",
+      "type": "checkbox",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "location",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfchar05",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "phonenumber",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfchar35",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfchar36",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfchkbox02",
+      "type": "checkbox",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfchar13",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "yearbuilt",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "servicelife",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "purchasedate",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfnum03",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfchar22",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfchar23",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfdate02",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "transferdate",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "disposaltype",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "soldscrapdate",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "withdrawaldate",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EQ-0045DISP",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "udfdate04",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EQ-0045CONT",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_RENT_OBJ_EQ-0045BATMA",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_CHAR_OBJ_EQ-0045BATTY",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_NUM_OBJ_EQ-0045BATEN",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_DATE_OBJ_EQ-0045BATRE",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "dataspylist",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "filterfields",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "selfiltervaluectrl",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "ff_papartcode",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "ff_description",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "ff_partorg",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "ff_quantity",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "ff_partuom",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "ff_fromcategory",
+      "type": "hidden",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "ff_partlocation",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "showfilter",
+      "type": "checkbox",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "papartcode",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "description",
+      "type": "textarea",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    {
+      "name": "partorg",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "primarymanufacturer",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "quantity",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "partuom",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "conditioncode",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "fromcategory",
+      "type": "checkbox",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": true,
+      "tag": "input"
+    },
+    {
+      "name": "primarymanufactpart",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "partlocation",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "syslevel",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "asslevel",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "complevel",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "emrsdescription",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "comments",
+      "type": "textarea",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "textarea"
+    }
+  ],
+  "tab_codes": [
+    "cmt",
+    "cst",
+    "doc",
+    "evt",
+    "hdr",
+    "matl",
+    "pas",
+    "ppm",
+    "stc",
+    "ut1",
+    "wty",
+    "xer"
+  ],
+  "grid_count": 3,
+  "ipm_related_fields": [
+    {
+      "name": "equipmentno",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "equipmentdesc",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "equipmentvalue",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    {
+      "name": "cust_1_RENT_OBJ_AM-0045IPM",
+      "type": "text",
+      "label": "",
+      "placeholder": null,
+      "readonly": true,
+      "disabled": false,
+      "tag": "input"
+    }
+  ],
+  "timestamp": "2026-12-06T07:42:47Z"
+}

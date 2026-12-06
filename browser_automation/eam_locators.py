@@ -233,6 +233,18 @@ ASSET_RECORD_LOCATORS = {
         "xer": ("Elec.Safe.Results", "grid"),
     },
 
+    # --- IPM Schedules (ppm) tab grid ------------------------------------
+    # The IPM Schedules tab renders its own grid once activated.  Rows carry
+    # the IPM code in the first column ("IPM").  Edit/Add PM/Submit live on
+    # the grid toolbar (uft-id-edit / uft-id-newrec / uft-id-savere).
+    "ipm_tab": "[class*='uft-id-tab-ppm']",
+    "ipm_grid": "div[id^='readonlygrid-']",
+    "ipm_add_button": "a.uft-id-newrec",
+    "ipm_delete_button": "a.uft-id-delete",
+    "ipm_clear_button": "a.uft-id-clearr",
+    # IPM record-view fields (verified live on the OSOBJA Record View tab).
+    "ipm_last_wo_field": "input[name='dateoflastwo']",
+
     # --- Generic table selectors (each tab renders its own) -----------
     "grid": "div.x-grid",
     "grid_panel": "div[id^='readonlygrid-'], div[id^='treepanel-']",
@@ -369,6 +381,43 @@ ASSET_RECORD_LOCATORS = {
     # Shared filter controls present on every grid tab.
     "common_filter_fields": ["dataspylist", "filterfields",
                              "selfiltervaluectrl", "showfilter"],
+
+    # --- IPM Schedules (ppm tab) edit controls --------------------------
+    # Verified live against TST (2026-12-06).  Clicking the IPM Schedules tab
+    # (uft-id-tab-ppm) renders a grid of IPM schedule rows.  Each row has an
+    # inline Edit button; clicking it opens editable fields for that row.
+    "ipm_edit_button": "a.uft-id-edit",
+    "ipm_save_button": "a.uft-id-saverec",
+    "ipm_add_button": "a.uft-id-newrec",
+    "ipm_delete_button": "a.uft-id-deleterec",
+    "ipm_run_filter_button": "a.uft-id-runfilter",
+    "ipm_clear_filter_button": "a.uft-id-clearfilter",
+    "ipm_export_button": "a.uft-id-gridexportexcel",
+    # IPM schedule edit form fields (writable, inside the ppm tab grid):
+    "ipm_code_field": "input[name='pmschedule']",
+    "ipm_date_field": "input[name='duedate']",
+    "ipm_period_field": "input[name='period']",
+    "ipm_period_uom_field": "input[name='perioduom']",
+    # IPM grid filter row fields (writable):
+    "ipm_filter_code_field": "input[name='ff_pmschedule']",
+    "ipm_filter_date_field": "input[name='ff_duedate']",
+    "ipm_filter_period_field": "input[name='ff_period']",
+    "ipm_filter_period_uom_field": "input[name='ff_perioduom_display']",
+    "ipm_filter_pm_type_field": "input[name='ff_pmtype_display']",
+    # Row / cell selectors for the IPM grid (each tab owns its own grid).
+    "ipm_grid_row": "div[id^='readonlygrid-'] tr.x-grid-row",
+    "ipm_grid_cell": "td.x-grid-cell",
+    # Tab code for IPM Schedules within an asset record.
+    "ipm_tab_code": "ppm",
+
+    # --- Equipment / Asset tabs -----------------------------------------
+    # There is NO separate Equipment or Asset tab inside an asset record.
+    # All asset header fields (equipment number, description, serial, model,
+    # manufacturer, location, dates, etc.) live on the Record View tab
+    # (uft-id-tab-hdr).  The Record View tab also carries the IPM code field
+    # cust_1_RENT_OBJ_AM-0045IPM (readonly).
+    "record_view_tab_code": "hdr",
+    "ipm_code_record_view_field": "input[name='cust_1_RENT_OBJ_AM-0045IPM']",
 }
 
 # ============================================================

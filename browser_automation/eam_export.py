@@ -200,6 +200,40 @@ EAM_OUTPUT_HEADERS = {
 }
 
 
+# ---------------------------------------------------------------------------
+# IPM change processing (IPM_CHANGE_SPEC.md)
+# ---------------------------------------------------------------------------
+IPM_INPUT_SHEET = "IPM Changes"
+IPM_OUTPUT_SHEET = "IPM Results"
+
+# Header aliases for the IPM Changes input sheet.  Header names are matched
+# case-insensitively after trimming (IPM_CHANGE_SPEC.md section 1).
+IPM_HEADER_ALIASES = {
+    "asset_number": {"asset number", "asset_number", "asset", "asset no", "asset #"},
+    "current_ipm": {"current ipm", "current_ipm", "current ipm code", "old ipm"},
+    "new_ipm_code": {"new ipm code", "new_ipm_code", "new ipm", "ipm code", "target ipm"},
+    "new_ipm_date": {"new ipm date", "new_ipm_date", "ipm date", "effective date"},
+    "notes": {"notes", "note", "comments"},
+}
+
+# Reverse lookup: any accepted alias (case-insensitive) -> canonical key.
+# Built once so read_ipm_input does not scan the alias sets per column.
+IPM_HEADER_LOOKUP = {
+    alias.lower(): canonical
+    for canonical, aliases in IPM_HEADER_ALIASES.items()
+    for alias in aliases
+}
+
+# Output sheet columns (IPM Results sheet).
+IPM_RESULT_COLUMNS = [
+    "Asset Number", "Current IPM", "New IPM Code", "New IPM Date",
+    "Status", "Error Message", "Notes",
+]
+
+# grid_columns.ppm column indexes: 0 == "IPM", 9 == "Due Date".
+IPM_CODE_COL = 0
+
+
 def normalize_header(text: Any) -> str:
     """Normalize an EAM column header for lookup.
 
@@ -307,6 +341,42 @@ def read_eam_xlsx(path: str, header_map: Optional[Dict[str, str]] = None,
         # A work order row is identified by its WO number; an asset row by its
         # asset id.  Keep the row if either is present.
         if rec.get('wo') or rec.get('asset_id'):
+            records.append(rec)
+    return records
+
+
+def read_ipm_input(path: str) -> List[Dict[str, str]]:
+    """Read the 'IPM Changes' input sheet into a list of dicts.
+
+    Header names are matched case-insensitively after trimming, per the
+    IPM change spreadsheet contract (IPM_CHANGE_SPEC.md section 1).
+    Rows without an asset number are skipped.
+    """
+    wb = openpyxl.load_workbook(path, data_only=True)
+    ws = wb[IPM_INPUT_SHEET] if IPM_INPUT_SHEET in wb.sheetnames else wb.active
+    rows = list(ws.iter_rows(values_only=True))
+    if not rows:
+        return []
+    col_map = []
+    for h in rows[0]:
+        text = normalize_header(h)
+        col_map.append(IPM_HEADER_LOOKUP.get(text.lower()) if text else None)
+    if not any(col_map):
+        raise RuntimeError(
+            "Input spreadsheet has no recognizable header row "
+            "(expected: Asset Number, Current IPM, New IPM Code, New IPM Date)."
+        )
+    records = []
+    for row in rows[1:]:
+        if row is None or all(v is None or str(v).strip() == '' for v in row):
+            continue
+        rec = {}
+        for idx, key in enumerate(col_map):
+            if not key:
+                continue
+            value = row[idx] if idx < len(row) else None
+            rec[key] = '' if value is None else str(value).strip()
+        if rec.get('asset_number'):
             records.append(rec)
     return records
 
@@ -943,6 +1013,162 @@ class EAMExporter:
         print(f"Exported {len(records)} assets")
         return records
 
+    async def change_ipm_schedules(self, input_path: str, output_path: str,
+                                   username: Optional[str] = None,
+                                   password: Optional[str] = None
+                                   ) -> Dict[str, Any]:
+        """Process IPM schedule changes from an input spreadsheet.
+
+        For every row of the ``IPM Changes`` sheet: (re)use the signed-in EAM
+        session, open the asset record, switch to the IPM Schedules tab
+        (tab code ``ppm``), edit the grid row matching ``Current IPM``, set the
+        new IPM code and date, and save.  Per-asset OK/FAILED results are
+        written to the ``IPM Results`` sheet of ``output_path``.
+
+        When attached to Chromium over CDP the browser is only disconnected on
+        exit (never closed), so the signed-in EAM session persists.
+        """
+        self.username = username
+        self.password = password
+
+        if not await self.ensure_signed_in(username, password):
+            raise RuntimeError(
+                "No EAM session and no credentials available - "
+                "sign in to EAM first (--username/--password or the "
+                "EAM_USERNAME/EAM_PASSWORD env vars)."
+            )
+
+        rows = read_ipm_input(input_path)
+        total = len(rows)
+        print(f"IPM change: {total} asset(s) to process "
+              f"(environment={self.environment}, tenant={self.tenant})")
+
+        results: List[Dict[str, str]] = []
+        done = 0
+        failed = 0
+
+        edit_sel = ASSET_RECORD_LOCATORS["ipm_edit_button"]
+        save_sel = ASSET_RECORD_LOCATORS["ipm_save_button"]
+        cancel_sel = ASSET_RECORD_LOCATORS["ipm_cancel_button"]
+        code_sel = ASSET_RECORD_LOCATORS["ipm_code_field"]
+        date_sel = ASSET_RECORD_LOCATORS["ipm_date_field"]
+        row_sel = ASSET_RECORD_LOCATORS["ipm_grid_row"]
+        cell_sel = ASSET_RECORD_LOCATORS["ipm_grid_cell"]
+
+        for idx, row in enumerate(rows, 1):
+            asset = row.get("asset_number", "")
+            current_ipm = row.get("current_ipm", "")
+            new_ipm_code = row.get("new_ipm_code", "")
+            new_ipm_date = row.get("new_ipm_date", "")
+            notes = row.get("notes", "")
+            result = {
+                "Asset Number": asset,
+                "Current IPM": current_ipm,
+                "New IPM Code": new_ipm_code,
+                "New IPM Date": new_ipm_date,
+                "Status": "FAILED",
+                "Error Message": "",
+                "Notes": notes,
+            }
+
+            try:
+                print(f"  [{idx}/{total}] {asset}: IPM {current_ipm} -> "
+                      f"{new_ipm_code} ({new_ipm_date})")
+
+                # Assets list frame -> open this asset's record view.
+                list_frame = await self.navigate_to_assets()
+                record_frame = await self.open_asset_record(asset, list_frame)
+
+                # IPM Schedules tab (code "ppm").
+                await self.open_asset_record_tab(record_frame, "ppm")
+                await self.wait_for_mask_clear()
+
+                # Wait for the IPM grid to render.
+                grid = record_frame.locator(ASSET_RECORD_LOCATORS["grid"])
+                try:
+                    await grid.first.wait_for(state="visible", timeout=15000)
+                except Exception:
+                    print(f"    WARNING: IPM grid did not become visible for {asset}")
+
+                # Find the row whose IPM column matches Current IPM.
+                rows_loc = record_frame.locator(row_sel)
+                target_row = None
+                n = await rows_loc.count()
+                for i in range(n):
+                    cells = rows_loc.nth(i).locator(cell_sel)
+                    if await cells.count() == 0:
+                        continue
+                    code_text = (await cells.nth(IPM_CODE_COL).inner_text()).strip()
+                    if code_text and code_text == current_ipm:
+                        target_row = rows_loc.nth(i)
+                        break
+                if target_row is None:
+                    raise RuntimeError(
+                        f"no IPM schedule row matches Current IPM {current_ipm!r}"
+                    )
+
+                # Select the row, then click its edit button: row-scoped first,
+                # then a global edit button that applies to the selected row.
+                await target_row.locator(cell_sel).first.click(timeout=20000)
+                await self.wait_for_mask_clear()
+
+                edit = target_row.locator(edit_sel)
+                if await edit.count() == 0:
+                    edit = record_frame.locator(edit_sel)
+                if await edit.count() == 0:
+                    raise RuntimeError("no IPM edit button found")
+                await edit.first.click(timeout=20000)
+                await self.wait_for_mask_clear()
+
+                # Set the new IPM code and date.
+                code_field = record_frame.locator(code_sel)
+                if await code_field.count() == 0:
+                    raise RuntimeError("no IPM code field found")
+                await code_field.first.fill(new_ipm_code)
+
+                date_field = record_frame.locator(date_sel)
+                if await date_field.count() == 0:
+                    raise RuntimeError("no IPM date field found")
+                await date_field.first.fill(new_ipm_date)
+
+                # Save.
+                save = record_frame.locator(save_sel)
+                if await save.count() == 0:
+                    raise RuntimeError("no IPM save button found")
+                await save.first.click(timeout=20000)
+                await self.wait_for_mask_clear()
+
+                result["Status"] = "OK"
+                done += 1
+                print(f"    OK - {asset} updated")
+
+            except Exception as exc:
+                failed += 1
+                result["Error Message"] = f"{type(exc).__name__}: {exc}"
+                print(f"    FAILED - {asset}: {result['Error Message'][:200]}")
+                # Try to cancel any open edit so the next asset starts clean.
+                try:
+                    cancel = record_frame.locator(cancel_sel)
+                    if await cancel.count() > 0:
+                        await cancel.first.click()
+                except Exception:
+                    pass
+
+            results.append(result)
+
+        write_ipm_results(results, output_path)
+
+        summary = {
+            "total": total,
+            "done": done,
+            "failed": failed,
+            "output": str(output_path),
+            "results": results,
+        }
+        print(f"IPM change complete: {done} OK, {failed} FAILED of {total} "
+              f"-> {output_path}")
+        return summary
+
 
 def _collect_fields(records: List[Dict], base_fields: List[str]) -> List[str]:
     """Return the base fields plus any extra fields present in the records.
@@ -1015,6 +1241,77 @@ def write_xlsx(work_orders: List[Dict], assets: List[Dict], output_path: str):
     
     wb.save(output_path)
     print(f"\nXLSX saved to: {output_path}")
+
+
+def write_ipm_results(results: List[Dict[str, str]], output_path: str) -> str:
+    """Write per-asset IPM change results to the 'IPM Results' sheet."""
+    out_path = Path(output_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = IPM_OUTPUT_SHEET
+
+    for c, header in enumerate(IPM_RESULT_COLUMNS, 1):
+        cell = ws.cell(row=1, column=c, value=header)
+        cell.font = Font(bold=True, color="FFFFFF")
+        cell.fill = PatternFill(start_color="4472C4", end_color="4472C4",
+                                fill_type="solid")
+        cell.alignment = Alignment(horizontal="center", wrap_text=True)
+
+    for r, rec in enumerate(results, 2):
+        for c, col in enumerate(IPM_RESULT_COLUMNS, 1):
+            ws.cell(row=r, column=c, value=rec.get(col, ""))
+        # Colour the Status cell so OK/FAILED is visible at a glance.
+        status_cell = ws.cell(row=r, column=5)
+        if rec.get("Status") == "OK":
+            status_cell.fill = PatternFill(start_color="C6EFCE", end_color="C6EFCE",
+                                           fill_type="solid")
+            status_cell.font = Font(color="006100", bold=True)
+        else:
+            status_cell.fill = PatternFill(start_color="FFC7CE", end_color="FFC7CE",
+                                           fill_type="solid")
+            status_cell.font = Font(color="9C0006", bold=True)
+
+    for col in ws.columns:
+        max_length = 0
+        column = col[0].column_letter
+        for cell in col:
+            try:
+                if len(str(cell.value)) > max_length:
+                    max_length = len(str(cell.value))
+            except Exception:
+                pass
+        ws.column_dimensions[column].width = min(max_length + 2, 60)
+
+    wb.save(str(out_path))
+    print(f"XLSX saved to: {out_path}")
+    return str(out_path)
+
+
+async def process_ipm_changes(input_path: str, output_path: str,
+                              cdp_endpoint: Optional[str] = None,
+                              environment: str = DEFAULT_ENVIRONMENT,
+                              tenant: Optional[str] = None,
+                              username: Optional[str] = None,
+                              password: Optional[str] = None
+                              ) -> Dict[str, Any]:
+    """Create an EAMExporter and run :meth:`EAMExporter.change_ipm_schedules`.
+
+    Connects to the shared Chromium over CDP when ``cdp_endpoint`` is given
+    (the browser keeps running on exit - only the connection is dropped);
+    otherwise a browser is launched for this run and closed when done.
+    Credentials fall back to the EAM_USERNAME / EAM_PASSWORD env vars.
+    """
+    username = username or os.environ.get("EAM_USERNAME")
+    password = password or os.environ.get("EAM_PASSWORD")
+
+    env_cfg = get_environment_config(environment=environment, tenant=tenant)
+    async with EAMExporter(
+        env_cfg["base_url"], headless=False,
+        cdp_endpoint=cdp_endpoint, environment=environment, tenant=tenant,
+    ) as exporter:
+        return await exporter.change_ipm_schedules(input_path, output_path,
+                                                   username, password)
 
 
 async def main():

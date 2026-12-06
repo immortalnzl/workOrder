@@ -17,22 +17,25 @@ import json
 import sys
 import os
 import time
+import uuid
 from pathlib import Path
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs, unquote
 import urllib.parse
 import threading
 import subprocess
+import openpyxl
+from openpyxl.styles import Font, PatternFill
 
 # Add parent directory to path
 BASE_DIR = Path(__file__).parent.resolve()
 sys.path.insert(0, str(BASE_DIR))
 
 try:
-    from eam_export import EAMExporter
+    from eam_export import EAMExporter, process_ipm_changes
     from eam_locators import EAM_ENVIRONMENTS, DEFAULT_ENVIRONMENT, get_environment_config
 except ImportError:
-    print("Could not import EAMExporter. Make sure eam_export.py is in the same directory.")
+    print("Could not import EAMExporter/process_ipm_changes. Make sure eam_export.py is in the same directory.")
     sys.exit(1)
 
 # RecorderEngine is the live-recording / playback engine (built in parallel in
@@ -54,11 +57,6 @@ try:
     from recorder import RecorderEngine
 except ImportError:  # pragma: no cover - recorder.py arrives in parallel
     RecorderEngine = None
-
-if RecorderEngine is not None:
-    RECORDER_ENGINE = RecorderEngine(storage_dir=RECORDING_DIR)
-else:
-    RECORDER_ENGINE = None
 
 # One shared engine manages all live recording sessions and persisted
 # recordings.  It may be None if recorder.py is absent, in which case the
@@ -94,6 +92,17 @@ EXPORT_DIR.mkdir(parents=True, exist_ok=True)
 RECORDING_DIR = EXPORT_DIR / 'recordings'
 RECORDING_DIR.mkdir(parents=True, exist_ok=True)
 
+# IPM change input/result spreadsheets live under EXPORT_DIR/ipm_changes.
+IPM_CHANGE_DIR = EXPORT_DIR / 'ipm_changes'
+IPM_CHANGE_DIR.mkdir(parents=True, exist_ok=True)
+
+# One shared engine manages all live recording sessions and persisted
+# recordings.  It may be None if recorder.py is absent, in which case the
+# recording endpoints return 503.
+if RecorderEngine is not None:
+    RECORDER_ENGINE = RecorderEngine(storage_dir=RECORDING_DIR)
+else:
+    RECORDER_ENGINE = None
 
 # Tracks the state of the most recent export so the browser can poll for
 # completion and then download the finished file automatically.
@@ -104,6 +113,8 @@ EXPORT_STATE = {
     'error': None,
     'startedAt': None,
     'finishedAt': None,
+    'done': 0,
+    'total': 0,
     'workOrderCount': 0,
     'assetCount': 0,
     'environment': DEFAULT_ENVIRONMENT,
@@ -115,6 +126,55 @@ STATE_LOCK = threading.Lock()
 def set_export_state(**kwargs):
     with STATE_LOCK:
         EXPORT_STATE.update(kwargs)
+
+
+# Tracks the state of the most recent IPM change job, kept separate from
+# EXPORT_STATE so exports and IPM changes can be tracked independently.
+# status: idle | running | done | failed
+IPM_JOB_STATE = {
+    'status': 'idle',
+    'output': None,        # absolute path of the finished result file
+    'fileName': None,      # basename to save as in the browser
+    'input': None,         # absolute path of the written input file
+    'job_id': None,        # id of the current/most recent job
+    'error': None,
+    'startedAt': None,
+    'finishedAt': None,
+    'done': 0,
+    'total': 0,
+    'environment': None,
+    'tenant': None,
+}
+IPM_STATE_LOCK = threading.Lock()
+
+
+def set_ipm_state(**kwargs):
+    with IPM_STATE_LOCK:
+        IPM_JOB_STATE.update(kwargs)
+
+
+def _write_ipm_input(path: Path, rows: list) -> None:
+    """Write the IPM change rows to an 'IPM Changes' input sheet.
+
+    Headers (IPM_CHANGE_SPEC.md section 1):
+    Asset Number, Current IPM, New IPM Code, New IPM Date, Notes
+    """
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "IPM Changes"
+    headers = ["Asset Number", "Current IPM", "New IPM Code", "New IPM Date", "Notes"]
+    for col, header in enumerate(headers, 1):
+        cell = ws.cell(row=1, column=col, value=header)
+        cell.font = Font(bold=True, color="FFFFFF")
+        cell.fill = PatternFill(
+            start_color="4472C4", end_color="4472C4", fill_type="solid")
+    for row_idx, row in enumerate(rows, 2):
+        ws.cell(row=row_idx, column=1, value=row.get('Asset Number', ''))
+        ws.cell(row=row_idx, column=2, value=row.get('Current IPM', ''))
+        ws.cell(row=row_idx, column=3, value=row.get('New IPM Code', ''))
+        ws.cell(row=row_idx, column=4, value=row.get('New IPM Date', ''))
+        ws.cell(row=row_idx, column=5, value=row.get('Notes', ''))
+    wb.save(str(path))
 
 
 # ---------------------------------------------------------------------------
@@ -559,6 +619,15 @@ class EAMExportHandler(BaseHTTPRequestHandler):
         route = parsed.path
 
         if route == '/status':
+            # Return the IPM change job state while a job is running or has
+            # finished (running/done/failed), otherwise the export state.  This
+            # keeps one polling URL for both features; the IPM state carries
+            # done/total for the monitor's progress bar.
+            with IPM_STATE_LOCK:
+                ipm_state = dict(IPM_JOB_STATE)
+            if ipm_state.get('status') in ('running', 'done', 'failed'):
+                self._send_json(200, ipm_state)
+                return
             with STATE_LOCK:
                 state = dict(EXPORT_STATE)
             self._send_json(200, state)
@@ -604,8 +673,17 @@ class EAMExportHandler(BaseHTTPRequestHandler):
                 file_name = EXPORT_STATE.get('fileName')
                 status = EXPORT_STATE.get('status')
             if status != 'done' or not output:
-                self._send_json(409, {'error': 'No completed export available yet'})
-                return
+                # Fall back to a finished IPM change job's result file so the
+                # same /download URL serves both features.
+                with IPM_STATE_LOCK:
+                    ipm_status = IPM_JOB_STATE.get('status')
+                    ipm_output = IPM_JOB_STATE.get('output')
+                    ipm_file_name = IPM_JOB_STATE.get('fileName')
+                if ipm_status == 'done' and ipm_output:
+                    output, file_name, status = ipm_output, ipm_file_name, ipm_status
+                else:
+                    self._send_json(409, {'error': 'No completed export available yet'})
+                    return
             path = Path(output)
             if not path.exists():
                 self._send_json(404, {'error': f'Export file missing: {output}'})
@@ -650,6 +728,51 @@ class EAMExportHandler(BaseHTTPRequestHandler):
                 params = json.loads(body)
             except json.JSONDecodeError:
                 self.send_error(400, 'Invalid JSON')
+                return
+
+            action = (params.get('action') or '').strip()
+            if action == 'ipm_change':
+                # IPM change batch: rows come inline in the request body.
+                # No new endpoint - this reuses the existing /export handler.
+                rows = params.get('rows') or []
+                if not isinstance(rows, list):
+                    self._send_json(400, {'error': 'rows must be a list of dicts'})
+                    return
+
+                job_id = str(uuid.uuid4())
+                environment = (params.get('environment') or '').strip() or DEFAULT_ENVIRONMENT
+                tenant = (params.get('tenant') or '').strip() or None
+                file_name = (params.get('fileName') or
+                             f'ipm_change_{job_id}_result.xlsx').strip()
+                cdp_endpoint = (params.get('cdpEndpoint') or '').strip() or DEFAULT_CDP_ENDPOINT
+                username = (params.get('username') or '').strip() or os.environ.get('EAM_USERNAME')
+                password = (params.get('password') or '').strip() or os.environ.get('EAM_PASSWORD')
+
+                # Persist the input rows as an XLSX so the background thread
+                # can read them back (jobs are keyed by job_id, so concurrent
+                # jobs never overwrite each other's files).
+                input_path = IPM_CHANGE_DIR / f'{job_id}_input.xlsx'
+                output_path = IPM_CHANGE_DIR / f'{job_id}_result.xlsx'
+                _write_ipm_input(input_path, rows)
+
+                set_ipm_state(status='running', job_id=job_id, fileName=file_name,
+                              input=str(input_path), output=None, error=None,
+                              startedAt=time.time(), done=0, total=len(rows),
+                              environment=environment, tenant=tenant)
+                thread = threading.Thread(
+                    target=self.run_ipm_change,
+                    args=(job_id, str(input_path), str(output_path), cdp_endpoint,
+                          environment, tenant, username, password),
+                    daemon=True)
+                thread.start()
+                self.send_response(202)
+                self.send_header('Content-Type', 'application/json')
+                self.send_header('Access-Control-Allow-Origin', '*')
+                self.end_headers()
+                self.wfile.write(json.dumps({
+                    'status': 'started',
+                    'job_id': job_id,
+                }).encode())
                 return
 
             # Run export in background thread
@@ -847,7 +970,7 @@ class EAMExportHandler(BaseHTTPRequestHandler):
         password = params.get('password')
 
         # An empty CDP endpoint from the browser means "use the server default".
-        if cdp_endpoint is not None and not str(cdp_endpoint).strip():
+        if not cdp_endpoint:
             cdp_endpoint = DEFAULT_CDP_ENDPOINT
         # Fall back to the server's credentials when the browser did not send
         # any (the browser deliberately never sends secrets).
@@ -939,6 +1062,65 @@ class EAMExportHandler(BaseHTTPRequestHandler):
             )
             print(f"Export ready for download: {output_path}", flush=True)
 
+    def run_ipm_change(self, job_id, input_path, output_path, cdp_endpoint,
+                       environment, tenant, username, password):
+        """Run an IPM change batch in a separate thread with its own event loop."""
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+        try:
+            loop.run_until_complete(self.async_ipm_change(
+                job_id, input_path, output_path, cdp_endpoint,
+                environment, tenant, username, password))
+        except Exception as e:
+            print(f"IPM change FAILED: {type(e).__name__}: {e}", flush=True)
+            import traceback
+            traceback.print_exc()
+            set_ipm_state(status='failed', error=f'{type(e).__name__}: {e}',
+                          finishedAt=time.time(), job_id=job_id)
+        finally:
+            loop.close()
+
+    async def async_ipm_change(self, job_id, input_path, output_path, cdp_endpoint,
+                               environment, tenant, username, password):
+        """Process a batch of IPM changes over CDP and write a result XLSX.
+
+        Delegates to process_ipm_changes (imported from eam_export.py), which
+        drives the browser automation: open each asset record, switch to the
+        IPM Schedules tab, edit the matching grid row, save.  Results are
+        written to output_path by process_ipm_changes itself.
+        """
+        print(f"Starting IPM change job {job_id}: environment={environment} "
+              f"tenant={tenant} input={input_path}")
+        try:
+            result = await process_ipm_changes(
+                input_path, output_path,
+                cdp_endpoint=cdp_endpoint,
+                environment=environment,
+                tenant=tenant,
+                username=username,
+                password=password,
+            )
+        except Exception as e:
+            set_ipm_state(status='failed', error=f'{type(e).__name__}: {e}',
+                          finishedAt=time.time(), job_id=job_id)
+            print(f"IPM change job {job_id} FAILED: {e}", flush=True)
+            return
+
+        total = int(result.get('total', 0) or 0)
+        done = int(result.get('done', 0) or 0)
+        set_ipm_state(
+            status='done',
+            output=str(output_path),
+            fileName=Path(output_path).name,
+            job_id=job_id,
+            done=done,
+            total=total,
+            environment=environment,
+            tenant=tenant,
+            finishedAt=time.time(),
+        )
+        print(f"IPM change job {job_id} complete: {done}/{total} -> {output_path}", flush=True)
+
     def do_DELETE(self):
         route = urlparse(self.path).path
         recording_id = _recording_id_from_route(route)
@@ -1007,7 +1189,15 @@ def run_server(port=8765, host='0.0.0.0'):
     server.daemon_threads = True
     print(f"EAM Export Server running on http://{host}:{port}")
     print(f"Default CDP endpoint: {DEFAULT_CDP_ENDPOINT}")
-    print("POST to /export with JSON body to trigger export")
+    print("Routes added/changed for IPM changes:")
+    print("  POST /export  - now accepts action='ipm_change': writes the input XLSX")
+    print("                  under EXPORT_DIR/ipm_changes/<job_id>_input.xlsx and runs")
+    print("                  process_ipm_changes in a background thread; returns")
+    print("                  {'status': 'started', 'job_id': job_id}")
+    print("  GET  /status  - returns IPM_JOB_STATE while a job is running/done/failed,")
+    print("                  otherwise EXPORT_STATE (both now carry done/total)")
+    print("  GET  /download - serves the finished export XLSX, falling back to the")
+    print("                  finished IPM change result file")
     print("POST to /disconnect to end the EAM session")
     print("Example:")
     print('  curl -X POST http://localhost:8765/export \\')

@@ -1,0 +1,80 @@
+{
+  "timestamp": "2026-12-06T07:43:26Z",
+  "cdp_endpoint": "http://localhost:9222",
+  "steps": [
+    "Waiting for top bar tabs...",
+    "Found 6 tabs",
+    "Clicking Assets tab...",
+    "Waiting for OSOBJA frame...",
+    "OSOBJA frame found",
+    "Clicking Expand Left...",
+    "Expand Left count: 1",
+    "Clicking Elec.Safe.Results tab (uft-id-tab-xer)...",
+    "XER tab count: 1"
+  ],
+  "frames": [
+    {
+      "label": "assets_screen",
+      "sfn": "top_level",
+      "html_file": "alltabs2_tab_assets_screen_top_level.html",
+      "html_bytes": 430768,
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/COMMON"
+    },
+    {
+      "label": "assets_screen",
+      "sfn": "OSOBJA",
+      "html_file": "alltabs2_tab_assets_screen_OSOBJA.html",
+      "html_bytes": 1354851,
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSOBJA&USER_FUNCTION_NAME=OSOBJA&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=OSOBJA&uitheme=theme-default&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "label": "assets_screen",
+      "sfn": "WSJOBS",
+      "html_file": "alltabs2_tab_assets_screen_WSJOBS.html",
+      "html_bytes": 728115,
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSJOBS&USER_FUNCTION_NAME=WSJOBS&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSJOBS&uitheme=theme-default&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "label": "asset_record_opened",
+      "sfn": "top_level",
+      "html_file": "alltabs2_tab_asset_record_opened_top_level.html",
+      "html_bytes": 430737,
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/COMMON"
+    },
+    {
+      "label": "asset_record_opened",
+      "sfn": "OSOBJA",
+      "html_file": "alltabs2_tab_asset_record_opened_OSOBJA.html",
+      "html_bytes": 1355107,
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSOBJA&USER_FUNCTION_NAME=OSOBJA&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=OSOBJA&uitheme=theme-default&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "label": "asset_record_opened",
+      "sfn": "WSJOBS",
+      "html_file": "alltabs2_tab_asset_record_opened_WSJOBS.html",
+      "html_bytes": 728115,
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSJOBS&USER_FUNCTION_NAME=WSJOBS&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSJOBS&uitheme=theme-default&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "label": "tab_xer",
+      "sfn": "top_level",
+      "html_file": "alltabs2_tab_tab_xer_top_level.html",
+      "html_bytes": 430737,
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/COMMON"
+    },
+    {
+      "label": "tab_xer",
+      "sfn": "OSOBJA",
+      "html_file": "alltabs2_tab_tab_xer_OSOBJA.html",
+      "html_bytes": 1354915,
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSOBJA&USER_FUNCTION_NAME=OSOBJA&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=OSOBJA&uitheme=theme-default&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "label": "tab_xer",
+      "sfn": "WSJOBS",
+      "html_file": "alltabs2_tab_tab_xer_WSJOBS.html",
+      "html_bytes": 728115,
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSJOBS&USER_FUNCTION_NAME=WSJOBS&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSJOBS&uitheme=theme-default&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST"
+    }
+  ]
+}

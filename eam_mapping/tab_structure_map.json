@@ -1,0 +1,598 @@
+{
+  "environment": "PRD",
+  "tenant": "QVMKX1703101517_PRD",
+  "screens_with_tabs": [
+    {
+      "screen_sfn": "OSOBJA",
+      "html_file": "screens/OSOBJA_2_frame.html",
+      "default_active_tab": "hdr",
+      "tab_count": 12,
+      "tabs": [
+        {
+          "label": "Record View",
+          "code": "hdr",
+          "uft_id_class": "uft-id-tab-hdr",
+          "active": true,
+          "content_kind": "form",
+          "grid_count": 0
+        },
+        {
+          "label": "Comments",
+          "code": "cmt",
+          "uft_id_class": "uft-id-tab-cmt",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Events",
+          "code": "evt",
+          "uft_id_class": "uft-id-tab-evt",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "IPM Schedules",
+          "code": "ppm",
+          "uft_id_class": "uft-id-tab-ppm",
+          "active": false,
+          "content_kind": "grid",
+          "grid_count": 1
+        },
+        {
+          "label": "Parts Associated",
+          "code": "pas",
+          "uft_id_class": "uft-id-tab-pas",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Costs",
+          "code": "cst",
+          "uft_id_class": "uft-id-tab-cst",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Warranties",
+          "code": "wty",
+          "uft_id_class": "uft-id-tab-wty",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Material Usage",
+          "code": "matl",
+          "uft_id_class": "uft-id-tab-matl",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Structure",
+          "code": "stc",
+          "uft_id_class": "uft-id-tab-stc",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Documents",
+          "code": "doc",
+          "uft_id_class": "uft-id-tab-doc",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Experience",
+          "code": "ut1",
+          "uft_id_class": "uft-id-tab-ut1",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Elec.Safe.Results",
+          "code": "xer",
+          "uft_id_class": "uft-id-tab-xer",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        }
+      ]
+    },
+    {
+      "screen_sfn": "PSPORD",
+      "html_file": "screens/PSPORD_3_frame.html",
+      "default_active_tab": "hdr",
+      "tab_count": 7,
+      "tabs": [
+        {
+          "label": "Record View",
+          "code": "hdr",
+          "uft_id_class": "uft-id-tab-hdr",
+          "active": true,
+          "content_kind": "form",
+          "grid_count": 0
+        },
+        {
+          "label": "Comments",
+          "code": "cmt",
+          "uft_id_class": "uft-id-tab-cmt",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Parts",
+          "code": "par",
+          "uft_id_class": "uft-id-tab-par",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Services",
+          "code": "act",
+          "uft_id_class": "uft-id-tab-act",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Documents",
+          "code": "doc",
+          "uft_id_class": "uft-id-tab-doc",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Transactions",
+          "code": "trl",
+          "uft_id_class": "uft-id-tab-trl",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Tracking",
+          "code": "otr",
+          "uft_id_class": "uft-id-tab-otr",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        }
+      ]
+    },
+    {
+      "screen_sfn": "SSPART",
+      "html_file": "screens/SSPART_1_frame.html",
+      "default_active_tab": "hdr",
+      "tab_count": 14,
+      "tabs": [
+        {
+          "label": "Record View",
+          "code": "hdr",
+          "uft_id_class": "uft-id-tab-hdr",
+          "active": true,
+          "content_kind": "form",
+          "grid_count": 0
+        },
+        {
+          "label": "Comments",
+          "code": "cmt",
+          "uft_id_class": "uft-id-tab-cmt",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Stock",
+          "code": "bis",
+          "uft_id_class": "uft-id-tab-bis",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Usage",
+          "code": "usg",
+          "uft_id_class": "uft-id-tab-usg",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Manufacturers",
+          "code": "mfp",
+          "uft_id_class": "uft-id-tab-mfp",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Suppliers",
+          "code": "cat",
+          "uft_id_class": "uft-id-tab-cat",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Where Used",
+          "code": "epa",
+          "uft_id_class": "uft-id-tab-epa",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Transactions",
+          "code": "trl",
+          "uft_id_class": "uft-id-tab-trl",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Overview",
+          "code": "ovw",
+          "uft_id_class": "uft-id-tab-ovw",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Requisitions",
+          "code": "rql",
+          "uft_id_class": "uft-id-tab-rql",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Purchase Orders",
+          "code": "ord",
+          "uft_id_class": "uft-id-tab-ord",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Prices",
+          "code": "ppr",
+          "uft_id_class": "uft-id-tab-ppr",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Stores",
+          "code": "sto",
+          "uft_id_class": "uft-id-tab-sto",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Documents",
+          "code": "doc",
+          "uft_id_class": "uft-id-tab-doc",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        }
+      ]
+    },
+    {
+      "screen_sfn": "SSRECV",
+      "html_file": "screens/SSRECV_0_frame.html",
+      "default_active_tab": "hdr",
+      "tab_count": 4,
+      "tabs": [
+        {
+          "label": "Record View",
+          "code": "hdr",
+          "uft_id_class": "uft-id-tab-hdr",
+          "active": true,
+          "content_kind": "form",
+          "grid_count": 0
+        },
+        {
+          "label": "Comments",
+          "code": "cmt",
+          "uft_id_class": "uft-id-tab-cmt",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Active Lines",
+          "code": "dkl",
+          "uft_id_class": "uft-id-tab-dkl",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Processed Lines",
+          "code": "pln",
+          "uft_id_class": "uft-id-tab-pln",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        }
+      ]
+    },
+    {
+      "screen_sfn": "WSJOBS",
+      "html_file": "screens/WSJOBS_4_frame.html",
+      "default_active_tab": "hdr",
+      "tab_count": 13,
+      "tabs": [
+        {
+          "label": "Record View",
+          "code": "hdr",
+          "uft_id_class": "uft-id-tab-hdr",
+          "active": true,
+          "content_kind": "form",
+          "grid_count": 0
+        },
+        {
+          "label": "Comments",
+          "code": "cmt",
+          "uft_id_class": "uft-id-tab-cmt",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Activities",
+          "code": "act",
+          "uft_id_class": "uft-id-tab-act",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Book Labour",
+          "code": "boo",
+          "uft_id_class": "uft-id-tab-boo",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Book Vendor Hours",
+          "code": "vbh",
+          "uft_id_class": "uft-id-tab-vbh",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Parts",
+          "code": "par",
+          "uft_id_class": "uft-id-tab-par",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Checklist",
+          "code": "ack",
+          "uft_id_class": "uft-id-tab-ack",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Tools Usage",
+          "code": "tou",
+          "uft_id_class": "uft-id-tab-tou",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Additional Costs",
+          "code": "aco",
+          "uft_id_class": "uft-id-tab-aco",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Closing",
+          "code": "clo",
+          "uft_id_class": "uft-id-tab-clo",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Documents",
+          "code": "doc",
+          "uft_id_class": "uft-id-tab-doc",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Cost Summary",
+          "code": "cst",
+          "uft_id_class": "uft-id-tab-cst",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        },
+        {
+          "label": "Elec.Safe.Results",
+          "code": "xer",
+          "uft_id_class": "uft-id-tab-xer",
+          "active": false,
+          "content_kind": "empty",
+          "grid_count": 0
+        }
+      ]
+    }
+  ],
+  "tab_kinds_by_code": {
+    "hdr": {
+      "label": "Record View",
+      "kind": "form"
+    },
+    "cmt": {
+      "label": "Comments",
+      "kind": "empty"
+    },
+    "evt": {
+      "label": "Events",
+      "kind": "empty"
+    },
+    "ppm": {
+      "label": "IPM Schedules",
+      "kind": "grid"
+    },
+    "pas": {
+      "label": "Parts Associated",
+      "kind": "empty"
+    },
+    "cst": {
+      "label": "Costs",
+      "kind": "empty"
+    },
+    "wty": {
+      "label": "Warranties",
+      "kind": "empty"
+    },
+    "matl": {
+      "label": "Material Usage",
+      "kind": "empty"
+    },
+    "stc": {
+      "label": "Structure",
+      "kind": "empty"
+    },
+    "doc": {
+      "label": "Documents",
+      "kind": "empty"
+    },
+    "ut1": {
+      "label": "Experience",
+      "kind": "empty"
+    },
+    "xer": {
+      "label": "Elec.Safe.Results",
+      "kind": "empty"
+    },
+    "par": {
+      "label": "Parts",
+      "kind": "empty"
+    },
+    "act": {
+      "label": "Services",
+      "kind": "empty"
+    },
+    "trl": {
+      "label": "Transactions",
+      "kind": "empty"
+    },
+    "otr": {
+      "label": "Tracking",
+      "kind": "empty"
+    },
+    "bis": {
+      "label": "Stock",
+      "kind": "empty"
+    },
+    "usg": {
+      "label": "Usage",
+      "kind": "empty"
+    },
+    "mfp": {
+      "label": "Manufacturers",
+      "kind": "empty"
+    },
+    "cat": {
+      "label": "Suppliers",
+      "kind": "empty"
+    },
+    "epa": {
+      "label": "Where Used",
+      "kind": "empty"
+    },
+    "ovw": {
+      "label": "Overview",
+      "kind": "empty"
+    },
+    "rql": {
+      "label": "Requisitions",
+      "kind": "empty"
+    },
+    "ord": {
+      "label": "Purchase Orders",
+      "kind": "empty"
+    },
+    "ppr": {
+      "label": "Prices",
+      "kind": "empty"
+    },
+    "sto": {
+      "label": "Stores",
+      "kind": "empty"
+    },
+    "dkl": {
+      "label": "Active Lines",
+      "kind": "empty"
+    },
+    "pln": {
+      "label": "Processed Lines",
+      "kind": "empty"
+    },
+    "boo": {
+      "label": "Book Labour",
+      "kind": "empty"
+    },
+    "vbh": {
+      "label": "Book Vendor Hours",
+      "kind": "empty"
+    },
+    "ack": {
+      "label": "Checklist",
+      "kind": "empty"
+    },
+    "tou": {
+      "label": "Tools Usage",
+      "kind": "empty"
+    },
+    "aco": {
+      "label": "Additional Costs",
+      "kind": "empty"
+    },
+    "clo": {
+      "label": "Closing",
+      "kind": "empty"
+    }
+  },
+  "prd_ipm_tab": {
+    "screen_sfn": "OSOBJA",
+    "tab_code": "ppm",
+    "label": "IPM Schedules",
+    "ppm_tab_active_in_dump": true,
+    "grid_present": true,
+    "filter_fields_count": 19,
+    "filter_fields_static_count": 19,
+    "edit_button_present": true,
+    "save_button_present": true,
+    "source": "/home/kasm-user/Documents/workOrder/eam_mapping/screens/OSOBJA_ipm_frame.html",
+    "note": "filter_fields_count = 19 grid header filter fields confirmed in static HTML; Agent 1 live navigation confirmed 19 filter fields, grid present, edit=True, save=True."
+  },
+  "note": "Built from Agent 1's static iframe dumps (screens/*_frame.html) using scrapling Selector only. EAM reuses one tab iframe; screen identity = USER_FUNCTION_NAME in each frame's gAppData. Default active tab is hdr (Record View) on every screen. content_kind/grid_count confirmed only for the default-active tab (hdr) and for OSOBJA ppm (via OSOBJA_ipm_frame.html); other tabs are marked empty because their panel content is not rendered in the default view (no live browser). prd_ipm_tab filter_fields_count: static HTML count shown; Agent 1 live navigation confirmed 19 filter fields, grid present, edit=True, save=True."
+}

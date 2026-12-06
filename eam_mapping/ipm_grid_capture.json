@@ -1,0 +1,7229 @@
+{
+  "timestamp": "2026-12-06T07:01:19Z",
+  "cdp_endpoint": "http://localhost:9222",
+  "steps": [
+    "Waiting for top bar tabs...",
+    "Found 6 tabs",
+    "Clicking Assets tab...",
+    "Waiting for OSOBJA frame...",
+    "OSOBJA frame found",
+    "Clicking IPM Schedules tab (uft-id-tab-ppm)...",
+    "IPM Schedules tab count: 1"
+  ],
+  "frames": [
+    {
+      "label": "assets_screen",
+      "sfn": "top_level",
+      "html_file": "ipm_assets_screen_top_level.html",
+      "html_bytes": 430768,
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/COMMON"
+    },
+    {
+      "label": "assets_screen",
+      "sfn": "OSOBJA",
+      "html_file": "ipm_assets_screen_OSOBJA.html",
+      "html_bytes": 751042,
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSOBJA&USER_FUNCTION_NAME=OSOBJA&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=OSOBJA&uitheme=theme-default&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "label": "assets_screen",
+      "sfn": "WSJOBS",
+      "html_file": "ipm_assets_screen_WSJOBS.html",
+      "html_bytes": 728115,
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSJOBS&USER_FUNCTION_NAME=WSJOBS&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSJOBS&uitheme=theme-default&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "label": "ipm_schedules_tab",
+      "sfn": "top_level",
+      "html_file": "ipm_ipm_schedules_tab_top_level.html",
+      "html_bytes": 430733,
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/COMMON"
+    },
+    {
+      "label": "ipm_schedules_tab",
+      "sfn": "OSOBJA",
+      "html_file": "ipm_ipm_schedules_tab_OSOBJA.html",
+      "html_bytes": 927644,
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSOBJA&USER_FUNCTION_NAME=OSOBJA&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=OSOBJA&uitheme=theme-default&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "label": "ipm_schedules_tab",
+      "sfn": "WSJOBS",
+      "html_file": "ipm_ipm_schedules_tab_WSJOBS.html",
+      "html_bytes": 728115,
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSJOBS&USER_FUNCTION_NAME=WSJOBS&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSJOBS&uitheme=theme-default&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST&eamid=92505843-778b-409b-ad4a-18cadc370247&tenant=QVMKX1703101517_TST"
+    }
+  ],
+  "buttons_per_screen": {
+    "assets_screen": [
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-bulletins"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-session"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Work",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Materials",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Equipment",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Purchasing",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Operations",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Administration",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": "Personalize",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": "Save as Default",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": "Refresh",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": "Save as Default",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": "Refresh",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": "Personalize",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": "Save as Default",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": "Refresh",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Back",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-backbutton"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-btnshowchildkpis"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-btnshowchildkpis"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "START CENTRE",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Assets",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "PO Receipts",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Parts",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Purchase Orders",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Work Orders",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-ok"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-more"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Save Record (Ctrl+S)",
+        "uft_ids": [
+          "uft-id-saverec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "New Record (F6)",
+        "uft_ids": [
+          "uft-id-newrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Delete Record (Ctrl+D)",
+        "uft_ids": [
+          "uft-id-deleterec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-previousrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Next Record (Ctrl+Down)",
+        "uft_ids": [
+          "uft-id-nextrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Copy Record (Ctrl+F)",
+        "uft_ids": [
+          "uft-id-copyrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Reset Screen (Ctrl+R)",
+        "uft_ids": [
+          "uft-id-resetrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Copy Link",
+        "uft_ids": [
+          "uft-id-copylink"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Print Record (Alt+P)",
+        "uft_ids": [
+          "uft-id-printrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Print Preview",
+        "uft_ids": [
+          "uft-id-printpreviewrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Help (Alt+H)",
+        "uft_ids": [
+          "uft-id-help"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Create/Upload Document",
+        "uft_ids": [
+          "uft-id-uploaddocument"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "EPAK (Alt+K)",
+        "uft_ids": [
+          "uft-id-epak"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Screen Designer (Alt+E)",
+        "uft_ids": [
+          "uft-id-enterdesigner"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Next Screen (Ctrl+Right)",
+        "uft_ids": [
+          "uft-id-goforward"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Expand Left (Alt+Left)",
+        "uft_ids": [
+          "uft-id-collapseleft"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Split View (Ctrl+Home)",
+        "uft_ids": [
+          "uft-id-split"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Expand Right (Alt+Right)",
+        "uft_ids": [
+          "uft-id-collapseright"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Tabs",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tablist"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Record View",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Comments\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Events\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "IPM Schedules\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Parts Associated\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Costs\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Warranties\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Material Usage\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Structure\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Documents\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Experience\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Elec.Safe.Results\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "More",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Perform Map Search",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Create/Upload Document",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-ok"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-more"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Save Record (Ctrl+S)",
+        "uft_ids": [
+          "uft-id-saverec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "New Record (F6)",
+        "uft_ids": [
+          "uft-id-newrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Delete Record (Ctrl+D)",
+        "uft_ids": [
+          "uft-id-deleterec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-previousrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Next Record (Ctrl+Down)",
+        "uft_ids": [
+          "uft-id-nextrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Copy Record (Ctrl+F)",
+        "uft_ids": [
+          "uft-id-copyrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Reset Screen (Ctrl+R)",
+        "uft_ids": [
+          "uft-id-resetrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Copy Link",
+        "uft_ids": [
+          "uft-id-copylink"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Print Record (Alt+P)",
+        "uft_ids": [
+          "uft-id-printrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Print Preview",
+        "uft_ids": [
+          "uft-id-printpreviewrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Help (Alt+H)",
+        "uft_ids": [
+          "uft-id-help"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Create/Upload Document",
+        "uft_ids": [
+          "uft-id-uploaddocument"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "EPAK (Alt+K)",
+        "uft_ids": [
+          "uft-id-epak"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Screen Designer (Alt+E)",
+        "uft_ids": [
+          "uft-id-enterdesigner"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Next Screen (Ctrl+Right)",
+        "uft_ids": [
+          "uft-id-goforward"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Expand Left (Alt+Left)",
+        "uft_ids": [
+          "uft-id-collapseleft"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Split View (Ctrl+Home)",
+        "uft_ids": [
+          "uft-id-split"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Expand Right (Alt+Right)",
+        "uft_ids": [
+          "uft-id-collapseright"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Tabs",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tablist"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Record View",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Comments\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Activities\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Book Labour\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Book Vendor Hours\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Parts\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Checklist\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Tools Usage\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Additional Costs\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Closing\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Documents\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Cost Summary\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Elec.Safe.Results\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "More",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Create/Upload Document",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-ok"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-more"
+        ],
+        "tag": "A"
+      }
+    ],
+    "ipm_schedules_tab": [
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-bulletins"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-session"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Work",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Materials",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Equipment",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Purchasing",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Operations",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Administration",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": "Personalize",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": "Save as Default",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": "Refresh",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": "Save as Default",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": "Refresh",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": "Personalize",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": "Save as Default",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": "Refresh",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Back",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-backbutton"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-btnshowchildkpis"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-btnshowchildkpis"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "START CENTRE",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Assets",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "PO Receipts",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Parts",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Purchase Orders",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "Work Orders",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-ok"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "unknown",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-more"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Save Record (Ctrl+S)",
+        "uft_ids": [
+          "uft-id-saverec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "New Record (F6)",
+        "uft_ids": [
+          "uft-id-newrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-deleterec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-previousrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Next Record (Ctrl+Down)",
+        "uft_ids": [
+          "uft-id-nextrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-copyrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Reset Screen (Ctrl+R)",
+        "uft_ids": [
+          "uft-id-resetrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Copy Link",
+        "uft_ids": [
+          "uft-id-copylink"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Print Record (Alt+P)",
+        "uft_ids": [
+          "uft-id-printrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Print Preview",
+        "uft_ids": [
+          "uft-id-printpreviewrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Help (Alt+H)",
+        "uft_ids": [
+          "uft-id-help"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Create/Upload Document",
+        "uft_ids": [
+          "uft-id-uploaddocument"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "EPAK (Alt+K)",
+        "uft_ids": [
+          "uft-id-epak"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Screen Designer (Alt+E)",
+        "uft_ids": [
+          "uft-id-enterdesigner"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Next Screen (Ctrl+Right)",
+        "uft_ids": [
+          "uft-id-goforward"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Expand Left (Alt+Left)",
+        "uft_ids": [
+          "uft-id-collapseleft"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Split View (Ctrl+Home)",
+        "uft_ids": [
+          "uft-id-split"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Expand Right (Alt+Right)",
+        "uft_ids": [
+          "uft-id-collapseright"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Tabs",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tablist"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Record View",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Comments\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Events\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "IPM Schedules\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Parts Associated\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Costs\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Warranties\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Material Usage\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Structure\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Documents\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Experience\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Elec.Safe.Results\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "More",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Perform Map Search",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Edit",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-edit"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Contains",
+        "uft_ids": [
+          "uft-id-btnfilteroperator"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "Run",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-run"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Contains",
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Contains",
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Contains",
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Contains",
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Contains",
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Contains",
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Contains",
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Equals",
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Contains",
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Equals",
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Contains",
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Either Selected or Not Selected",
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Contains",
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Contains",
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Contains",
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Contains",
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Equals",
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Equals",
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Contains",
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Show Total Record Count",
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Run Filter",
+        "uft_ids": [
+          "uft-id-runfilter"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Clear Filter",
+        "uft_ids": [
+          "uft-id-clearfilter"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Save Grid To Excel",
+        "uft_ids": [
+          "uft-id-gridexportexcel"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Save Grid Layout",
+        "uft_ids": [
+          "uft-id-savegridlayout"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Submit",
+        "uft_ids": [
+          "uft-id-saverec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Add PM",
+        "uft_ids": [
+          "uft-id-newrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Delete PM",
+        "uft_ids": [
+          "uft-id-deleterec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Clear",
+        "uft_ids": [
+          "uft-id-clearrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-togglecollapse"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": "Create/Upload Document",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-ok"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-more"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Save Record (Ctrl+S)",
+        "uft_ids": [
+          "uft-id-saverec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "New Record (F6)",
+        "uft_ids": [
+          "uft-id-newrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Delete Record (Ctrl+D)",
+        "uft_ids": [
+          "uft-id-deleterec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-previousrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Next Record (Ctrl+Down)",
+        "uft_ids": [
+          "uft-id-nextrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Copy Record (Ctrl+F)",
+        "uft_ids": [
+          "uft-id-copyrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Reset Screen (Ctrl+R)",
+        "uft_ids": [
+          "uft-id-resetrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Copy Link",
+        "uft_ids": [
+          "uft-id-copylink"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Print Record (Alt+P)",
+        "uft_ids": [
+          "uft-id-printrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Print Preview",
+        "uft_ids": [
+          "uft-id-printpreviewrec"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Help (Alt+H)",
+        "uft_ids": [
+          "uft-id-help"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Create/Upload Document",
+        "uft_ids": [
+          "uft-id-uploaddocument"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "EPAK (Alt+K)",
+        "uft_ids": [
+          "uft-id-epak"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Screen Designer (Alt+E)",
+        "uft_ids": [
+          "uft-id-enterdesigner"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Next Screen (Ctrl+Right)",
+        "uft_ids": [
+          "uft-id-goforward"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Expand Left (Alt+Left)",
+        "uft_ids": [
+          "uft-id-collapseleft"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Split View (Ctrl+Home)",
+        "uft_ids": [
+          "uft-id-split"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Expand Right (Alt+Right)",
+        "uft_ids": [
+          "uft-id-collapseright"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Tabs",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tablist"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Record View",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Comments\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Activities\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Book Labour\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Book Vendor Hours\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Parts\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Checklist\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Tools Usage\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Additional Costs\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Closing\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Documents\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Cost Summary\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "Elec.Safe.Results\nremovable",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-tab"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "More",
+        "tooltip": null,
+        "uft_ids": [],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": "Create/Upload Document",
+        "uft_ids": [],
+        "tag": "DIV"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-ok"
+        ],
+        "tag": "A"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "text": "",
+        "tooltip": null,
+        "uft_ids": [
+          "uft-id-more"
+        ],
+        "tag": "A"
+      }
+    ]
+  },
+  "fields_per_screen": {
+    "assets_screen": [
+      {
+        "frame_sfn": "unknown",
+        "name": "esearch",
+        "type": "text",
+        "label": "",
+        "placeholder": "Enterprise Search",
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "unknown",
+        "name": "inboxtab",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "unknown",
+        "name": "organization",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "unknown",
+        "name": "charttype",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "unknown",
+        "name": "chartperiod",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "unknown",
+        "name": "chartgroupby",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "summarysearch",
+        "type": "text",
+        "label": "",
+        "placeholder": "Search within *All Active Assets (My Org)",
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "organization",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "equipmentno",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "equipmentdesc",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "assetstatus",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "operationalstatus",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EQ-0045UM",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar12",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ownershiptype",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "primaryuse",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar01",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "category",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "class",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "department",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "purchasingassetid",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "oemsitesystemid",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "alias",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "serialnumber",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar06",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "model",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "costcode",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_RENT_OBJ_AM-0045CAT1",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_RENT_OBJ_AM-0045ECT1",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "safety",
+        "type": "checkbox",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_NUM_OBJ_EQ-0045REPYR",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "syslevel",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "asslevel",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "complevel",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "commissiondate",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "equipmentvalue",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "purchaseorder",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfnum01",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfnum02",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "manufacturer",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar03",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar02",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_DATE_OBJ_AM-0045EOL",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_DATE_OBJ_AM-0045EOS",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_RENT_OBJ_AM-0045IPM",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_AM-0045GTIN",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_AM-0045UNSPS",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_AM-0045SDECL",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "biomedicalassetid",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "umdnscode",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "vendor",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar20",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar21",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar11",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_RENT_OBJ_AM-0045RSK1",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_RENT_OBJ_AM-0045IMP1",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_NUM_OBJ_AM-0045REPV",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_RENT_OBJ_AM-0045FLE1",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar09",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar10",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "availabilitystatus",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CODE_OBJ_EC_DEX",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CODE_OBJ_EC_NW",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "softwareversion",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CODE_OBJ_EC_MAN",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CODE_OBJ_EC_PD",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_OS",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_MACL",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_MACL2",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_MACW",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CODE_OBJ_EC_WWW",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CODE_OBJ_EC_REMA",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_REMAM",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CODE_OBJ_EC_IPAM",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_IPL",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_IPL2",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_IPW",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_NWSPD",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "hardwareversion",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_CPU",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_RAM",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_AC",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "hipaaconfidentiality",
+        "type": "checkbox",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_BIOS",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_HDD",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_SUBNM",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_GATEW",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_VLAN",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_PORT",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_AE",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_INT",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_DICOM",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_AV",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_PATCH",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_SEC",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar19",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_AS-0045MANUF",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_AS-0045SUPP",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_AS-0045AGENT",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_AS-0045RC",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_AS-0045DESCR",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar18",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "parentasset",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "costrollupparentasset",
+        "type": "checkbox",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "location",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar05",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "phonenumber",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar35",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar36",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchkbox02",
+        "type": "checkbox",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar13",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "yearbuilt",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "servicelife",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "purchasedate",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfnum03",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar22",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar23",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfdate02",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "transferdate",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "disposaltype",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "soldscrapdate",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "withdrawaldate",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EQ-0045DISP",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfdate04",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EQ-0045CONT",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_RENT_OBJ_EQ-0045BATMA",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EQ-0045BATTY",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_NUM_OBJ_EQ-0045BATEN",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_DATE_OBJ_EQ-0045BATRE",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "summarysearch",
+        "type": "text",
+        "label": "",
+        "placeholder": "Search within My Work Monitor",
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "organization",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "workordernum",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "description",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "equipment",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "equipmentdesc",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar12",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "location",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "locationdesc",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar10",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar15",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "workordertype",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "department",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "costcode",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CODE_EVNT_IPM-0045PF",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CODE_EVNT_EST-0045230",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar07",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar13",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar11",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar14",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "alias",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar16",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "workorderstatus",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "safety",
+        "type": "checkbox",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": true,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "warranty",
+        "type": "checkbox",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": true,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchkbox01",
+        "type": "checkbox",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": true,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar02",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "createdby",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "datecreated",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_WO-0045NAME",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_WO-0045TEL",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_WO-0045LOC",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "servicecustomerrequest",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_NUM_EVNT_WO-0045MAXRC",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "frompoint",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "frompointuom_display",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "topoint",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "topointuom_display",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_RENT_EVNT_EST-0045010",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_DATI_EVNT_EST-0045020",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_RENT_EVNT_EST-0045035",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CODE_EVNT_EST-0045040",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045050",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045120",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045100",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045110",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-00451101",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-00451102",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045130",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045140",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045150",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045160",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045170",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045180",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045200",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045210",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045220",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045340",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045500",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "woclass",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "task",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar01",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "problemcode",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfdate01",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "pmcode",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar31",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "parentwo",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar04",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar35",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "standardwo",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "duedate",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfdate02",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfnum01",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "categoryname",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "supplier",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "serviceproblemcode",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar03",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar08",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar09",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "servicecategory",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_WO-0045RC",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar19",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "servicecustomerrequestorg",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "servicerequeststatus",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar18",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "trade",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "matlcode",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "esthrs",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "remhrs",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "pplreq",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "syslevel",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "asslevel",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "complevel",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "salutation_display",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "firstname",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "middlename",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "lastname",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "vipstatus_display",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "phonenumber",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "emailaddress",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "guestprofileid",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "managerprofileid",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar32",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "reportedby",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "datereported",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "assignedto",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "schedstartdate",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "schedenddate",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "startdate",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "datecompleted",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "campaignstatusdesc",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfdate03",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      }
+    ],
+    "ipm_schedules_tab": [
+      {
+        "frame_sfn": "unknown",
+        "name": "esearch",
+        "type": "text",
+        "label": "",
+        "placeholder": "Enterprise Search",
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "unknown",
+        "name": "inboxtab",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "unknown",
+        "name": "organization",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "unknown",
+        "name": "charttype",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "unknown",
+        "name": "chartperiod",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "unknown",
+        "name": "chartgroupby",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "summarysearch",
+        "type": "text",
+        "label": "",
+        "placeholder": "Search within *All Active Assets (My Org)",
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "organization",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "equipmentno",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "equipmentdesc",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "assetstatus",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "operationalstatus",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EQ-0045UM",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar12",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ownershiptype",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "primaryuse",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar01",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "category",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "class",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "department",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "purchasingassetid",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "oemsitesystemid",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "alias",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "serialnumber",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar06",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "model",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "costcode",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_RENT_OBJ_AM-0045CAT1",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_RENT_OBJ_AM-0045ECT1",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "safety",
+        "type": "checkbox",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_NUM_OBJ_EQ-0045REPYR",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "syslevel",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "asslevel",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "complevel",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "commissiondate",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "equipmentvalue",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "purchaseorder",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfnum01",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfnum02",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "manufacturer",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar03",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar02",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_DATE_OBJ_AM-0045EOL",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_DATE_OBJ_AM-0045EOS",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_RENT_OBJ_AM-0045IPM",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_AM-0045GTIN",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_AM-0045UNSPS",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_AM-0045SDECL",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "biomedicalassetid",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "umdnscode",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "vendor",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar20",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar21",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar11",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_RENT_OBJ_AM-0045RSK1",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_RENT_OBJ_AM-0045IMP1",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_NUM_OBJ_AM-0045REPV",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_RENT_OBJ_AM-0045FLE1",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar09",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar10",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "availabilitystatus",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CODE_OBJ_EC_DEX",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CODE_OBJ_EC_NW",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "softwareversion",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CODE_OBJ_EC_MAN",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CODE_OBJ_EC_PD",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_OS",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_MACL",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_MACL2",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_MACW",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CODE_OBJ_EC_WWW",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CODE_OBJ_EC_REMA",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_REMAM",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CODE_OBJ_EC_IPAM",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_IPL",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_IPL2",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_IPW",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_NWSPD",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "hardwareversion",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_CPU",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_RAM",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_AC",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "hipaaconfidentiality",
+        "type": "checkbox",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_BIOS",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_HDD",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_SUBNM",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_GATEW",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_VLAN",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_PORT",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_AE",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_INT",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_DICOM",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_AV",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_PATCH",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EC_SEC",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar19",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_AS-0045MANUF",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_AS-0045SUPP",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_AS-0045AGENT",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_AS-0045RC",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_AS-0045DESCR",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar18",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "parentasset",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "costrollupparentasset",
+        "type": "checkbox",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "location",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar05",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "phonenumber",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar35",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar36",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchkbox02",
+        "type": "checkbox",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar13",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "yearbuilt",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "servicelife",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "purchasedate",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfnum03",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar22",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar23",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfdate02",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "transferdate",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "disposaltype",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "soldscrapdate",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "withdrawaldate",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EQ-0045DISP",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfdate04",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EQ-0045CONT",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_RENT_OBJ_EQ-0045BATMA",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_CHAR_OBJ_EQ-0045BATTY",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_NUM_OBJ_EQ-0045BATEN",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "cust_1_DATE_OBJ_EQ-0045BATRE",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "dataspylist",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "filterfields",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "selfiltervaluectrl",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ff_pmschedule",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ff_udfchar31",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ff_description",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ff_woorg",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ff_department",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ff_location",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ff_locationorg",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ff_period",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ff_perioduom_display",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ff_duedate",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ff_workorder",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ff_updated",
+        "type": "hidden",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ff_pmtype_display",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ff_class",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ff_costcode",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ff_assignedto",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ff_datedeactivated",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ff_dateoflastwo",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "ff_setid",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "showfilter",
+        "type": "checkbox",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "pmschedule",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "description",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "woorg",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "location",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "period",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "perioduom",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "duedate",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "workorder",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "dateoflastwo",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "pk",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "pmtype",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "class",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "costcode",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "assignedto",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "datedeactivated",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "department",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "udfchar31",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "OSOBJA",
+        "name": "copyudfstowo",
+        "type": "checkbox",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "summarysearch",
+        "type": "text",
+        "label": "",
+        "placeholder": "Search within My Work Monitor",
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "organization",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "workordernum",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "description",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "equipment",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "equipmentdesc",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar12",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "location",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "locationdesc",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar10",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar15",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "workordertype",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "department",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "costcode",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CODE_EVNT_IPM-0045PF",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CODE_EVNT_EST-0045230",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar07",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar13",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar11",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar14",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "alias",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar16",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "workorderstatus",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "safety",
+        "type": "checkbox",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": true,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "warranty",
+        "type": "checkbox",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": true,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchkbox01",
+        "type": "checkbox",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": true,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar02",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "createdby",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "datecreated",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_WO-0045NAME",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_WO-0045TEL",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_WO-0045LOC",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "servicecustomerrequest",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_NUM_EVNT_WO-0045MAXRC",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "frompoint",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "frompointuom_display",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "topoint",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "topointuom_display",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_RENT_EVNT_EST-0045010",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_DATI_EVNT_EST-0045020",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_RENT_EVNT_EST-0045035",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CODE_EVNT_EST-0045040",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045050",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045120",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045100",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045110",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-00451101",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-00451102",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045130",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045140",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045150",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045160",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045170",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045180",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045200",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045210",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045220",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045340",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_EST-0045500",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "woclass",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "task",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar01",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "problemcode",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfdate01",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "pmcode",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar31",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "parentwo",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar04",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar35",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "standardwo",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "duedate",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfdate02",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfnum01",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "categoryname",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "supplier",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "serviceproblemcode",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar03",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar08",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar09",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "servicecategory",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "cust_1_CHAR_EVNT_WO-0045RC",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar19",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "servicecustomerrequestorg",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "servicerequeststatus",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar18",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "trade",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "matlcode",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "esthrs",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "remhrs",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "pplreq",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "syslevel",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "asslevel",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "complevel",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": false,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "salutation_display",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "firstname",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "middlename",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "lastname",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "vipstatus_display",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "phonenumber",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "emailaddress",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "guestprofileid",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "managerprofileid",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfchar32",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "reportedby",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "datereported",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "assignedto",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "schedstartdate",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "schedenddate",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "startdate",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "datecompleted",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "campaignstatusdesc",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      },
+      {
+        "frame_sfn": "WSJOBS",
+        "name": "udfdate03",
+        "type": "text",
+        "label": "",
+        "placeholder": null,
+        "readonly": true,
+        "disabled": false,
+        "tag": "INPUT"
+      }
+    ]
+  }
+}
