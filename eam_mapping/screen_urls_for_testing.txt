@@ -1,0 +1,237 @@
+# EAM Direct Navigation URLs (77 screens)
+# Source: eam_mapping/eam_application_map.json
+# Tenant: QVMKX1703101517_TST | Host: https://se2.eam.hxgnsmartcloud.com
+# NOTE: Replace {EAMID} with a real session eamid from a signed-in browser.
+# These are browser navigation URLs (require CDP/auth session), not REST API endpoints.
+
+# Work | Work Orders (WSJOBS)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSJOBS&USER_FUNCTION_NAME=WSJOBS&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSJOBS&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Work | WO Quick Entry (WSVITE)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSVITE&USER_FUNCTION_NAME=WSVITE&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSVITE&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Work | Work Requests (WSWREQ)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSWREQ&USER_FUNCTION_NAME=WSWREQ&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSWREQ&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Work | Employees (WSEMPS)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSEMPS&USER_FUNCTION_NAME=WSEMPS&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSEMPS&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Work | Qualifications (WSQUAL)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSQUAL&USER_FUNCTION_NAME=WSQUAL&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSQUAL&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Work | Shifts (WSSHIF)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSSHIF&USER_FUNCTION_NAME=WSSHIF&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSSHIF&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Work | Supervisors (WSSUPR)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSSUPR&USER_FUNCTION_NAME=WSSUPR&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSSUPR&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Work | Tools (WSTOOL)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSTOOL&USER_FUNCTION_NAME=WSTOOL&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSTOOL&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Work | Trades (WSTRAD)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSTRAD&USER_FUNCTION_NAME=WSTRAD&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSTRAD&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Work | Archived Events (WSJOBA)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSJOBA&USER_FUNCTION_NAME=WSJOBA&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSJOBA&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Work | Material Lists (WSMATL)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSMATL&USER_FUNCTION_NAME=WSMATL&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSMATL&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Work | IPM Schedules (WSPPMS)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSPPMS&USER_FUNCTION_NAME=WSPPMS&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSPPMS&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Work | Standard WOs (WSSTWO)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSSTWO&USER_FUNCTION_NAME=WSSTWO&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSSTWO&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Work | Task Plans (WSTASK)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSTASK&USER_FUNCTION_NAME=WSTASK&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSTASK&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Work | WO Scheduling (WSSCHD)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSSCHD&USER_FUNCTION_NAME=WSSCHD&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSSCHD&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Work | Generate WOs (WSBWOG)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSBWOG&USER_FUNCTION_NAME=WSBWOG&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSBWOG&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Work | Release Individual PM WOs (WSRELJ)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSRELJ&USER_FUNCTION_NAME=WSRELJ&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSRELJ&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Equipment | Assets (OSOBJA)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSOBJA&USER_FUNCTION_NAME=OSOBJA&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=OSOBJA&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Equipment | Models (OSOBJC)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSOBJC&USER_FUNCTION_NAME=OSOBJC&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=OSOBJC&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Equipment | Closing Codes (OSCLCD)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSCLCD&USER_FUNCTION_NAME=OSCLCD&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=OSCLCD&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Equipment | RC Codes (BSCSTC)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSCSTC&USER_FUNCTION_NAME=BSCSTC&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSCSTC&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Equipment | Documents (BSDOCU)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSDOCU&USER_FUNCTION_NAME=BSDOCU&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSDOCU&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Equipment | Service Contacts (BSDEPT)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSDEPT&USER_FUNCTION_NAME=BSDEPT&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSDEPT&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Equipment | Locations (OSOBJL)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSOBJL&USER_FUNCTION_NAME=OSOBJL&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=OSOBJL&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Equipment | Warranties (OSWARR)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSWARR&USER_FUNCTION_NAME=OSWARR&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=OSWARR&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Manufacturers (SSMANU)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSMANU&USER_FUNCTION_NAME=SSMANU&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSMANU&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Reasons for Return (SSREJR)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSREJR&USER_FUNCTION_NAME=SSREJR&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSREJR&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Stores (SSSTOR)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSSTOR&USER_FUNCTION_NAME=SSSTOR&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSSTOR&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Suppliers (SSSUPP)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSSUPP&USER_FUNCTION_NAME=SSSUPP&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSSUPP&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Units of Measure (BSUOMS)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSUOMS&USER_FUNCTION_NAME=BSUOMS&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSUOMS&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Average Monthly Usage Analysis (COGREP)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=COGREP&USER_FUNCTION_NAME=COGREP&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=COGREP&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | CE Monthly Part Transaction Summary (COGREPC)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=COGREPC&USER_FUNCTION_NAME=COGREPC&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=COGREPC&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Manufacturer Part Numbers (SSMANP)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSMANP&USER_FUNCTION_NAME=SSMANP&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSMANP&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Supplier Part Numbers (SSSUPT)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSSUPT&USER_FUNCTION_NAME=SSSUPT&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSSUPT&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Part Reservations (SSPRES)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSPRES&USER_FUNCTION_NAME=SSPRES&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSPRES&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Part Number History (SSPHST)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSPHST&USER_FUNCTION_NAME=SSPHST&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSPHST&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Associated Parts Lookup (CE) (EWSUSR)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=EWSUSR&USER_FUNCTION_NAME=EWSUSR&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=EWSUSR&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Calculate EOQ (SSEOQA)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSEOQA&USER_FUNCTION_NAME=SSEOQA&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSEOQA&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Generate ABC Analysis (SSABCA)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSABCA&USER_FUNCTION_NAME=SSABCA&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSABCA&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Generate Requisitions (SSREQF)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSREQF&USER_FUNCTION_NAME=SSREQF&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSREQF&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Generate POs (SSASGN)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSASGN&USER_FUNCTION_NAME=SSASGN&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSASGN&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Non-PO Receipts (SSCOMP)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSCOMP&USER_FUNCTION_NAME=SSCOMP&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSCOMP&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Physical Inventory (SSPINV)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSPINV&USER_FUNCTION_NAME=SSPINV&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSPINV&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | PO Receipts (SSRECV)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSRECV&USER_FUNCTION_NAME=SSRECV&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSRECV&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Quick Store-to-Store Transfer (SSSTOS)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSSTOS&USER_FUNCTION_NAME=SSSTOS&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSSTOS&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Supplier Returns (SSRETN)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSRETN&USER_FUNCTION_NAME=SSRETN&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSRETN&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Parts (SSPART)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSPART&USER_FUNCTION_NAME=SSPART&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSPART&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Materials | Requisitions (SSREQU)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSREQU&USER_FUNCTION_NAME=SSREQU&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSREQU&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Purchasing | Delivery Addresses (BSDELA)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSDELA&USER_FUNCTION_NAME=BSDELA&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSDELA&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Purchasing | PO Terms (PSORDT)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=PSORDT&USER_FUNCTION_NAME=PSORDT&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=PSORDT&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Purchasing | Purchasing Clauses (PSCLAU)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=PSCLAU&USER_FUNCTION_NAME=PSCLAU&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=PSCLAU&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Purchasing | PO Status (COGQREPC)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=COGQREPC&USER_FUNCTION_NAME=COGQREPC&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=COGQREPC&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Purchasing | Clauses of Contract Class (PSCOTP)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=PSCOTP&USER_FUNCTION_NAME=PSCOTP&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=PSCOTP&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Purchasing | Purchasing Contracts (PSCONT)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=PSCONT&USER_FUNCTION_NAME=PSCONT&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=PSCONT&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Purchasing | Purchasing Contract Text (PSPROM)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=PSPROM&USER_FUNCTION_NAME=PSPROM&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=PSPROM&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Purchasing | Invoice Lines per Buyer (PSINVL)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=PSINVL&USER_FUNCTION_NAME=PSINVL&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=PSINVL&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Purchasing | Blanket Orders (PSBORD)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=PSBORD&USER_FUNCTION_NAME=PSBORD&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=PSBORD&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Purchasing | Purchase Orders (PSPORD)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=PSPORD&USER_FUNCTION_NAME=PSPORD&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=PSPORD&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Purchasing | PO Revision History (PSPORH)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=PSPORH&USER_FUNCTION_NAME=PSPORH&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=PSPORH&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Operations | Call Center Setup (CSCCSP)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=CSCCSP&USER_FUNCTION_NAME=CSCCSP&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=CSCCSP&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Operations | Contact Information (CSCINF)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=CSCINF&USER_FUNCTION_NAME=CSCINF&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=CSCINF&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Operations | Create Service Request (CSSRPT)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=CSSRPT&USER_FUNCTION_NAME=CSSRPT&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=CSSRPT&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Operations | Service Categories (CSPSCT)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=CSPSCT&USER_FUNCTION_NAME=CSPSCT&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=CSPSCT&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Operations | Service Codes (CSSVPB)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=CSSVPB&USER_FUNCTION_NAME=CSSVPB&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=CSSVPB&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Operations | Call Center (CSCCTR)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=CSCCTR&USER_FUNCTION_NAME=CSCCTR&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=CSCCTR&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Operations | Bulletin History (BSBHST)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSBHST&USER_FUNCTION_NAME=BSBHST&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSBHST&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Administration | Bulletin Setup (BSBUST)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSBUST&USER_FUNCTION_NAME=BSBUST&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSBUST&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Administration | Custom Fields (BSPROM)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSPROM&USER_FUNCTION_NAME=BSPROM&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSPROM&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Administration | Associate Custom Fields (BSCSTF)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSCSTF&USER_FUNCTION_NAME=BSCSTF&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSCSTF&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Administration | E-mail Viewer (BSMVIW)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSMVIW&USER_FUNCTION_NAME=BSMVIW&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSMVIW&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Administration | Organizations (BSORGS)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSORGS&USER_FUNCTION_NAME=BSORGS&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSORGS&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Administration | User Setup (BSUSER)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSUSER&USER_FUNCTION_NAME=BSUSER&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSUSER&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Administration | Inbox Setup (BSINBX)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSINBX&USER_FUNCTION_NAME=BSINBX&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSINBX&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Administration | KPI Setup (BSKPIC)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSKPIC&USER_FUNCTION_NAME=BSKPIC&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSKPIC&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Administration | Queries (BSQUER)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSQUER&USER_FUNCTION_NAME=BSQUER&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSQUER&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Administration | UMDNS Codes (BSUDSC)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSUDSC&USER_FUNCTION_NAME=BSUDSC&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSUDSC&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+
+# Vehicles | FY28 Vehicle Replacement Plan (EWSWEB)
+https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=EWSWEB&USER_FUNCTION_NAME=EWSWEB&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=EWSWEB&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST
+

@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-07T00:33:14Z",
+  "asset_tag": "TEST-AUTO-001",
+  "description": "Test Asset - Auto Created",
+  "organization": "CM",
+  "steps": [
+    "Clicking Assets tab...",
+    "Assets tab clicked",
+    "Waiting for OSOBJA frame...",
+    "OSOBJA frame found: https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSOBJA...",
+    "Clicking Add/New Record via JavaScript...",
+    "Add button clicked via JS",
+    "Waited for new record form",
+    "Filling fields via JavaScript...",
+    "Field fill result: {\"equipmentno\": \"TEST-AUTO-001\", \"organization\": \"CM\", \"class\": \"Clinical Equipment\", \"serialnumber\": \"SN-TEST-AUTO-001\", \"model\": \"Test Model\", \"manufacturer\": \"Test Manufacturer\", \"department\": \"CM\"}",
+    "Clicking Save via JavaScript...",
+    "Save result: {\"clicked\": true, \"qtip\": \"Save Record (Ctrl+S)\"}",
+    "Verifying asset creation...",
+    "WARNING: Asset tag 'TEST-AUTO-001' not found on page"
+  ],
+  "success": null,
+  "error": null,
+  "fields_filled": {
+    "equipmentno": "TEST-AUTO-001",
+    "organization": "CM",
+    "class": "Clinical Equipment",
+    "serialnumber": "SN-TEST-AUTO-001",
+    "model": "Test Model",
+    "manufacturer": "Test Manufacturer",
+    "department": "CM"
+  }
+}

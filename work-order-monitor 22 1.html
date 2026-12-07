@@ -586,6 +586,7 @@ table#plannerTable tr.unassigned-row td{color:var(--amber);}
       <button class="nav-item" data-view="awaitingparts">Awaiting Parts</button>
       <button class="nav-item" data-view="staffplanning">Staff &amp; Planning</button>
       <button class="nav-item" data-view="importdata">Import &amp; Data</button>
+      <button class="nav-item" data-view="eamscreen">EAM Screen Nav</button>
     </nav>
 
     <div class="sidebar-footer">Data lives in this browser's local storage only &mdash; nothing leaves this machine. Back up regularly with the JSON export.</div>
@@ -974,6 +975,38 @@ table#plannerTable tr.unassigned-row td{color:var(--amber);}
           </section>
 
           <div class="import-log" id="importLog"></div>
+        </section>
+      </div>
+
+      <!-- EAM Screen Navigator -->
+      <div data-view-panel="eamscreen" class="view-panel" style="display:none;">
+        <section class="panel">
+          <h2>EAM Direct Screen Navigator <span class="hint">open any mapped EAM screen directly by its SYSTEM_FUNCTION_NAME code</span></h2>
+
+          <!-- Connection controls -->
+          <div class="filters" style="margin-bottom:14px;flex-wrap:wrap;align-items:center;gap:10px;">
+            <label style="font-family:var(--mono);font-size:12px;color:var(--ink-dim);">EAM Session ID (eamid):</label>
+            <input type="text" id="eamScreenEamid" placeholder="e.g. 92505843-778b-409b-ad4a-18cadc370247" style="flex:1;min-width:260px;max-width:420px;">
+            <select id="eamScreenEnv" style="max-width:140px;">
+              <option value="TST">TST</option>
+              <option value="PRD">PRD</option>
+            </select>
+            <button class="btn primary" id="eamScreenCopyAllBtn">Copy All URLs</button>
+            <button class="btn" id="eamScreenOpenAllBtn">Open All in New Tabs</button>
+          </div>
+
+          <div class="import-log" id="eamScreenLog" style="margin-bottom:12px;max-height:none;"></div>
+
+          <!-- Screen grid -->
+          <div id="eamScreenGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;">
+            <!-- populated by JS -->
+          </div>
+
+          <!-- All URLs text area -->
+          <div style="margin-top:14px;">
+            <label style="font-family:var(--mono);font-size:11px;color:var(--ink-faint);display:block;margin-bottom:6px;">All Generated URLs</label>
+            <textarea id="eamScreenUrlBox" rows="8" style="width:100%;font-family:var(--mono);font-size:11px;background:var(--panel-2);border:1px solid var(--line);border-radius:7px;color:var(--ink);padding:10px 12px;resize:vertical;" readonly></textarea>
+          </div>
         </section>
       </div>
 
@@ -3176,7 +3209,7 @@ function computeVitals(){
 }
 
 // ---------- sidebar nav / views ----------
-const VIEWS = ['dashboard','workorders','monthtracker','bylocation','awaitingparts','staffplanning','importdata'];
+const VIEWS = ['dashboard','workorders','monthtracker','bylocation','awaitingparts','staffplanning','importdata','eamscreen'];
 const FILTER_VISIBLE_VIEWS = ['workorders','monthtracker','bylocation','awaitingparts','staffplanning'];
 
 function setView(view){
@@ -4086,6 +4119,253 @@ if (document.readyState === 'loading') {
 } else {
   initFeatures();
 }
+
+
+// ---------- EAM Screen Navigator ----------
+const EAM_SCREENS = [
+  { code: 'WSJOBS',  screen: 'Work Orders',                          module: 'Work',            path: 'Work > Work Orders' },
+  { code: 'WSVITE',  screen: 'WO Quick Entry',                      module: 'Work',            path: 'Work > WO Quick Entry' },
+  { code: 'WSWREQ',  screen: 'Work Requests',                       module: 'Work',            path: 'Work > Work Requests' },
+  { code: 'WSEMPS',  screen: 'Employees',                           module: 'Work',            path: 'Work > Setup > Employees' },
+  { code: 'WSQUAL',  screen: 'Qualifications',                      module: 'Work',            path: 'Work > Setup > Qualifications' },
+  { code: 'WSSHIF',  screen: 'Shifts',                              module: 'Work',            path: 'Work > Setup > Shifts' },
+  { code: 'WSSUPR',  screen: 'Supervisors',                         module: 'Work',            path: 'Work > Setup > Supervisors' },
+  { code: 'WSTOOL',  screen: 'Tools',                               module: 'Work',            path: 'Work > Setup > Tools' },
+  { code: 'WSTRAD',  screen: 'Trades',                              module: 'Work',            path: 'Work > Setup > Trades' },
+  { code: 'WSJOBA',  screen: 'Archived Events',                     module: 'Work',            path: 'Work > Setup > Archived Events', note: 'PRD-only' },
+  { code: 'WSMATL',  screen: 'Material Lists',                      module: 'Work',            path: 'Work > WO Planning > Material Lists' },
+  { code: 'WSPPMS',  screen: 'IPM Schedules',                       module: 'Work',            path: 'Work > WO Planning > IPM Schedules' },
+  { code: 'WSSTWO',  screen: 'Standard WOs',                        module: 'Work',            path: 'Work > WO Planning > Standard WOs' },
+  { code: 'WSTASK',  screen: 'Task Plans',                          module: 'Work',            path: 'Work > WO Planning > Task Plans' },
+  { code: 'WSSCHD',  screen: 'WO Scheduling',                       module: 'Work',            path: 'Work > WO Planning > WO Scheduling' },
+  { code: 'WSBWOG',  screen: 'Generate WOs',                        module: 'Work',            path: 'Work > Process > Generate WOs' },
+  { code: 'WSRELJ',  screen: 'Release Individual PM WOs',           module: 'Work',            path: 'Work > Process > Release Individual PM WOs' },
+  { code: 'OSOBJA',  screen: 'Assets',                              module: 'Equipment',       path: 'Equipment > Assets' },
+  { code: 'OSOBJC',  screen: 'Models',                              module: 'Equipment',       path: 'Equipment > Setup > Models' },
+  { code: 'OSCLCD',  screen: 'Closing Codes',                       module: 'Equipment',       path: 'Equipment > Setup > Closing Codes' },
+  { code: 'BSCSTC',  screen: 'RC Codes',                            module: 'Equipment',       path: 'Equipment > Setup > RC Codes' },
+  { code: 'BSDOCU',  screen: 'Documents',                           module: 'Equipment',       path: 'Equipment > Setup > Documents' },
+  { code: 'BSDEPT',  screen: 'Service Contacts',                    module: 'Equipment',       path: 'Equipment > Setup > Service Contacts' },
+  { code: 'OSOBJL',  screen: 'Locations',                           module: 'Equipment',       path: 'Equipment > Setup > Locations' },
+  { code: 'OSWARR',  screen: 'Warranties',                          module: 'Equipment',       path: 'Equipment > Warranty/Contract > Warranties' },
+  { code: 'SSMANU',  screen: 'Manufacturers',                       module: 'Materials',       path: 'Materials > Setup > Manufacturers' },
+  { code: 'SSREJR',  screen: 'Reasons for Return',                  module: 'Materials',       path: 'Materials > Setup > Reasons for Return' },
+  { code: 'SSSTOR',  screen: 'Stores',                              module: 'Materials',       path: 'Materials > Setup > Stores' },
+  { code: 'SSSUPP',  screen: 'Suppliers',                           module: 'Materials',       path: 'Materials > Setup > Suppliers' },
+  { code: 'BSUOMS',  screen: 'Units of Measure',                    module: 'Materials',       path: 'Materials > Setup > Units of Measure' },
+  { code: 'COGREP',  screen: 'Average Monthly Usage Analysis',      module: 'Materials',       path: 'Materials > Reports > Average Monthly Usage Analysis' },
+  { code: 'COGREPC', screen: 'CE Monthly Part Transaction Summary', module: 'Materials',       path: 'Materials > Reports > CE Monthly Part Transaction Summary' },
+  { code: 'SSMANP',  screen: 'Manufacturer Part Numbers',           module: 'Materials',       path: 'Materials > Overview > Manufacturer Part Numbers' },
+  { code: 'SSSUPT',  screen: 'Supplier Part Numbers',               module: 'Materials',       path: 'Materials > Overview > Supplier Part Numbers' },
+  { code: 'SSPRES',  screen: 'Part Reservations',                   module: 'Materials',       path: 'Materials > Overview > Part Reservations' },
+  { code: 'SSPHST',  screen: 'Part Number History',                 module: 'Materials',       path: 'Materials > Overview > Part Number History' },
+  { code: 'EWSUSR',  screen: 'Associated Parts Lookup (CE)',        module: 'Materials',       path: 'Materials > Overview > Associated Parts Lookup (CE)', note: 'code=EWSUSR (menu shows ouce01)' },
+  { code: 'SSEOQA',  screen: 'Calculate EOQ',                       module: 'Materials',       path: 'Materials > Process > Calculate EOQ' },
+  { code: 'SSABCA',  screen: 'Generate ABC Analysis',               module: 'Materials',       path: 'Materials > Process > Generate ABC Analysis' },
+  { code: 'SSREQF',  screen: 'Generate Requisitions',               module: 'Materials',       path: 'Materials > Process > Generate Requisitions' },
+  { code: 'SSASGN',  screen: 'Generate POs',                        module: 'Materials',       path: 'Materials > Process > Generate POs' },
+  { code: 'SSCOMP',  screen: 'Non-PO Receipts',                     module: 'Materials',       path: 'Materials > Transactions > Non-PO Receipts' },
+  { code: 'SSPINV',  screen: 'Physical Inventory',                  module: 'Materials',       path: 'Materials > Transactions > Physical Inventory' },
+  { code: 'SSRECV',  screen: 'PO Receipts',                         module: 'Materials',       path: 'Materials > Transactions > PO Receipts' },
+  { code: 'SSSTOS',  screen: 'Quick Store-to-Store Transfer',       module: 'Materials',       path: 'Materials > Transactions > Quick Store-to-Store Transfer' },
+  { code: 'SSRETN',  screen: 'Supplier Returns',                    module: 'Materials',       path: 'Materials > Transactions > Supplier Returns' },
+  { code: 'SSPART',  screen: 'Parts',                               module: 'Materials',       path: 'Materials > Parts' },
+  { code: 'SSREQU',  screen: 'Requisitions',                        module: 'Materials',       path: 'Materials > Requisitions' },
+  { code: 'BSDELA',  screen: 'Delivery Addresses',                  module: 'Purchasing',      path: 'Purchasing > Setup > Delivery Addresses' },
+  { code: 'PSORDT',  screen: 'PO Terms',                            module: 'Purchasing',      path: 'Purchasing > Setup > PO Terms' },
+  { code: 'PSCLAU',  screen: 'Purchasing Clauses',                  module: 'Purchasing',      path: 'Purchasing > Setup > Purchasing Clauses' },
+  { code: 'COGQREPC','screen': 'PO Status',                          module: 'Purchasing',      path: 'Purchasing > Reports > PO Status' },
+  { code: 'PSCOTP',  screen: 'Clauses of Contract Class',           module: 'Purchasing',      path: 'Purchasing > Contracts > Clauses of Contract Class' },
+  { code: 'PSCONT',  screen: 'Purchasing Contracts',                module: 'Purchasing',      path: 'Purchasing > Contracts > Purchasing Contracts' },
+  { code: 'PSPROM',  screen: 'Purchasing Contract Text',            module: 'Purchasing',      path: 'Purchasing > Contracts > Purchasing Contract Text' },
+  { code: 'PSINVL',  screen: 'Invoice Lines per Buyer',             module: 'Purchasing',      path: 'Purchasing > Overview > Invoice Lines per Buyer' },
+  { code: 'PSBORD',  screen: 'Blanket Orders',                      module: 'Purchasing',      path: 'Purchasing > Blanket Orders' },
+  { code: 'PSPORD',  screen: 'Purchase Orders',                     module: 'Purchasing',      path: 'Purchasing > Purchase Orders' },
+  { code: 'PSPORH',  screen: 'PO Revision History',                 module: 'Purchasing',      path: 'Purchasing > PO Revision History' },
+  { code: 'CSCCSP',  screen: 'Call Center Setup',                   module: 'Operations',      path: 'Operations > Setup > Call Center Setup' },
+  { code: 'CSCINF',  screen: 'Contact Information',                 module: 'Operations',      path: 'Operations > Setup > Contact Information' },
+  { code: 'CSSRPT',  screen: 'Create Service Request',              module: 'Operations',      path: 'Operations > Setup > Create Service Request' },
+  { code: 'CSPSCT',  screen: 'Service Categories',                  module: 'Operations',      path: 'Operations > Setup > Service Categories' },
+  { code: 'CSSVPB',  screen: 'Service Codes',                       module: 'Operations',      path: 'Operations > Setup > Service Codes' },
+  { code: 'CSCCTR',  screen: 'Call Center',                         module: 'Operations',      path: 'Operations > Call Center' },
+  { code: 'BSBHST',  screen: 'Bulletin History',                    module: 'Operations',      path: 'Operations > Bulletin History' },
+  { code: 'BSBUST',  screen: 'Bulletin Setup',                      module: 'Administration',  path: 'Administration > Bulletins > Bulletin Setup' },
+  { code: 'BSPROM',  screen: 'Custom Fields',                       module: 'Administration',  path: 'Administration > Custom Fields > Custom Fields' },
+  { code: 'BSCSTF',  screen: 'Associate Custom Fields',             module: 'Administration',  path: 'Administration > Custom Fields > Associate Custom Fields' },
+  { code: 'BSMVIW',  screen: 'E-mail Viewer',                       module: 'Administration',  path: 'Administration > E-Mail Messenger > E-mail Viewer' },
+  { code: 'BSORGS',  screen: 'Organizations',                       module: 'Administration',  path: 'Administration > Security > Organizations' },
+  { code: 'BSUSER',  screen: 'User Setup',                          module: 'Administration',  path: 'Administration > Security > User Setup' },
+  { code: 'BSINBX',  screen: 'Inbox Setup',                         module: 'Administration',  path: 'Administration > Start Center Setup > Inbox Setup' },
+  { code: 'BSKPIC',  screen: 'KPI Setup',                           module: 'Administration',  path: 'Administration > Start Center Setup > KPI Setup' },
+  { code: 'BSQUER',  screen: 'Queries',                             module: 'Administration',  path: 'Administration > Start Center Setup > Queries' },
+  { code: 'BSUDSC',  screen: 'UMDNS Codes',                         module: 'Administration',  path: 'Administration > HNZ Data Setup > UMDNS Codes' },
+  { code: 'EWSWEB',  screen: 'FY28 Vehicle Replacement Plan',       module: 'Vehicles',        path: 'Vehicles > Dashboards > FY28 Vehicle Replacement Plan', note: 'PRD-only' }
+];
+
+function eamScreenBuildUrl(code, eamid, env){
+  const tenant = env === 'PRD' ? 'QVMKX1703101517_PRD' : 'QVMKX1703101517_TST';
+  return `https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=${code}&USER_FUNCTION_NAME=${code}&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=${code}&uitheme=theme-default&eamid=${eamid}&tenant=${tenant}`;
+}
+
+function eamScreenLog(msg){
+  const el = document.getElementById('eamScreenLog');
+  if(!el) return;
+  const line = document.createElement('div');
+  line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+  el.prepend(line);
+}
+
+function eamidInputValue(){
+  const el = document.getElementById('eamScreenEamid');
+  return el ? el.value.trim() : '';
+}
+
+function eamScreenRenderGrid(){
+  const grid = document.getElementById('eamScreenGrid');
+  const eamid = document.getElementById('eamScreenEamid').value.trim();
+  const env = document.getElementById('eamScreenEnv').value;
+  const urls = [];
+
+  grid.innerHTML = EAM_SCREENS.map(s=>{
+    const url = eamScreenBuildUrl(s.code, eamid, env);
+    urls.push(url);
+    const note = s.note ? ` <span style="font-size:9px;color:var(--ink-faint);">${s.note}</span>` : '';
+    return `
+      <div style="display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--panel-2);border:1px solid var(--line);border-radius:7px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-family:var(--mono);font-size:11px;font-weight:600;color:var(--trace);">${esc(s.code)}</span>
+          <span style="font-family:var(--mono);font-size:9px;color:var(--ink-faint);">${esc(s.module)}</span>
+        </div>
+        <div style="font-family:var(--sans);font-size:11px;color:var(--ink);">${esc(s.screen)}${note}</div>
+        <div style="font-family:var(--mono);font-size:9px;color:var(--ink-dim);">${esc(s.path)}</div>
+        <div class="btn-row" style="margin-top:6px;">
+          <button class="btn" data-code="${escAttr(s.code)}" data-url="${escAttr(url)}" style="flex:1;font-size:10px;padding:6px 8px;">Open Screen</button>
+          <button class="btn" data-url="${escAttr(url)}" style="flex:1;font-size:10px;padding:6px 8px;">Copy URL</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Wire up buttons
+  grid.querySelectorAll('button[data-url]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const url = btn.getAttribute('data-url');
+      if(btn.textContent.includes('Copy')){
+        navigator.clipboard.writeText(url).then(()=>{
+          eamScreenLog(`Copied ${url.split('SYSTEM_FUNCTION_NAME=')[1]?.split('&')[0]||'screen'} URL`);
+          btn.textContent = 'Copied!';
+          setTimeout(()=>btn.textContent='Copy URL', 1200);
+        }).catch(()=>eamScreenLog('Clipboard access denied'));
+      } else {
+        const code = btn.getAttribute('data-code');
+        const serverBase = eamServerBase();
+        fetch(`${serverBase}/navigate`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            code: code,
+            eamid: eamidInputValue(),
+            environment: document.getElementById('eamScreenEnv').value,
+          }),
+        }).then(async res=>{
+          const data = await res.json().catch(()=>({}));
+          if(data.status === 'ok'){
+            eamScreenLog(`Opened ${data.code} in EAM session`);
+            btn.textContent = 'Opened!';
+            setTimeout(()=>btn.textContent='Open Screen', 1200);
+          } else {
+            eamScreenLog(`Failed ${code}: ${(data.errors||['unknown']).join(', ')}`);
+            btn.textContent = 'Failed';
+            setTimeout(()=>btn.textContent='Open Screen', 1200);
+          }
+        }).catch(err=>eamScreenLog(`Navigate error: ${err.message}`));
+      }
+    });
+  });
+
+  // Update the URL textarea
+  const box = document.getElementById('eamScreenUrlBox');
+  if(box) box.value = urls.join('\n');
+}
+
+// Re-render when EAMID or env changes
+function eamScreenInit(){
+  const eamidInput = document.getElementById('eamScreenEamid');
+  const envSelect = document.getElementById('eamScreenEnv');
+  const copyAllBtn = document.getElementById('eamScreenCopyAllBtn');
+  const openAllBtn = document.getElementById('eamScreenOpenAllBtn');
+
+  // Restore saved eamid
+  try{
+    const saved = localStorage.getItem('wom_eam_screen_eamid');
+    if(saved) eamidInput.value = saved;
+  }catch(e){}
+
+  eamidInput.addEventListener('input', ()=>{
+    try{ localStorage.setItem('wom_eam_screen_eamid', eamidInput.value.trim()); }catch(e){}
+    eamScreenRenderGrid();
+  });
+  envSelect.addEventListener('change', eamScreenRenderGrid);
+
+  copyAllBtn.addEventListener('click', ()=>{
+    const box = document.getElementById('eamScreenUrlBox');
+    if(!box || !box.value){ eamScreenLog('No URLs to copy yet.'); return; }
+    navigator.clipboard.writeText(box.value).then(()=>{
+      eamScreenLog(`Copied ${EAM_SCREENS.length} URLs to clipboard`);
+    }).catch(()=>eamScreenLog('Clipboard access denied'));
+  });
+
+  openAllBtn.addEventListener('click', ()=>{
+    const eamid = eamidInput.value.trim();
+    if(!eamid || eamid === '{EAMID}'){
+      eamScreenLog('Enter a valid EAM Session ID first.');
+      return;
+    }
+    if(!confirm(`Open all ${EAM_SCREENS.length} screens in the EAM session one at a time?`)) return;
+    openAllBtn.disabled = true;
+    openAllBtn.textContent = 'Opening…';
+    let i = 0;
+    function next(){
+      if(i >= EAM_SCREENS.length){
+        openAllBtn.disabled = false;
+        openAllBtn.textContent = 'Open All in New Tabs';
+        eamScreenLog(`Finished opening ${EAM_SCREENS.length} screens`);
+        return;
+      }
+      const s = EAM_SCREENS[i];
+      const serverBase = eamServerBase();
+      fetch(`${serverBase}/navigate`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          code: s.code,
+          eamid: eamid,
+          environment: envSelect.value,
+        }),
+      }).then(async res=>{
+        const data = await res.json().catch(()=>({}));
+        if(data.status === 'ok'){
+          eamScreenLog(`[${i+1}/${EAM_SCREENS.length}] Opened ${s.code}`);
+        } else {
+          eamScreenLog(`[${i+1}/${EAM_SCREENS.length}] ${s.code} failed: ${(data.errors||['unknown']).join(', ')}`);
+        }
+        i++;
+        setTimeout(next, 1500);
+      }).catch(err=>{
+        eamScreenLog(`[${i+1}/${EAM_SCREENS.length}] ${s.code} error: ${err.message}`);
+        i++;
+        setTimeout(next, 1500);
+      });
+    }
+    next();
+  });
+
+  eamScreenRenderGrid();
+}
+
+// Wire up EAM Screen Navigator once all definitions are loaded
+document.addEventListener('DOMContentLoaded', eamScreenInit);
+if (document.readyState !== 'loading') eamScreenInit();
 
 // ---------- boot ----------
 const SEED_DATA = [];

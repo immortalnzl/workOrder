@@ -1,0 +1,429 @@
+================================================================================
+FILENAME: Create HTM Work Request.docx
+WORD COUNT: 246
+PARAGRAPHS: 3  TABLES: 28
+================================================================================
+
+Create a HTM Work Request
+ |  | Select “Work”
+ |  | Select “Work Orders”
+
+ |                              | Select “New Record”
+
+ |  | Type in description in “Work Order” field
+ |  | Select magnifying glass in “Equipment” field
+ |  | Select “Not Applicable” and “OK”
+ |  | Change “Work Type” to “Quality Management”
+ |  | Set “Service Contact to “NCAMIS – HTM” then “OK”
+ |  | Set RC Code as appropriate – usually Clinical Engineering’s RC Code
+ |  | Set IPM code to 0012 (NCAMIS Support Required).
+ |  | Select “Save” 
+ | 
+ | Select magnifying glass in “Request Category”
+ |  | Select appropriate option then “OK”
+ |  | Enter details into “Brief description field
+ |  | Select magnifying glass in “Priority” field and enter appropriate value
+ |                          | Select “Save”
+ |  | Double click on the 0012 code
+ |  | Select “Documents” tab
+ |  | Double click on “Super User Support Form”
+ |  | Open downloaded form
+ |  | Select “Enable Editing”
+ |  | Fill in appropriate details and save to your known folder
+ |  | Exit form
+ |  | In EAM, select “Close”
+ |  | Select “Documents” tab
+ |  | Select “Create/ Upload Document”
+ |  | Select “Browse” in “File Name” field and navigate to appropriate document. Ideally, include a picture of the front of the device & a picture of the rear of the device which should include the device nameplate.
+Include a title in the “Document Code” field
+ |  | Note the WO reference number
+
+================================================================================
+FILENAME: Create a Quick WO.docx
+WORD COUNT: 406
+PARAGRAPHS: 2  TABLES: 24
+================================================================================
+
+Create a Quick Work Order
+ |  | Select “Work” | Select “Work”
+ |  | Select “WO Quick Entry” from drop down list | Select “WO Quick Entry” from drop down list
+ |  | Enter details in Work Order description field | Enter details in Work Order description field
+ |  | Select “Equipment” tag number. If not applicable, use magnifying glass icon to select “Not Applicable) | Select “Equipment” tag number. If not applicable, use magnifying glass icon to select “Not Applicable)
+ |  | Standard WO – change to “WO Quick Entry” | Standard WO – change to “WO Quick Entry”
+ |  | Status to “In Progress” | Status to “In Progress”
+ |  | Assigned to your Name
+ | Assigned to your Name
+
+ |  | Start date to today’s date | Start date to today’s date
+ |  | Change “Service contact” to appropriate workshop | Change “Service contact” to appropriate workshop
+ |  | Select magnifying glass in “RC Code” | Select magnifying glass in “RC Code”
+ |  | Type in name of ward into description field, select “Run”, choose appropriate ward and select “OK” | Type in name of ward into description field, select “Run”, choose appropriate ward and select “OK”
+ |  | Select “Save” | Select “Save”
+ |  | IF warranty message appears, select OK then check the “Warranty Checked” tick box | IF warranty message appears, select OK then check the “Warranty Checked” tick box
+ |  | Enter your name into “Employee” field | Enter your name into “Employee” field
+ |  | Enter time into “Hours worked” | Enter time into “Hours worked”
+ |  | Enter details for “CE Part”  | Enter details for “CE Part” 
+ |  | Enter the number of parts used into “Transaction QTY” field | Enter the number of parts used into “Transaction QTY” field
+ | 	 | 	 | Enter appropriate value into “Problem Code” | Enter appropriate value into “Problem Code”
+ |  |  | Select magnifying glass in “Asset Condition” field | Select magnifying glass in “Asset Condition” field
+ |  |  | Select suitable Asset condition then select “OK” | Select suitable Asset condition then select “OK”
+ |  |  | Select “Save” | Select “Save”
+ |  |  | Change status to “completed” | Change status to “completed”
+ |  |  | Select “Save” | Select “Save”
+ |  |  | Select “Yes” to “No valid rate exists for this department” message | Select “Yes” to “No valid rate exists for this department” message
+
+================================================================================
+FILENAME: Create a Work Order v4.docx
+WORD COUNT: 638
+PARAGRAPHS: 2  TABLES: 37
+================================================================================
+
+Create a Work Order
+ |  | Select “Work”
+ | Select “Work”
+
+ |  | Select “Work Orders” from drop down list
+ | Select “Work Orders” from drop down list
+
+ |  | Select “Add WO”
+ | Select “Add WO”
+
+ |  | Ensure organisation is set to CT | Ensure organisation is set to CT
+ |  | Type in Asset number. Use N/A if tag number is not applicable | Type in Asset number. Use N/A if tag number is not applicable
+ |  | Work Order number is auto generated after step 13. Type in fault description (This is a free field)
+ | Work Order number is auto generated after step 13. Type in fault description (This is a free field)
+
+ |  | WO Number is auto generated after step 13 | WO Number is auto generated after step 13
+ |  | Select “Work type” and select appropriate type from drop down menu
+ | Select “Work type” and select appropriate type from drop down menu
+
+ |  |  | Change “status” to “In Progress” from drop down menu. If you get the “Equipment is currently under Warranty” message, this can be accepted and tick box checked
+ | Change “status” to “In Progress” from drop down menu. If you get the “Equipment is currently under Warranty” message, this can be accepted and tick box checked
+
+ |  |  | Change “IPM Code” to 0000
+ | Change “IPM Code” to 0000
+
+ |  |  | Enter your details into “Assigned to”
+ | Enter your details into “Assigned to”
+
+ |  |  | Select appropriate “Start Date” | Select appropriate “Start Date”
+ |  |  | Select “Save” 
+ | Select “Save” 
+
+ |  |  | Select “Parts” tab
+ | Select “Parts” tab
+
+ |  |  | Enter CE Part number and QTY used
+ | Enter CE Part number and QTY used
+
+ |  |  | Select “Submit”
+ | Select “Submit”
+
+ |  |  | Select “Book Labour” tab
+ | Select “Book Labour” tab
+
+ |  |  | Enter hours worked
+ | Enter hours worked
+
+ |  |  | Select “Submit” 
+ | Select “Submit” 
+
+ |  |  | Select “Yes” to warning message
+ | Select “Yes” to warning message
+
+ |  |  | Select “Tools usage”. | Select “Tools usage”.
+ |  |  | Add asset number of CTE used | Add asset number of CTE used
+ |  |  | Select “Submit” | Select “Submit”
+ |  |  | Additional Costs tab – Use this tab to enter any costs associated with parts not in stores (Non catalogue part). | Additional Costs tab – Use this tab to enter any costs associated with parts not in stores (Non catalogue part).
+ |  |  | Select “Documents” tab | Select “Documents” tab
+ |  |  | Select “Create/ Upload Document”  | Select “Create/ Upload Document” 
+ |  |  | Select “Browse” next to “File name” and choose pathway to document, select “Open” then select “Submit” | Select “Browse” next to “File name” and choose pathway to document, select “Open” then select “Submit”
+ |  |  | Select “Closing ” tab
+ | Select “Closing ” tab
+
+ |  |  | Select “Add” icon and type in actions taken to correct fault.
+ | Select “Add” icon and type in actions taken to correct fault.
+
+ |  |  | Select “Save” at the bottom of the popup field
+ | Select “Save” at the bottom of the popup field
+
+ |  |  | Enter date appropriate into “Date Completed” field | Enter date appropriate into “Date Completed” field
+ |  |  | Select “Save” | Select “Save”
+ |  |  | Select “Record View” tab
+ | Select “Record View” tab
+
+ |  |  | Enter values for IPM Pass/Fail, EST Pass/ Fail & Asset condition
+ | Enter values for IPM Pass/Fail, EST Pass/ Fail & Asset condition
+
+ |  |  | Select “Save”
+ | Select “Save”
+
+ |  |  | Change “Status” to “Completed” | Change “Status” to “Completed”
+ |  |  | Select “Save” 
+ | Select “Save” 
+
+
+================================================================================
+FILENAME: Create a part.docx
+WORD COUNT: 1278
+PARAGRAPHS: 2  TABLES: 60
+================================================================================
+
+Create a Part
+ |  | Select “Materials” | Select “Materials”
+ |  | Select “Parts” from drop down menu | Select “Parts” from drop down menu
+ |  | Note - The part number is auto populated after completing step 13 | Note - The part number is auto populated after completing step 13
+ |  | Select “Add” | Select “Add”
+ |  | Change organisation to * (Default Organisation) | Change organisation to * (Default Organisation)
+ |  | Enter details into “Part Description” field  | Enter details into “Part Description” field 
+ |  | Select magnifying glass in “Part Type” field | Select magnifying glass in “Part Type” field
+ |  | Type in description for part in description field, select “Run”. Select appropriate entry and select “OK” | Type in description for part in description field, select “Run”. Select appropriate entry and select “OK”
+ |  | Select magnifying glass in “Equip Model” field | Select magnifying glass in “Equip Model” field
+ |  | Type the name of the model the parts are used in to the description field, select “Run”, choose correct model then select “OK” | Type the name of the model the parts are used in to the description field, select “Run”, choose correct model then select “OK”
+ |  | Enter other models in “Generic Models field – this is a free field | Enter other models in “Generic Models field – this is a free field
+ |  | Select magnifying glass in “Preferred Supplier” field | Select magnifying glass in “Preferred Supplier” field
+ |  | Type the name of the supplier into the “Description” field, select “Run”, Select appropriate supplier and select “OK” | Type the name of the supplier into the “Description” field, select “Run”, Select appropriate supplier and select “OK”
+ |  | Select magnifying glass in “UOM” field and enter appropriate value. | Select magnifying glass in “UOM” field and enter appropriate value.
+ |  | Click on “Save” | Click on “Save”
+ |  | Select the “Stock” tab | Select the “Stock” tab
+ |  | Select magnifying glass in “Store” | Select magnifying glass in “Store”
+ |  |  | Select appropriate store and select “OK” | Select appropriate store and select “OK”
+ |  |  | Select “Yes” if you get this message | Select “Yes” if you get this message
+ |  |  | Select magnifying icon in “Bin” field | Select magnifying icon in “Bin” field
+ |  |  | Select appropriate bin and select “OK” | Select appropriate bin and select “OK”
+ |  |  | Enter details into “Qty on Hand” | Enter details into “Qty on Hand”
+ |  |  | Select “Submit” | Select “Submit”
+ |  |  | Manufacturers tab (The details may already have been auto populated) | Manufacturers tab (The details may already have been auto populated)
+ |  |  | Select the magnifying glass in the “Manufacturer” field  | Select the magnifying glass in the “Manufacturer” field 
+ |  |  | Search for and Enter details for the manufacturer then select “OK” at the bottom of the popup box | Search for and Enter details for the manufacturer then select “OK” at the bottom of the popup box
+ |  |  | Enter detail in the Manufacturer Part number field (This is a free field)  | Enter detail in the Manufacturer Part number field (This is a free field) 
+ |  |  | Select “Submit” | Select “Submit”
+ |  |  | Select “Suppliers” tab - (Some of the details in this page may already have been auto populated) If the supplier already exists in the top window, jump to step 32, otherwise continue on to step 30. | Select “Suppliers” tab - (Some of the details in this page may already have been auto populated) If the supplier already exists in the top window, jump to step 32, otherwise continue on to step 30.
+ |  |  | Select the magnifying glass in the “Supplier” field | Select the magnifying glass in the “Supplier” field
+ |  |  | Type in the name of the supplier into the “Description” field, select “Run” then chose supplier and select “OK” and jump to step 33 | Type in the name of the supplier into the “Description” field, select “Run” then chose supplier and select “OK” and jump to step 33
+ |  |  | Single click on the supplier details in the top window | Single click on the supplier details in the top window
+ |  |  | Enter details into “Supplier Part Desc” field (This is a free field) | Enter details into “Supplier Part Desc” field (This is a free field)
+ |  |  | Enter details into “Supplier Part No” field – this may be different to the Manufacturer’s part number (This is a free field) | Enter details into “Supplier Part No” field – this may be different to the Manufacturer’s part number (This is a free field)
+ |  |  | Enter details for “Sup price” noting that the price is per unit | Enter details for “Sup price” noting that the price is per unit
+ |  |  | Enter the suppliers Minimum order QTY | Enter the suppliers Minimum order QTY
+ |  |  | Select magnifying glass in “UOP” field | Select magnifying glass in “UOP” field
+ |  |  | Select appropriate value then select “OK” | Select appropriate value then select “OK”
+ |  |  | Select appropriate value for “Qty per UOP” likely to be 1 | Select appropriate value for “Qty per UOP” likely to be 1
+ |  |  | “Preferred” radio box Check this box if appropriate. | “Preferred” radio box Check this box if appropriate.
+ |  |  | Select “Submit” | Select “Submit”
+ |  |  | Documents tab | Documents tab
+ |  |  | Select Create/ Upload Document  | Select Create/ Upload Document 
+ |  |  | Select “Browse” next to “File Name” and navigate to the location of a document that you wish to upload and select “Open” | Select “Browse” next to “File Name” and navigate to the location of a document that you wish to upload and select “Open”
+ |  |  | Select “Submit” at the bottom of the popup window. | Select “Submit” at the bottom of the popup window.
+ |  |  | Stores tab | Stores tab
+ |  |  | Single click on the store identified in the top window | Single click on the store identified in the top window
+ |  |  | Select magnifying glass in “Default Bin” | Select magnifying glass in “Default Bin”
+ |  |  | Select appropriate bin and select “OK” | Select appropriate bin and select “OK”
+ |  |  | Select “Submit” | Select “Submit”
+ |  |  | Select “Record View” tab | Select “Record View” tab
+ |  |  | Select “Save” | Select “Save”
+ |  |  | Note the part number recently created | Note the part number recently created
+ |  |  | Select “Equipment” | Select “Equipment”
+ |  |  | Select “Setup” and “Models” from drop down menu  | Select “Setup” and “Models” from drop down menu 
+ |  |  | Enter the name of the device that will use this part into search field and press “Search” | Enter the name of the device that will use this part into search field and press “Search”
+ | 
+ | 
+ | Click on “Parts Associated” tab | Click on “Parts Associated” tab
+ | 
+ | 
+ | Enter the part number recently created in step 53 into “CE Part”  | Enter the part number recently created in step 53 into “CE Part” 
+ |  |  | Enter the quantity expected to be used for each transaction | Enter the quantity expected to be used for each transaction
+ |  |  | Click on “Submit” | Click on “Submit”
+
+================================================================================
+FILENAME: Create an Asset v4.docx
+WORD COUNT: 1566
+PARAGRAPHS: 2  TABLES: 67
+================================================================================
+
+Create an Asset
+ |  | Select “Equipment” then “Assets” from the drop-down menu
+ | Select “Equipment” then “Assets” from the drop-down menu
+
+ |  | Ensure search bar is set to “Search all Active assets (My Org)” If not, select LHS magnifying glass to change. | Ensure search bar is set to “Search all Active assets (My Org)” If not, select LHS magnifying glass to change.
+ |  | Select “Add”
+ | Select “Add”
+
+ |  | Ensure the “Organisation” is set to “CM”
+ | Ensure the “Organisation” is set to “CM”
+
+ |  | Enter details for the “Asset” tag number
+ | Enter details for the “Asset” tag number
+
+ |  | Click on the “Description Code” magnifying glass”
+ | Click on the “Description Code” magnifying glass”
+
+ |  | Enter the device description in the description field then select “Run” 
+ | Enter the device description in the description field then select “Run” 
+
+ |  |  | Select “OK” at the bottom of the popup field
+ | Select “OK” at the bottom of the popup field
+
+ |  |  | Select the magnifying glass in the “Service Contact” field
+ | Select the magnifying glass in the “Service Contact” field
+
+ |  |  | Select the department that is appropriate for your area | Select the department that is appropriate for your area
+ |  |  | Select “OK” at the bottom of the popup screen.
+ | Select “OK” at the bottom of the popup screen.
+
+ |  |  | Enter details for “Serial Number” and the “SW Revision” these are free fields but duplicate serial numbers will not be accepted
+ | Enter details for “Serial Number” and the “SW Revision” these are free fields but duplicate serial numbers will not be accepted
+
+ |  |  | Select the magnifying icon in the “Equipment Model” field
+ | Select the magnifying icon in the “Equipment Model” field
+
+ |  |  | Type in the model description in the “Description Field” then select “Run”
+ | Type in the model description in the “Description Field” then select “Run”
+
+ |  |  | Select “OK” at the bottom of the popup screen
+ | Select “OK” at the bottom of the popup screen
+
+ |  |  | Select “Manuf Model Ref” field and enter the manufacturers model reference number, this is a free field – be careful that the data entered is correct. | Select “Manuf Model Ref” field and enter the manufacturers model reference number, this is a free field – be careful that the data entered is correct.
+ |  |  | Select the magnifying glass in the “Electrical Class” field
+ | Select the magnifying glass in the “Electrical Class” field
+
+ |  |  | Select class and type of model as appropriate
+ | Select class and type of model as appropriate
+
+ |  |  | Select “OK” at the bottom of the popup screen
+ | Select “OK” at the bottom of the popup screen
+
+ |  |  | Select the magnifying icon in the “RC Code” field
+ | Select the magnifying icon in the “RC Code” field
+
+ |  |  | Type in the ward details in the “Description” field then select “Run”
+ | Type in the ward details in the “Description” field then select “Run”
+
+ |  |  | Select “OK” at the bottom of the popup window
+ | Select “OK” at the bottom of the popup window
+
+ |  |  | Click on magnifying glass in “Risk Criticality” | Click on magnifying glass in “Risk Criticality”
+ |  |  | Select appropriate value for the device. | Select appropriate value for the device.
+ |  |  | Click on the magnifying glass in “Clinical Importance”Enter details for “Clinical Importance” | Click on the magnifying glass in “Clinical Importance”Enter details for “Clinical Importance”
+ |  |  | Select the level of importance appropriate to the risk associated with the device | Select the level of importance appropriate to the risk associated with the device
+ |  |  | Select “OK” at the bottom of the popup window. | Select “OK” at the bottom of the popup window.
+ |  |  | Enter the purchase order number and total cost in the PO field - these are free fields
+ | Enter the purchase order number and total cost in the PO field - these are free fields
+
+ |  |  | Ensure that the code has been entered into the “Manufacturer” field
+ | Ensure that the code has been entered into the “Manufacturer” field
+
+ |  |  | Select the magnifying glass in the “Supplier” field
+ | Select the magnifying glass in the “Supplier” field
+
+ |  |  | Type in the name of the supplier into the “Description” field and press “Run” | Type in the name of the supplier into the “Description” field and press “Run”
+ |  |  | Select “OK” at the bottom of the popup window
+ | Select “OK” at the bottom of the popup window
+
+ |  |  | Details for the “Agent” field will only need to be completed IF there is an intermediatory between the supplier and us. | Details for the “Agent” field will only need to be completed IF there is an intermediatory between the supplier and us.
+ |  |  | Select the magnifying glass in the “Location” field
+ | Select the magnifying glass in the “Location” field
+
+ |  |  | Type in the location of the ward into the “Description” field using the format <Site-BLD-FLR> format then select “Run”
+ | Type in the location of the ward into the “Description” field using the format <Site-BLD-FLR> format then select “Run”
+
+ |  |  | Select “OK” from the bottom of the popup window.
+ | Select “OK” from the bottom of the popup window.
+
+ |  |  | Select the Room field and type in the room details as appropriate – free field
+ | Select the Room field and type in the room details as appropriate – free field
+
+ |  |  | If this device is part of an existing system, fill in the “Parent Asset” details
+ | If this device is part of an existing system, fill in the “Parent Asset” details
+
+ |  |  | Cost Roll-up is the cost for all assets in the structure. Only tick if you have filled in the parent asset tag | Cost Roll-up is the cost for all assets in the structure. Only tick if you have filled in the parent asset tag
+ |  |  | Change “Ownership Type” using drop down options – usually “Owned” 
+ | Change “Ownership Type” using drop down options – usually “Owned” 
+
+ |  |  | Select magnifying glass in “Category of Asset”
+ | Select magnifying glass in “Category of Asset”
+
+ |  |  | Select appropriate category – usually “Clinical”
+ | Select appropriate category – usually “Clinical”
+
+ |  |  | Select “OK” at bottom of popup box
+ | Select “OK” at bottom of popup box
+
+ |  |  | Select “Save”
+ | Select “Save”
+
+ |  |  | Select the “IPM Schedules”
+ | Select the “IPM Schedules”
+
+ |  |  | Enter 0000-F into “IPM”. Enter the frequency into the “Perform Every” fields
+ | Enter 0000-F into “IPM”. Enter the frequency into the “Perform Every” fields
+
+ |  |  | Repeat as many times as appropriate but use the 0000-F IPM code. Use “Custom IPM Description” to enter the battery replacement code | Repeat as many times as appropriate but use the 0000-F IPM code. Use “Custom IPM Description” to enter the battery replacement code
+ |  |  | Enter the next due date into the “Due Date” field
+ | Enter the next due date into the “Due Date” field
+
+ |  |  | Select the “Save” icon
+ | Select the “Save” icon
+
+ |  |  | Select the “Warranties” tab
+ | Select the “Warranties” tab
+
+ |  |  | Select “Parts associated” tab | Select “Parts associated” tab
+ |  |  | Enter warranty details into the “Duration”, “Start Date”, “Expiration Date”
+ | Enter warranty details into the “Duration”, “Start Date”, “Expiration Date”
+
+ |  |  | Select “Save”
+ | Select “Save”
+
+ |  |  | Select “Parts associated” tab | Select “Parts associated” tab
+ |  |  | Select the magnifying glass icon in “CE Part”.  | Select the magnifying glass icon in “CE Part”. 
+ |  |  | Type the name of the part you are looking for in the “Description field” and select “Run” | Type the name of the part you are looking for in the “Description field” and select “Run”
+ |  |  | Select part appropriate then select “OK” at the bottom of the popup window. | Select part appropriate then select “OK” at the bottom of the popup window.
+ |  |  | Enter the quantity of parts needed – usually 1 | Enter the quantity of parts needed – usually 1
+ |  |  | Select the “Documents” tab
+ | Select the “Documents” tab
+
+ |  |  | Select “Create/ Upload Document”
+ | Select “Create/ Upload Document”
+
+ |  |  | Select “Browse” next to the “File Name” field
+ | Select “Browse” next to the “File Name” field
+
+ |  |  | Type in the pathway to the document into the “File Name” field and select “Open”
+ | Type in the pathway to the document into the “File Name” field and select “Open”
+
+ |  |  | Select “Submit”
+ | Select “Submit”
+
+ |  |  | Select “Record View” tab
+ | Select “Record View” tab
+
+ | 
+ | 
+ | Enter network details as appropriate
+ | Enter network details as appropriate
+
+ |  |  | Change status to “Active”
+ | Change status to “Active”
+
+ |  |  | Select the “Save” icon
+ | Select the “Save” icon
+
+
+================================================================================
+FILENAME: Create new Bin.docx
+WORD COUNT: 68
+PARAGRAPHS: 2  TABLES: 9
+================================================================================
+
+Create new Bin
+ |  | Select “Materials”
+ |  | Select “Setup” from drop down menu
+ |  | Select “Stores” from drop down menu
+ |  | Type “CM” into search field and click on “Search” 
+ |  | Single click on appropriate store
+ |  | Select “Bins” tab
+ |  | Type in the name of the Bin
+ |  | Type in the name of the Bin
+ |  | Select “Submit”
+

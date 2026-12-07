@@ -1,0 +1,79 @@
+CALL spreadsheetRead
+LOOP LoopIndex FROM 0 TO AssetTable.RowsCount STEP 1
+    IF IsBlank(AssetTable[LoopIndex][1]) THEN
+        EXIT LOOP
+    END
+    CALL setRowVariables
+    WebAutomation.LaunchChrome.AttachToChromeByUrl TabUrl: $'''https://se2.eam.hxgnsmartcloud.com/web/base/COMMON''' AttachTimeout: 5 CommunicationMode: WebAutomation.BrowserCommunicationMethod.Extension TargetDesktop: $'''{\"DisplayName\":\"Local computer\",\"Route\":{\"ServerType\":\"Local\",\"ServerAddress\":\"\"},\"DesktopType\":\"local\"}''' BrowserInstance=> Browser
+    MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{F6}''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: False
+    WAIT 1
+    MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: org DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: False
+    MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Tab}%assetNumber%''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: True
+    MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Tab}%customDescription%''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: True
+    MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Tab}''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: True
+    Clipboard.SetText Text: modelNumber
+    MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Control}(v)''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: True
+    WAIT 1.5
+    IF IsNotEmpty(descriptionCode) THEN
+        MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Tab}%descriptionCode%{Shift}({Tab})''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: True
+    END
+    MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Tab}{Tab}%Contact%''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: True
+    WAIT 0.25
+    IF IsNotEmpty(OEM) THEN
+        MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Tab}{Tab}%OEM%''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: True
+    END
+    MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Tab}{Tab}{Tab}{Tab}''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: True
+    MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''Active{Enter}''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: False
+    Clipboard.SetText Text: ownership
+    MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Tab}{Tab}''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: False
+    MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''%ownership%{Enter}''' DelayBetweenKeystrokes: 50 SendTextAsHardwareKeys: False
+    DISABLE IF (OCR.IfTextOnScreen.TextOnScreenExistsWithWindowsOcr TextToFind: $'''Primary Use:''' IsRegex: False WindowsOcrLanguage: OCR.WindowsOcrLanguage.English SearchForTextOn: OCR.SearchTarget.ForegroundWindow ImageWidthMultiplier: 1 ImageHeightMultiplier: 1 TextLocationX=> LocationOfTextFoundX3 TextLocationY=> LocationOfTextFoundY3) THEN
+        DISABLE MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Tab}%primaryUse%{Shift}({Tab})''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: True
+        MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Tab}%primaryUse%''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: True
+        WAIT 1
+        MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Tab}%Serial%''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: True
+        MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Tab}%Firmware%''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: False
+        MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Tab}{Tab}%RCCode%''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: False
+        MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Tab}{Tab}{Tab}{Tab}%Commission%''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: False
+        MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Tab}%Price%''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: False
+        MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Tab}%PO%''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: True
+        MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Tab}{Tab}{Tab}{Tab}{Tab}{Tab}{Tab}{Tab}%Location%{Tab}''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: False
+        Clipboard.SetText Text: Room
+        MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Control}(v)''' DelayBetweenKeystrokes: 0 SendTextAsHardwareKeys: True
+        MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Tab}{Tab}{Tab}{Tab}%Project%''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: True
+        MouseAndKeyboard.SendKeys.FocusAndSendKeys TextToSend: $'''{Control}(s)''' DelayBetweenKeystrokes: 0 SendTextAsHardwareKeys: True
+        IF (UIAutomation.IfImage.ExistsOnForeground Images: [imgrepo['Image_4']] FindAllImages: False Tolerance: 10 SearchAlgorithm: UIAutomation.ImageFinderAlgorithm.Legacy) THEN
+            EXIT Code: 0 ErrorMessage: $'''Duplicate'''
+        END
+        IF (UIAutomation.IfImage.ExistsOnForeground Images: [imgrepo['Image_4'], imgrepo['Image_5']] FindAllImages: False Tolerance: 10 SearchAlgorithm: UIAutomation.ImageFinderAlgorithm.Legacy) THEN
+            EXIT Code: 0 ErrorMessage: $'''Duplicate'''
+        END
+        WAIT 1.5
+        IF IsNotEmpty(IPMcode) THEN
+            CALL IPM
+        END
+        IF IsNotEmpty(Warranty) THEN
+            CALL Warranty
+        ELSE
+            MouseAndKeyboard.MoveMouseToTextOnScreenWithOCR.WaitForTextToAppearAndMoveMouseToTextOnScreenWithWindowsOcr TextToFind: $'''Record View''' IsRegEx: False WindowsOcrLanguage: MouseAndKeyboard.WindowsOcrLanguage.English Occurence: 1 SearchForTextOn: MouseAndKeyboard.SearchTarget.ForegroundWindow ImageWidthMultiplier: 1 ImageHeightMultiplier: 1 MovementStyle: MouseAndKeyboard.MovementStyle.Instant Timeout: 5 PositionRelativeToText: MouseAndKeyboard.PositionOnImage.MiddleCenter OffsetX: 0 OffsetY: 0 X=> RecordLocationOfTextFoundX2 Y=> RecordLocationOfTextFoundY2 Width=> WidthOfTextFound2 Height=> HeightOfTextFound2
+            MouseAndKeyboard.SendMouseClick.ClickAt ClickType: MouseAndKeyboard.MouseClickType.LeftClick MillisecondsDelay: 0 X: RecordLocationOfTextFoundX2 Y: RecordLocationOfTextFoundY2 RelativeTo: MouseAndKeyboard.PositionRelativeTo.Screen MovementStyle: MouseAndKeyboard.MovementStyle.Instant
+        END
+    END
+    WAIT 0.5
+    DateTime.GetCurrentDateTime.Windows DateTimeFormat: DateTime.DateTimeFormat.DateOnly TimeZoneLocation: DateTime.TimeZoneLocation.NewZealandStandardTime CurrentDateTime=> CurrentDateTime
+    Text.ConvertDateTimeToText.FromCustomDateTime DateTime: CurrentDateTime CustomFormat: $'''-yyyyMMdd''' Result=> FormattedDateTime
+    Excel.SaveExcel.SaveAs Instance: ExcelInstance DocumentFormat: Excel.ExcelFormat.FromExtension DocumentPath: $'''S:\\CHC02DataLink\\Division\\TEC\\COMMON\\Hexagon Migration\\Successful Runs\\Successful%FormattedDateTime%.xlsx'''
+    Excel.CloseExcel.Close Instance: ExcelInstance
+    Display.ShowMessageDialog.ShowMessage Title: $'''Notification''' Message: $'''All assets created successfully''' Icon: Display.Icon.Information Buttons: Display.Buttons.OK DefaultButton: Display.DefaultButton.Button1 IsTopMost: False ButtonPressed=> ButtonPressed
+
+# [ControlRepository][PowerAutomateDesktop]
+
+{
+  "ControlRepositorySymbols": [],
+  "ImageRepositorySymbol": {
+    "Repository": "{\r\n  \"Folders\": [],\r\n  \"Images\": [\r\n    {\r\n      \"Id\": \"4a7c40d7-709b-4be6-a2f4-0b1683e8714f\",\r\n      \"Name\": \"Image_4\",\r\n      \"Screenshot\": \"iVBORw0KGgoAAAANSUhEUgAAALsAAAAoCAYAAACmYouHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAU1SURBVHhe7ZpNT1RJFIbnL2o0LkCXJMYYWJgYYnRBjBv8WsjGRExcyMYokRW/gS0LFrhxoTANiA4GwyB3+rlzX/JaU7e7abudydR5kpO+dU6dU1Wn3m5a5LeNjY0qCEogxB4UQ4g9KIYQe1AMIfagGELsQTGE2INiCLEHxRBiD4ohxB4UQ4g9KIYQe1AMIfagGELsQTGE2INiCLEHxRBiD4ohxB4Uw9jFftzpVAevX1e7t25VWxMTte3evl0dvHlTHe/sNLPOzvLycjU5OfkPW1tba2YMz8LCQm3p86+Gs/jZ5ubmqsPDwyY6OJubm9X09HT92ote8+jBzMxMtbe313j+hnsYZX84c26dUTA2sZ98/Vrt3btXfTx3rt3On68+3b9fnXz71mQNDk1OL1/i+FnBu8D9eRhy+xwEzjA1NfWD8IatNSqx01v24BQvdsTb6TYtK/CM7dy82f0RcNxkD0bbxQ8rCOdnBe4Mu59cHgKYnZ3tK9ph6Sd2Ymm8eLHvP36cFTX+/UePsrEvz5832YPRJiJvVipaz8E/Pz9fj/nE8gZ7XlqDZ32taPPrE5m9yKd1WYO15GdODvzpJ3tKWy1yeFPobCsrKz+IlFdqK0/nwN9L7DLvu8TOGD9jofmKLS4unu6X8fr6+uk+VFP3x1ztz3vke/f+MIczY219G7nY/3z/vv56khM039H5Dp+LbV28WH0/w7u5Tex+YWq2SMXujWTsMeX5s+djPOOjhu9lkBzwveaghi7c34zQqxbGhediytO507y2/ehMeoMpnzXwp/sB5SimM6gGPmKsx36piXFe8oCxxJuuzatqKk+xHCMX++enT7NixnqJHTt49aqp0h+aqmY5fmFqtvAc/J7flqdnXZhfZg7NU76vSW0+ebgcwbx+NXXJXOYgtfwskI4dF1OveeoDuMhYD3+uP8pJY+lY56Ou7wd8LjGd32PK057aGLnYf796NStkrBZ713IxjN/YDAqH94MLP7RfEHhOGmM+4qHJHtOzX0gKOVwQYuQVwSjf1ySXOalpbj+0B118W61UtOmYOZqPX7F0nkOO9imRMWYvvMrHWCgnjaVj763fn9A6mJ9Vhj+XlzJysW9dupQVMtbvk3378uWmSn84oETk0Bj51WzhOT4P/KI9T8/pBTk+H3zsa1I7/TTOobW4QMf30KuWnyUdnyXmpGfUXP7dgz/XH+WksXTcS+w+lxjP+FL+HbFPTGSFjB29e1cddZuUi2HkDgqHTw/OgXmn8wrMUQPUNOVwCf7jkrHHMPn1nK6pGCY/9aiby8F4xge6ZI0dfL4/4Fzy9aolISrXxxg11CP2qZo+L0XndFiLfsvPq86q/eBL99q2d/akO1TMz+zzwM+CEWNOGyMXe6e7YE7Ig9jOjRtNlf6o0W5qilBzFFtaWjq9DF2M4t4oYn6BegaetZ5qqeny+TqKqb7vCfPaKbp4me8R2mqxZpvYwc+wurpa12CtdJ5DTrpXre/rqg/4+Y0KsbOKXbnaIz7ha2D+piBP/cGf7nfkYv/y4kVWyFjn2rXacjHsj5cvmyrjJ3d5wf+bkYv9+MOHoX71+PHChTr2qwixl8fIxQ77T55kBc1/KH16+DAb+/zsWZP9awixl8dYxH7S/U7WuX49K+qc8ecCJ0dHTXYQjIexiB3qPwS7ezcr7lPjD8EePKjfHEEwbsYmdnG8vV3/z6j+xHf7ypVq986d6uDt2+r77m4zKwjGz9jFHgT/FULsQTGE2INiCLEHxRBiD4ohxB4UQlX9BWMzDZIOpyQMAAAAAElFTkSuQmCC\",\r\n      \"ScreenshotPath\": \"imageRepo-screenshots\\\\f0cf81d8-3450-4c00-baf6-19eea12b78d5.png\"\r\n    },\r\n    {\r\n      \"Id\": \"50698753-a9a1-468a-8b4e-382948a6a224\",\r\n      \"Name\": \"Image_5\",\r\n      \"Screenshot\": \"iVBORw0KGgoAAAANSUhEUgAAAOkAAAAbCAYAAACZbajxAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAT1SURBVHhe7Zc9TyNLEEXfDyUmhZSUlJiUlJSUFImIgIyInAxCQj8da8/TpbZ78Gpt76xeHWnkme7qWx/dNbb/2TRNs2q6SZtm5XSTNs3K6SZtmpXTTdo0K6ebtGlWTjdp06ycbtKmWTndpE2zcnZu0vf39835+fnm+vr6x8g6eXp62sZJvL/L5+fn5vLycnN3d/djZL+8vr5uzs7Otp+Vpbl9ciw/cOh6Cvr4wd8hoReO0Q87NymHn8S59tEAh2LtTZoHaKlBjtU8x/ID/8cm3UcsOzWpxX14eDhKkX+HfTbpIdi1SY9FN+lhOVqTsoEXFxfbg7/klAbBjuv09HS7jov7k5OT/8YEPRqKOS7WC28ox31bucnOOV5tR02K3zyM+tZnapif/sjZ9VdXV198SeZpDephxFf6eHl52Wre3t7+pJnxGke1SdJesEs945v5qS+4qpkadS+TGq+atZ7USLvRPmSeM806R1zsEc+Pj4/bT+YBe3yO4vY8qJ/xpC/GzZ05Y8y9dT7HjCPzy9iW2KlJKarBLCVqUCZo4j7zOdowQM8DwZgJqMGYazK5kWYWVVIfMjau1CTX9Mc96yi+dfCZtWkHjFEHnxPG9LWkyX3WQxt9YZPUGDK/uia18575rF3OpR5U22QUL2N5jya5Gi9wzzx2NR8+R5qQ64yT57e3ty9nlZi1S6pe5g345ao1yPGZn4yt+metPpf4tkkR5M1kADATrxtXg+KTZ8ZrIUSb1DfRj4+Pn+YslNQYpPrLgnPly0UylqX1dW6Ug5gLNrtqsoYDrd2Mqs2+cV9BX730w3jWrs6pDebI+BLmRGyu4T61YaRXfcpMU7IOeVZn55YYaDLzhrTVH2ckzxr3XM7nnGQs5DM6Z9/xbZMqXK/cTME2xwlwtJbxaismnImYaG3S0QaNCg71UFQ/NU+eU39pPVfmMopLzAWbJc06xzpjmzUs632jY5/+OUCuR1ft9FPzyLn0n1f6EHScJ1Y0sNulnqnNZTwzzayZcG+NvceuftlIaueVTYevrA3YpFDjd5x1xgLVV8Y949smxRmOklFhgOdMhOcMMKmbJLmRYqKH+iatoM8cP5f0t7S+zo1yEHPB5lc0E/JVo8Ic/3HzQFatfM77Wrs6N/OZ1NzzOe9TO+1G+7GrpnDPGHPkwovr/v5++suCGEYvdjFWrjxr9ewJ9rxIyCVjqTCX9Z6x2KQmaCGTUYB1k/n00EEGX4ubtrXIjDNW1wD2+c1CTKPEUwdY55ss/TnHc74U3Cj9ZLw1LrUzTklfS5o5V2uNRq296Dvn0bDuwJw1Sz/VDj/aZWxQbcVa6N940Mo6pV/J2gAaPLsPI03g0z3XR9WpNUkyLsizknO1Buhx1Vywy180xpL3gE4+z1hs0iqa4MANFMYsljCPHUXKwoJJj+YsLJfFzYIlPGvL23L2Vqx2aGXBnTOv9MfzrKEg81S7xgnasfb5+Xmqmf6Mw/hqjZMal2R+fKuM/FS7m5ubLy9pPmd7maCrDXpeS/WU9J95zjQl13GPH8+ta2tNEuuWGsZbtTwfGUPGx2VtrJm5ZJzqAPZqVb79udv8Om7u0qFojgeNsPRzdu10k+4BNj+/cfJt2/x5lr6l/ga6SfcEByF/7vS36J/HXzT5s/lvpJu0aVZON2nTrJxu0qZZOd2kTbNyukmbZtVsNv8Cyq0tWMVSbxMAAAAASUVORK5CYII=\",\r\n      \"ScreenshotPath\": \"imageRepo-screenshots\\\\9e00ee77-8c3b-44d0-aa4f-77b13349aa89.png\"\r\n    }\r\n  ],\r\n  \"Version\": 1\r\n}",
+    "ImportMetadata": {},
+    "Name": "imgrepo"
+  },
+  "ConnectionReferences": []
+}

@@ -1,0 +1,27 @@
+
+FUNCTION setRowVariables GLOBAL
+    SET org TO AssetTable[LoopIndex][0]
+    SET assetNumber TO AssetTable[LoopIndex][1]
+    SET customDescription TO AssetTable[LoopIndex][2]
+    SET modelNumber TO AssetTable[LoopIndex][3]
+    SET descriptionCode TO AssetTable[LoopIndex][4]
+    SET Contact TO AssetTable[LoopIndex][5]
+    SET serial TO AssetTable[LoopIndex][6]
+    SET firmware TO AssetTable[LoopIndex][7]
+    SET rccode TO AssetTable[LoopIndex][8]
+    SET Commission TO AssetTable[LoopIndex][9]
+    SET Price TO AssetTable[LoopIndex][10]
+    SET PO TO AssetTable[LoopIndex][11]
+    SET Location TO AssetTable[LoopIndex][12]
+    SET Room TO AssetTable[LoopIndex][13]
+    SET Project TO AssetTable[LoopIndex][14]
+    SET assetReplacing TO AssetTable[LoopIndex][15]
+    SET IPMcode TO AssetTable[LoopIndex][16]
+    SET IPMDate TO AssetTable[LoopIndex][17]
+    SET Warranty TO AssetTable[LoopIndex][18]
+    SET WarrantyDate TO AssetTable[LoopIndex][19]
+    SET OEM TO AssetTable[LoopIndex][20]
+    SET ownership TO AssetTable[LoopIndex][21]
+    SET primaryUse TO AssetTable[LoopIndex][22]
+    EXIT FUNCTION
+END FUNCTION

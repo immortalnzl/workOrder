@@ -1,0 +1,6 @@
+DISABLE Excel.Attach DocumentName: $'''Bulk_Upload.xlsx''' Instance=> ExcelInstance
+Excel.LaunchExcel.LaunchAndOpenUnderExistingProcess Path: $'''S:\\CHC02DataLink\\Division\\TEC\\COMMON\\Hexagon Migration\\Bulk_Upload_Testing.xlsx''' Visible: True ReadOnly: True UseMachineLocale: False Instance=> ExcelInstance
+Excel.GetEmptyCellFromExcel.GetEmptyCellsAbsoluteRangeFirstEmptyCell Instance: ExcelInstance EmptyCellsSearchDirection: Excel.EmptyCellsSearchDirection.Columns StartColumn: $'''b''' StartRow: 2 EndColumn: $'''b''' EndRow: 65000 EmptyCellColumnIndex=> EmptyCellColumnIndex EmptyCellRowIndex=> EmptyCellRowIndex
+Excel.ReadFromExcel.ReadCells Instance: ExcelInstance StartColumn: $'''a''' StartRow: 1 EndColumn: $'''w''' EndRow: EmptyCellRowIndex GetCellContentsMode: Excel.GetCellContentsMode.TypedValues FirstLineIsHeader: True RangeValue=> AssetTable
+DISABLE Excel.CloseExcel.Close Instance: ExcelInstance
+EXIT FUNCTION

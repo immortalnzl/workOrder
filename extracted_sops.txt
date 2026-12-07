@@ -1,0 +1,144 @@
+================================================================================
+FILE: EAM Asset Disposal Procedure.docx
+================================================================================
+[FOOTER] PM0002a.doc Page 2 of 2
+[FOOTER] Clinical Engineering, Level 1,  , 
+Asset Decommissioning
+A previously created asset is to be disposed of.
+[TABLE 1]
+Step | Instruction | Screenshot
+1 | From the main menu, select  / ‘Equipment’ and then ‘Assets’. /  | A screen will display with all available assets / 
+2 | Select the Asset that needs to be disposed /  of and go to the Events tab. Double click the required asset record  / and the record view of the selected  / asset will open. /  | Make sure all the work orders are completed otherwise complete the open work order.
+3 | Go to the ‘IPM Schedule’ tab and  / remove all IPM schedules. / Go to record View, remove ‘Parent  / Asset’ and ‘Location’ (Site-Bldg-Flr),  / then click on ‘Save’. The asset record  / will be saved. | 
+4 | Delete all the Hierarchy Inputs and click the / save icon. |         
+5 | Change the ‘Disposal type’ to ‘Dump / Dispose / on the Financial & Disposition Details first, then / Change ‘Status’ to ‘Disposed / withdrawn’. / All fields will be set to read only. / Note: Trainees must set the status to  / ‘Status Change Request’. / Click the ‘Save’ button on the  / toolbar and the disposed asset record  / will be saved.  |   
+[END TABLE 1]
+--------------------------------------------------------------------------------
+WORD COUNT: 227
+
+================================================================================
+FILE: External Labour Rate Override.docx
+================================================================================
+Change billable rate for externals
+[TABLE 1]
+ |  | Select “Equipment”
+ |  | Select “Setup”
+ |  | Select “RC Codes”
+ |  | Enter RC Code to be updated
+ |  | Enter new billable rate for applicable RC Code. / 
+[END TABLE 1]
+--------------------------------------------------------------------------------
+WORD COUNT: 42
+
+================================================================================
+FILE: How to Receipt Goods DONOT USE.docx
+================================================================================
+[FOOTER] PM0002a.doc Page 2 of 2
+[FOOTER] Clinical Engineering, Level 1,  , 
+Receipting Goods in EAM
+Here’s a quick guide for receipting parts into EAM below:
+From the top main menu, click on ‘Materials’, select ‘Transactions’ and then ‘Non-PO Receipts’
+Click    on the toolbar to add a new non-PO receipt. 
+In ‘Record View’ tab enter the description of the part in the right hand box.
+Search and enter the ‘Supplier’ name and ‘Store’ select the correct CE workshop stock location. 
+Enter the FPIM PO# from the Goods Receipt Notice 
+Click ‘Save’ on the toolbar, and the record will be saved with ‘Unfinished’ status. 
+Now Click on the ‘Parts’ tab. 
+At the bottom of the screen, enter the EAM part number in the ‘CE Part’ field (eg. 50005199) , 
+Enter the ‘Receipt Qty’ and ‘Price’ for one item.
+Search and enter in correct “Bin” location (eg. Shelf 1 level 1)
+Click  “” to submit 
+The record will now appear on the top part of the ‘Parts’ screen. 
+Now go back and click on ‘Record View’ tab. 
+Now Change the ‘Status’ field to “Approved”
+Click “Save” icon on top left menu. 
+--------------------------------------------------------------------------------
+WORD COUNT: 189
+
+================================================================================
+FILE: Inbox generation.docx
+================================================================================
+User Process
+Inbox customisation – adding inboxes
+Select the gear from the start centre to personalise the inbox.
+The inbox will then be displayed with added items displayed. 
+Select ‘Insert Inbox Entry’
+Select the magnifying glass next to the Inbox code
+Select the folder 
+Check the box Auto Refresh
+Select Submit
+Common Inboxes
+[TABLE 1]
+Inbox Code | Description
+I-W-003 | My Hours Today
+I-W-004 | My Hours Previous Day
+I-A-005B | Assets awaiting Status Change
+I-W-050 | My Active Jobs
+ESTFVIBX | My EST Failed Validation
+I-M-001 | My Outstanding Requisition lines
+I-M-004 | My Requisitions for Action (U,RT,A with no PO)
+I-W-056 | My Returned WOs
+I-A-005E | My Unfinished Assets requiring Correction
+I-M-008 | My Unfinished PO Receipts
+I-A-005D | My Unfinished Status Assets
+I-W-051 | My Work Requests
+I-W-081 | Overdue IPMs - Mine
+I-W-086 | Overdue IPMs - Risk 1 (My Contacts)
+I-W-080 | Overdue IPMs (My Contacts)
+I-W-030B | Unassigned Due IPMs (My Contacts)
+I-W-030 | Unassigned Due/Odue IPMs (My Contacts)
+I-W-029 | Unassigned Due/Odue IPMs (My Org)
+I-W-030A | Unassigned Due/Overdue AGENT IPMs (My Contacts)
+I-W-002G | Unassigned Requestor WOs (CT&ExtCT)
+I-W-008 | Unassigned WOs (My Contacts)
+I-W-007 | Unassigned WOs (My Org)
+I-W-057 | WOs Returned (My Contacts)
+[END TABLE 1]
+--------------------------------------------------------------------------------
+WORD COUNT: 209
+
+================================================================================
+FILE: Labour exceptions.docx
+================================================================================
+Labour exceptions for leave for longer periods
+Click on Work > Setup > Employees
+Select “Create Group Exception”
+Alternatively right click on screen, select “Create Group Exception”
+Enter Shift, Service Contact, Start Date, End Date, Employee 
+Enter AL for annual leave, SL for sick leave or comment as needed. 
+Select procecess and it will come up with the number of days processed if successful. 
+Single entry leave method
+To view or enter single leave entry
+Search for your own record as this has all staff listed
+Select “Availability Exceptions” tab
+Enter the date, start time as 00 00, hours worked and comment on type of leave. 
+AL - annual leave
+SL - sick leave
+Hours worked is time worked rather than time on leave. For 2 hours sick leave you would enter 6 hours worked. 
+Reporting
+To view report use Work > Reports > Monthly Reporting > CE Chargeable Utilization
+--------------------------------------------------------------------------------
+WORD COUNT: 150
+
+================================================================================
+FILE: Lookup Scheduled IPMs.docx
+================================================================================
+Lookup Scheduled IPMs
+[TABLE 1]
+ |  | Select “Work”
+ |  | 
+ |  | Select “Reports” from drop down menu
+ |  | Select “CE IPM Status List”
+ |  | Enter “CM” in Organisation / 
+ |  | Select the workshop of choice / 
+ |  | Select “OK” /  / 
+ |  | Check radio boxes as appropriate / 
+ |  | Select “Print Record” / 
+ |  | Select the “pdf” drop down options / 
+ |  | Select “View in Excel 2007 Format” / 
+ |  | Click on the downloaded file / 
+ |  | Edit/ filter document as required / 
+[END TABLE 1]
+--------------------------------------------------------------------------------
+WORD COUNT: 98
+

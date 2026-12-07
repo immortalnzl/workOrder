@@ -420,6 +420,117 @@ def disconnect_eam_session(endpoint: str, base_url: str = DEFAULT_EAM_BASE_URL):
     return result
 
 
+def _extract_eamid_from_url(url: str) -> str | None:
+    """Pull the session ``eamid`` UUID out of a loadmain URL, if present."""
+    if not url:
+        return None
+    try:
+        from urllib.parse import urlparse, parse_qs
+        qs = parse_qs(urlparse(url).query)
+        vals = qs.get('eamid')
+        if vals:
+            return vals[0]
+    except Exception:
+        pass
+    return None
+
+
+def navigate_to_screen(
+    endpoint: str,
+    code: str,
+    eamid: str | None = None,
+    environment: str = 'TST',
+    base_url: str = DEFAULT_EAM_BASE_URL,
+) -> dict:
+    """Navigate the container's signed-in Chrome to an EAM screen by code.
+
+    Builds the direct ``loadmain`` URL for the given
+    ``SYSTEM_FUNCTION_NAME`` / ``USER_FUNCTION_NAME`` code and navigates an
+    existing EAM page tab to it, so the screen opens inside the browser that
+    already holds the signed-in EAM session (the one established via "Connect
+    to EAM" on the Import & Data page).
+
+    ``eamid`` is the session UUID that appears in loadmain URLs.  When it is
+    not supplied, it is extracted from the current EAM tab's URL.  When it
+    cannot be found at all, the call fails with a clear error asking the user
+    to supply it.
+
+    Returns a dict with ``ok``, ``code``, ``url``, and optional ``error``.
+    """
+    import asyncio
+    from playwright.async_api import async_playwright
+
+    result = {'ok': False, 'code': code, 'url': '', 'errors': []}
+
+    # Resolve the tenant for the URL.
+    env_cfg = get_environment_config(environment=environment)
+    tenant = env_cfg['tenant'] if env_cfg else None
+    if not tenant:
+        tenant = 'QVMKX1703101517_TST' if str(environment).upper() == 'TST' else 'QVMKX1703101517_PRD'
+
+    async def run():
+        playwright = await async_playwright().start()
+        try:
+            browser = await playwright.chromium.connect_over_cdp(endpoint)
+            try:
+                # Find an existing EAM page tab (not the login page) and grab
+                # its eamid from the current URL.
+                target_page = None
+                current_eamid = None
+                host = urlparse(base_url).netloc.lower()
+                for context in browser.contexts:
+                    for page in context.pages:
+                        url = (page.url or '').lower()
+                        if not host or host not in url:
+                            continue
+                        if 'logindisp' in url:
+                            continue
+                        if not current_eamid:
+                            current_eamid = _extract_eamid_from_url(page.url or '')
+                        target_page = page
+                        break
+                    if target_page:
+                        break
+
+                # Resolve the eamid: parameter > current tab > fail.
+                resolved_eamid = eamid or current_eamid
+                if not resolved_eamid:
+                    result['errors'].append(
+                        'No EAM session ID (eamid) could be found. '
+                        'Open the Import & Data page, connect to EAM, then '
+                        'enter the eamid from a loadmain URL, or sign in first.'
+                    )
+                    return
+
+                # Build the loadmain URL.
+                url = (
+                    f"{base_url.rstrip('/')}/web/base/loadmain?"
+                    f"SYSTEM_FUNCTION_NAME={code}&USER_FUNCTION_NAME={code}&"
+                    f"CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&"
+                    f"skipfirstfunccheck=true&isscreencache=true&initpath={code}&"
+                    f"uitheme=theme-default&eamid={resolved_eamid}&tenant={tenant}"
+                )
+                result['url'] = url
+
+                if not target_page:
+                    result['errors'].append('No EAM page tab found to navigate.')
+                    return
+
+                # Navigate the existing EAM page.
+                try:
+                    await target_page.goto(url, wait_until='domcontentloaded', timeout=30000)
+                    result['ok'] = True
+                except Exception as exc:
+                    result['errors'].append(f'navigate: {exc}')
+            finally:
+                await browser.close()
+        finally:
+            await playwright.stop()
+
+    asyncio.run(run())
+    return result
+
+
 def _open_blank_tab(endpoint: str) -> bool:
     """Open a blank tab in the browser.
 
@@ -845,6 +956,45 @@ class EAMExportHandler(BaseHTTPRequestHandler):
                 'errors': result['errors'],
                 'signedIn': signed_in,
                 'detail': session_detail,
+            })
+        elif route == '/navigate':
+            # Navigate the signed-in Chrome to an EAM screen by SYSTEM_FUNCTION_NAME code.
+            # This reuses the browser session established on the Import & Data page,
+            # so the screen opens inside the container's Chrome instead of the user's
+            # own browser.
+            content_length = int(self.headers.get('Content-Length', 0) or 0)
+            body = self.rfile.read(content_length).decode('utf-8') if content_length else ''
+            try:
+                params = json.loads(body) if body.strip() else {}
+            except json.JSONDecodeError:
+                params = {}
+
+            endpoint = (params.get('cdpEndpoint') or '').strip() or DEFAULT_CDP_ENDPOINT
+            code = (params.get('code') or '').strip().upper()
+            eamid = (params.get('eamid') or '').strip() or None
+            environment = (params.get('environment') or '').strip() or 'TST'
+            base_url = (params.get('baseUrl') or '').strip() or DEFAULT_EAM_BASE_URL
+
+            if not code:
+                self._send_json(400, {'error': 'code is required'})
+                return
+
+            reachable, detail = check_cdp(endpoint)
+            if not reachable:
+                self._send_json(503, {
+                    'status': 'failed',
+                    'error': f'CDP unreachable: {detail}',
+                })
+                return
+
+            result = navigate_to_screen(endpoint, code, eamid=eamid,
+                                        environment=environment, base_url=base_url)
+            status = 'ok' if result['ok'] else 'failed'
+            self._send_json(200, {
+                'status': status,
+                'code': result['code'],
+                'url': result['url'],
+                'errors': result['errors'],
             })
         elif route == '/record/start':
             # Begin a live recording session.  The shared RECORDER_ENGINE owns

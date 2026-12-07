@@ -1,0 +1,80 @@
+# EAM Screen Codes for Direct Access Testing
+# Source: eam_mapping/eam_application_map.json (77 screens, NCAMIS app)
+# Tenant: QVMKX1703101517_TST | Host: https://se2.eam.hxgnsmartcloud.com
+#
+# URL pattern (reuse signed-in Chrome via CDP at http://localhost:9222):
+#   https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?
+#     SYSTEM_FUNCTION_NAME={CODE}&USER_FUNCTION_NAME={CODE}&initpath={CODE}&tenant=QVMKX1703101517_TST
+#
+# Format: CODE | Screen | Menu path
+
+Work > Work Orders            | WSJOBS  | Work Orders
+Work > WO Quick Entry         | WSVITE  | WO Quick Entry
+Work > Work Requests          | WSWREQ  | Work Requests
+Work > Setup > Employees      | WSEMPS  | Employees
+Work > Setup > Qualifications | WSQUAL  | Qualifications
+Work > Setup > Shifts         | WSSHIF  | Shifts
+Work >docker compose up -d
+ > WO Planning > WO Scheduling    | WSSCHD  | WO Scheduling
+Work > Process > Generate WOs         | WSBWOG  | Generate WOs
+Work > Process > Release Individual PM WOs | WSRELJ  | Release Individual PM WOs
+Equipment > Assets        | OSOBJA  | Assets
+Equipment > Setup > Models| OSOBJC  | Models
+Equipment > Setup > Closing Codes | OSCLCD  | Closing Codes
+Equipment > Setup > RC Codes      | BSCSTC  | RC Codes
+Equipment > Setup > Documents     | BSDOCU  | Documents
+Equipment > Setup > Service Contacts| BSDEPT  | Service Contacts
+Equipment > Setup > Locations     | OSOBJL  | Locations
+Equipment > Warranty/Contract > Warranties | OSWARR  | Warranties
+Materials > Setup > Manufacturers   | SSMANU  | Manufacturers
+Materials > Setup > Reasons for Return| SSREJR  | Reasons for Return
+Materials > Setup > Stores          | SSSTOR  | Stores
+Materials > Setup > Suppliers       | SSSUPP  | Suppliers
+Materials > Setup > Units of Measure| BSUOMS  | Units of Measure
+Materials > Reports > Average Monthly Usage Analysis | COGREP  | Average Monthly Usage Analysis
+Materials > Reports > CE Monthly Part Transaction Summary | COGREPC | CE Monthly Part Transaction Summary
+Materials > Overview > Manufacturer Part Numbers | SSMANP  | Manufacturer Part Numbers
+Materials > Overview > Supplier Part Numbers | SSSUPT  | Supplier Part Numbers
+Materials > Overview > Part Reservations | SSPRES  | Part Reservations
+Materials > Overview > Part Number History | SSPHST  | Part Number History
+Materials > Overview > Associated Parts Lookup (CE) | EWSUSR  | Associated Parts Lookup (CE)  (menu CSS has ouce01; code is EWSUSR)
+Materials > Process > Calculate EOQ | SSEOQA  | Calculate EOQ
+Materials > Process > Generate ABC Analysis | SSABCA  | Generate ABC Analysis
+Materials > Process > Generate Requisitions | SSREQF  | Generate Requisitions
+Materials > Process > Generate POs | SSASGN  | Generate POs
+Materials > Transactions > Non-PO Receipts | SSCOMP  | Non-PO Receipts
+Materials > Transactions > Physical Inventory | SSPINV  | Physical Inventory
+Materials > Transactions > PO Receipts | SSRECV  | PO Receipts
+Materials > Transactions > Quick Store-to-Store Transfer | SSSTOS  | Quick Store-to-Store Transfer
+Materials > Transactions > Supplier Returns | SSRETN  | Supplier Returns
+Materials > Parts | SSPART  | Parts
+Materials > Requisitions | SSREQU  | Requisitions
+Purchasing > Setup > Delivery Addresses | BSDELA  | Delivery Addresses
+Purchasing > Setup > PO Terms | PSORDT  | PO Terms
+Purchasing > Setup > Purchasing Clauses | PSCLAU  | Purchasing Clauses
+Purchasing > Reports > PO Status | COGQREPC| PO Status
+Purchasing > Contracts > Clauses of Contract Class | PSCOTP  | Clauses of Contract Class
+Purchasing > Contracts > Purchasing Contracts | PSCONT  | Purchasing Contracts
+Purchasing > Contracts > Purchasing Contract Text | PSPROM  | Purchasing Contract Text
+Purchasing > Overview > Invoice Lines per Buyer | PSINVL  | Invoice Lines per Buyer
+Purchasing > Blanket Orders | PSBORD  | Blanket Orders
+Purchasing > Purchase Orders | PSPORD  | Purchase Orders
+Purchasing > PO Revision History | PSPORH  | PO Revision History
+Operations > Setup > Call Center Setup | CSCCSP  | Call Center Setup
+Operations > Setup > Contact Information | CSCINF  | Contact Information
+Operations > Setup > Create Service Request | CSSRPT  | Create Service Request
+Operations > Setup > Service Categories | CSPSCT  | Service Categories
+Operations > Setup > Service Codes | CSSVPB  | Service Codes
+Operations > Call Center | CSCCTR  | Call Center
+Operations > Bulletin History | BSBHST  | Bulletin History
+Administration > Bulletins > Bulletin Setup | BSBUST  | Bulletin Setup
+Administration > Custom Fields > Custom Fields | BSPROM  | Custom Fields
+Administration > Custom Fields > Associate Custom Fields | BSCSTF  | Associate Custom Fields
+Administration > E-Mail Messenger > E-mail Viewer | BSMVIW  | E-mail Viewer
+Administration > Security > Organizations | BSORGS  | Organizations
+Administration > Security > User Setup | BSUSER  | User Setup
+Administration > Start Center Setup > Inbox Setup | BSINBX  | Inbox Setup
+Administration > Start Center Setup > KPI Setup | BSKPIC  | KPI Setup
+Administration > Start Center Setup > Queries | BSQUER  | Queries
+Administration > HNZ Data Setup > UMDNS Codes | BSUDSC  | UMDNS Codes
+Vehicles > Dashboards > FY28 Vehicle Replacement Plan | EWSWEB  | FY28 Vehicle Replacement Plan   (PRD-only)

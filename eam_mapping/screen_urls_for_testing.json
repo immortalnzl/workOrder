@@ -1,0 +1,553 @@
+{
+  "generated": "2026-12-07",
+  "source": "eam_mapping/eam_application_map.json (screen_inventory.screens, 77 screens)",
+  "app": "NCAMIS - National Clinical Asset Management Information System (HxGN SmartCloud EAM)",
+  "tenant": "QVMKX1703101517_TST",
+  "host": "https://se2.eam.hxgnsmartcloud.com",
+  "endpoint_pattern": "/web/base/loadmain?SYSTEM_FUNCTION_NAME={CODE}&USER_FUNCTION_NAME={CODE}&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath={CODE}&uitheme=theme-default&tenant=QVMKX1703101517_TST",
+  "note": "Reuse an already-signed-in Chrome session via CDP at http://localhost:9222. Direct URL access requires an authenticated session; EAM will redirect to SSO/login otherwise.",
+  "screens": [
+    {
+      "code": "WSJOBS",
+      "screen": "Work Orders",
+      "module": "Work",
+      "menu_path": "Work > Work Orders",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSJOBS&USER_FUNCTION_NAME=WSJOBS&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSJOBS&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "WSVITE",
+      "screen": "WO Quick Entry",
+      "module": "Work",
+      "menu_path": "Work > WO Quick Entry",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSVITE&USER_FUNCTION_NAME=WSVITE&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSVITE&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "WSWREQ",
+      "screen": "Work Requests",
+      "module": "Work",
+      "menu_path": "Work > Work Requests",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSWREQ&USER_FUNCTION_NAME=WSWREQ&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSWREQ&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "WSEMPS",
+      "screen": "Employees",
+      "module": "Work",
+      "menu_path": "Work > Setup > Employees",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSEMPS&USER_FUNCTION_NAME=WSEMPS&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSEMPS&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "WSQUAL",
+      "screen": "Qualifications",
+      "module": "Work",
+      "menu_path": "Work > Setup > Qualifications",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSQUAL&USER_FUNCTION_NAME=WSQUAL&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSQUAL&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "WSSHIF",
+      "screen": "Shifts",
+      "module": "Work",
+      "menu_path": "Work > Setup > Shifts",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSSHIF&USER_FUNCTION_NAME=WSSHIF&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSSHIF&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "WSSUPR",
+      "screen": "Supervisors",
+      "module": "Work",
+      "menu_path": "Work > Setup > Supervisors",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSSUPR&USER_FUNCTION_NAME=WSSUPR&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSSUPR&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "WSTOOL",
+      "screen": "Tools",
+      "module": "Work",
+      "menu_path": "Work > Setup > Tools",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSTOOL&USER_FUNCTION_NAME=WSTOOL&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSTOOL&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "WSTRAD",
+      "screen": "Trades",
+      "module": "Work",
+      "menu_path": "Work > Setup > Trades",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSTRAD&USER_FUNCTION_NAME=WSTRAD&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSTRAD&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "WSJOBA",
+      "screen": "Archived Events",
+      "module": "Work",
+      "menu_path": "Work > Setup > Archived Events",
+      "note": "PRD-only; renders in main shell, no SYSTEM_FUNCTION_NAME in URL",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSJOBA&USER_FUNCTION_NAME=WSJOBA&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSJOBA&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "WSMATL",
+      "screen": "Material Lists",
+      "module": "Work",
+      "menu_path": "Work > WO Planning > Material Lists",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSMATL&USER_FUNCTION_NAME=WSMATL&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSMATL&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "WSPPMS",
+      "screen": "IPM Schedules",
+      "module": "Work",
+      "menu_path": "Work > WO Planning > IPM Schedules",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSPPMS&USER_FUNCTION_NAME=WSPPMS&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSPPMS&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "WSSTWO",
+      "screen": "Standard WOs",
+      "module": "Work",
+      "menu_path": "Work > WO Planning > Standard WOs",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSSTWO&USER_FUNCTION_NAME=WSSTWO&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSSTWO&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "WSTASK",
+      "screen": "Task Plans",
+      "module": "Work",
+      "menu_path": "Work > WO Planning > Task Plans",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSTASK&USER_FUNCTION_NAME=WSTASK&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSTASK&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "WSSCHD",
+      "screen": "WO Scheduling",
+      "module": "Work",
+      "menu_path": "Work > WO Planning > WO Scheduling",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSSCHD&USER_FUNCTION_NAME=WSSCHD&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSSCHD&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "WSBWOG",
+      "screen": "Generate WOs",
+      "module": "Work",
+      "menu_path": "Work > Process > Generate WOs",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSBWOG&USER_FUNCTION_NAME=WSBWOG&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSBWOG&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "WSRELJ",
+      "screen": "Release Individual PM WOs",
+      "module": "Work",
+      "menu_path": "Work > Process > Release Individual PM WOs",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=WSRELJ&USER_FUNCTION_NAME=WSRELJ&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=WSRELJ&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "OSOBJA",
+      "screen": "Assets",
+      "module": "Equipment",
+      "menu_path": "Equipment > Assets",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSOBJA&USER_FUNCTION_NAME=OSOBJA&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=OSOBJA&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "OSOBJC",
+      "screen": "Models",
+      "module": "Equipment",
+      "menu_path": "Equipment > Setup > Models",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSOBJC&USER_FUNCTION_NAME=OSOBJC&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=OSOBJC&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "OSCLCD",
+      "screen": "Closing Codes",
+      "module": "Equipment",
+      "menu_path": "Equipment > Setup > Closing Codes",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSCLCD&USER_FUNCTION_NAME=OSCLCD&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=OSCLCD&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "BSCSTC",
+      "screen": "RC Codes",
+      "module": "Equipment",
+      "menu_path": "Equipment > Setup > RC Codes",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSCSTC&USER_FUNCTION_NAME=BSCSTC&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSCSTC&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "BSDOCU",
+      "screen": "Documents",
+      "module": "Equipment",
+      "menu_path": "Equipment > Setup > Documents",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSDOCU&USER_FUNCTION_NAME=BSDOCU&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSDOCU&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "BSDEPT",
+      "screen": "Service Contacts",
+      "module": "Equipment",
+      "menu_path": "Equipment > Setup > Service Contacts",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSDEPT&USER_FUNCTION_NAME=BSDEPT&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSDEPT&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "OSOBJL",
+      "screen": "Locations",
+      "module": "Equipment",
+      "menu_path": "Equipment > Setup > Locations",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSOBJL&USER_FUNCTION_NAME=OSOBJL&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=OSOBJL&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "OSWARR",
+      "screen": "Warranties",
+      "module": "Equipment",
+      "menu_path": "Equipment > Warranty/Contract > Warranties",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=OSWARR&USER_FUNCTION_NAME=OSWARR&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=OSWARR&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "SSMANU",
+      "screen": "Manufacturers",
+      "module": "Materials",
+      "menu_path": "Materials > Setup > Manufacturers",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSMANU&USER_FUNCTION_NAME=SSMANU&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSMANU&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "SSREJR",
+      "screen": "Reasons for Return",
+      "module": "Materials",
+      "menu_path": "Materials > Setup > Reasons for Return",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSREJR&USER_FUNCTION_NAME=SSREJR&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSREJR&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "SSSTOR",
+      "screen": "Stores",
+      "module": "Materials",
+      "menu_path": "Materials > Setup > Stores",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSSTOR&USER_FUNCTION_NAME=SSSTOR&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSSTOR&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "SSSUPP",
+      "screen": "Suppliers",
+      "module": "Materials",
+      "menu_path": "Materials > Setup > Suppliers",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSSUPP&USER_FUNCTION_NAME=SSSUPP&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSSUPP&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "BSUOMS",
+      "screen": "Units of Measure",
+      "module": "Materials",
+      "menu_path": "Materials > Setup > Units of Measure",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSUOMS&USER_FUNCTION_NAME=BSUOMS&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSUOMS&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "COGREP",
+      "screen": "Average Monthly Usage Analysis",
+      "module": "Materials",
+      "menu_path": "Materials > Reports > Average Monthly Usage Analysis",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=COGREP&USER_FUNCTION_NAME=COGREP&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=COGREP&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "COGREPC",
+      "screen": "CE Monthly Part Transaction Summary",
+      "module": "Materials",
+      "menu_path": "Materials > Reports > CE Monthly Part Transaction Summary",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=COGREPC&USER_FUNCTION_NAME=COGREPC&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=COGREPC&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "SSMANP",
+      "screen": "Manufacturer Part Numbers",
+      "module": "Materials",
+      "menu_path": "Materials > Overview > Manufacturer Part Numbers",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSMANP&USER_FUNCTION_NAME=SSMANP&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSMANP&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "SSSUPT",
+      "screen": "Supplier Part Numbers",
+      "module": "Materials",
+      "menu_path": "Materials > Overview > Supplier Part Numbers",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSSUPT&USER_FUNCTION_NAME=SSSUPT&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSSUPT&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "SSPRES",
+      "screen": "Part Reservations",
+      "module": "Materials",
+      "menu_path": "Materials > Overview > Part Reservations",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSPRES&USER_FUNCTION_NAME=SSPRES&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSPRES&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "SSPHST",
+      "screen": "Part Number History",
+      "module": "Materials",
+      "menu_path": "Materials > Overview > Part Number History",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSPHST&USER_FUNCTION_NAME=SSPHST&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSPHST&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "EWSUSR",
+      "screen": "Associated Parts Lookup (CE)",
+      "module": "Materials",
+      "menu_path": "Materials > Overview > Associated Parts Lookup (CE)",
+      "note": "Menu CSS class contains ouce01; actual screen code is EWSUSR",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=EWSUSR&USER_FUNCTION_NAME=EWSUSR&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=EWSUSR&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "SSEOQA",
+      "screen": "Calculate EOQ",
+      "module": "Materials",
+      "menu_path": "Materials > Process > Calculate EOQ",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSEOQA&USER_FUNCTION_NAME=SSEOQA&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSEOQA&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "SSABCA",
+      "screen": "Generate ABC Analysis",
+      "module": "Materials",
+      "menu_path": "Materials > Process > Generate ABC Analysis",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSABCA&USER_FUNCTION_NAME=SSABCA&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSABCA&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "SSREQF",
+      "screen": "Generate Requisitions",
+      "module": "Materials",
+      "menu_path": "Materials > Process > Generate Requisitions",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSREQF&USER_FUNCTION_NAME=SSREQF&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSREQF&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "SSASGN",
+      "screen": "Generate POs",
+      "module": "Materials",
+      "menu_path": "Materials > Process > Generate POs",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSASGN&USER_FUNCTION_NAME=SSASGN&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSASGN&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "SSCOMP",
+      "screen": "Non-PO Receipts",
+      "module": "Materials",
+      "menu_path": "Materials > Transactions > Non-PO Receipts",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSCOMP&USER_FUNCTION_NAME=SSCOMP&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSCOMP&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "SSPINV",
+      "screen": "Physical Inventory",
+      "module": "Materials",
+      "menu_path": "Materials > Transactions > Physical Inventory",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSPINV&USER_FUNCTION_NAME=SSPINV&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSPINV&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "SSRECV",
+      "screen": "PO Receipts",
+      "module": "Materials",
+      "menu_path": "Materials > Transactions > PO Receipts",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSRECV&USER_FUNCTION_NAME=SSRECV&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSRECV&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "SSSTOS",
+      "screen": "Quick Store-to-Store Transfer",
+      "module": "Materials",
+      "menu_path": "Materials > Transactions > Quick Store-to-Store Transfer",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSSTOS&USER_FUNCTION_NAME=SSSTOS&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSSTOS&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "SSRETN",
+      "screen": "Supplier Returns",
+      "module": "Materials",
+      "menu_path": "Materials > Transactions > Supplier Returns",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSRETN&USER_FUNCTION_NAME=SSRETN&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSRETN&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "SSPART",
+      "screen": "Parts",
+      "module": "Materials",
+      "menu_path": "Materials > Parts",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSPART&USER_FUNCTION_NAME=SSPART&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSPART&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "SSREQU",
+      "screen": "Requisitions",
+      "module": "Materials",
+      "menu_path": "Materials > Requisitions",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=SSREQU&USER_FUNCTION_NAME=SSREQU&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=SSREQU&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "BSDELA",
+      "screen": "Delivery Addresses",
+      "module": "Purchasing",
+      "menu_path": "Purchasing > Setup > Delivery Addresses",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSDELA&USER_FUNCTION_NAME=BSDELA&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSDELA&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "PSORDT",
+      "screen": "PO Terms",
+      "module": "Purchasing",
+      "menu_path": "Purchasing > Setup > PO Terms",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=PSORDT&USER_FUNCTION_NAME=PSORDT&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=PSORDT&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "PSCLAU",
+      "screen": "Purchasing Clauses",
+      "module": "Purchasing",
+      "menu_path": "Purchasing > Setup > Purchasing Clauses",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=PSCLAU&USER_FUNCTION_NAME=PSCLAU&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=PSCLAU&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "COGQREPC",
+      "screen": "PO Status",
+      "module": "Purchasing",
+      "menu_path": "Purchasing > Reports > PO Status",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=COGQREPC&USER_FUNCTION_NAME=COGQREPC&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=COGQREPC&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "PSCOTP",
+      "screen": "Clauses of Contract Class",
+      "module": "Purchasing",
+      "menu_path": "Purchasing > Contracts > Clauses of Contract Class",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=PSCOTP&USER_FUNCTION_NAME=PSCOTP&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=PSCOTP&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "PSCONT",
+      "screen": "Purchasing Contracts",
+      "module": "Purchasing",
+      "menu_path": "Purchasing > Contracts > Purchasing Contracts",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=PSCONT&USER_FUNCTION_NAME=PSCONT&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=PSCONT&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "PSPROM",
+      "screen": "Purchasing Contract Text",
+      "module": "Purchasing",
+      "menu_path": "Purchasing > Contracts > Purchasing Contract Text",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=PSPROM&USER_FUNCTION_NAME=PSPROM&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=PSPROM&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "PSINVL",
+      "screen": "Invoice Lines per Buyer",
+      "module": "Purchasing",
+      "menu_path": "Purchasing > Overview > Invoice Lines per Buyer",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=PSINVL&USER_FUNCTION_NAME=PSINVL&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=PSINVL&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "PSBORD",
+      "screen": "Blanket Orders",
+      "module": "Purchasing",
+      "menu_path": "Purchasing > Blanket Orders",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=PSBORD&USER_FUNCTION_NAME=PSBORD&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=PSBORD&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "PSPORD",
+      "screen": "Purchase Orders",
+      "module": "Purchasing",
+      "menu_path": "Purchasing > Purchase Orders",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=PSPORD&USER_FUNCTION_NAME=PSPORD&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=PSPORD&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "PSPORH",
+      "screen": "PO Revision History",
+      "module": "Purchasing",
+      "menu_path": "Purchasing > PO Revision History",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=PSPORH&USER_FUNCTION_NAME=PSPORH&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=PSPORH&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "CSCCSP",
+      "screen": "Call Center Setup",
+      "module": "Operations",
+      "menu_path": "Operations > Setup > Call Center Setup",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=CSCCSP&USER_FUNCTION_NAME=CSCCSP&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=CSCCSP&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "CSCINF",
+      "screen": "Contact Information",
+      "module": "Operations",
+      "menu_path": "Operations > Setup > Contact Information",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=CSCINF&USER_FUNCTION_NAME=CSCINF&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=CSCINF&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "CSSRPT",
+      "screen": "Create Service Request",
+      "module": "Operations",
+      "menu_path": "Operations > Setup > Create Service Request",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=CSSRPT&USER_FUNCTION_NAME=CSSRPT&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=CSSRPT&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "CSPSCT",
+      "screen": "Service Categories",
+      "module": "Operations",
+      "menu_path": "Operations > Setup > Service Categories",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=CSPSCT&USER_FUNCTION_NAME=CSPSCT&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=CSPSCT&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "CSSVPB",
+      "screen": "Service Codes",
+      "module": "Operations",
+      "menu_path": "Operations > Setup > Service Codes",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=CSSVPB&USER_FUNCTION_NAME=CSSVPB&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=CSSVPB&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "CSCCTR",
+      "screen": "Call Center",
+      "module": "Operations",
+      "menu_path": "Operations > Call Center",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=CSCCTR&USER_FUNCTION_NAME=CSCCTR&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=CSCCTR&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "BSBHST",
+      "screen": "Bulletin History",
+      "module": "Operations",
+      "menu_path": "Operations > Bulletin History",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSBHST&USER_FUNCTION_NAME=BSBHST&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSBHST&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "BSBUST",
+      "screen": "Bulletin Setup",
+      "module": "Administration",
+      "menu_path": "Administration > Bulletins > Bulletin Setup",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSBUST&USER_FUNCTION_NAME=BSBUST&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSBUST&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "BSPROM",
+      "screen": "Custom Fields",
+      "module": "Administration",
+      "menu_path": "Administration > Custom Fields > Custom Fields",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSPROM&USER_FUNCTION_NAME=BSPROM&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSPROM&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "BSCSTF",
+      "screen": "Associate Custom Fields",
+      "module": "Administration",
+      "menu_path": "Administration > Custom Fields > Associate Custom Fields",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSCSTF&USER_FUNCTION_NAME=BSCSTF&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSCSTF&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "BSMVIW",
+      "screen": "E-mail Viewer",
+      "module": "Administration",
+      "menu_path": "Administration > E-Mail Messenger > E-mail Viewer",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSMVIW&USER_FUNCTION_NAME=BSMVIW&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSMVIW&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "BSORGS",
+      "screen": "Organizations",
+      "module": "Administration",
+      "menu_path": "Administration > Security > Organizations",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSORGS&USER_FUNCTION_NAME=BSORGS&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSORGS&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "BSUSER",
+      "screen": "User Setup",
+      "module": "Administration",
+      "menu_path": "Administration > Security > User Setup",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSUSER&USER_FUNCTION_NAME=BSUSER&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSUSER&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "BSINBX",
+      "screen": "Inbox Setup",
+      "module": "Administration",
+      "menu_path": "Administration > Start Center Setup > Inbox Setup",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSINBX&USER_FUNCTION_NAME=BSINBX&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSINBX&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "BSKPIC",
+      "screen": "KPI Setup",
+      "module": "Administration",
+      "menu_path": "Administration > Start Center Setup > KPI Setup",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSKPIC&USER_FUNCTION_NAME=BSKPIC&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSKPIC&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "BSQUER",
+      "screen": "Queries",
+      "module": "Administration",
+      "menu_path": "Administration > Start Center Setup > Queries",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSQUER&USER_FUNCTION_NAME=BSQUER&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSQUER&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "BSUDSC",
+      "screen": "UMDNS Codes",
+      "module": "Administration",
+      "menu_path": "Administration > HNZ Data Setup > UMDNS Codes",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=BSUDSC&USER_FUNCTION_NAME=BSUDSC&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=BSUDSC&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    },
+    {
+      "code": "EWSWEB",
+      "screen": "FY28 Vehicle Replacement Plan",
+      "module": "Vehicles",
+      "menu_path": "Vehicles > Dashboards > FY28 Vehicle Replacement Plan",
+      "note": "PRD-only",
+      "url": "https://se2.eam.hxgnsmartcloud.com/web/base/loadmain?SYSTEM_FUNCTION_NAME=EWSWEB&USER_FUNCTION_NAME=EWSWEB&CURRENT_TAB_NAME=&MENU_MODULE_KEY=0&removescreenflows=yes&skipfirstfunccheck=true&isscreencache=true&initpath=EWSWEB&uitheme=theme-default&eamid={EAMID}&tenant=QVMKX1703101517_TST"
+    }
+  ]
+}
