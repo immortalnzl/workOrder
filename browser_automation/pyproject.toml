@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "browser-automation"
+version = "0.1.0"
+description = "EAM Browser Automation Package"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "playwright>=1.40",
+    "openpyxl>=3.1",
+    "scrapling>=0.5",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["browser_automation*"]
+
+[tool.setuptools.package-dir]
+"" = "."

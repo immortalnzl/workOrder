@@ -16,6 +16,7 @@ FROM python:3.12-slim-bookworm
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
+    PYTHONPATH=/app \
     PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
     EAM_BASE_URL=https://se2.eam.hxgnsmartcloud.com \
     EAM_ENVIRONMENT=TST \
@@ -70,8 +71,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 # --- Python dependencies -----------------------------------------------------
-COPY browser_automation/requirements.txt /app/browser_automation/requirements.txt
+COPY browser_automation/ /app/browser_automation/
 RUN pip install --no-cache-dir -r /app/browser_automation/requirements.txt
+RUN pip install --no-cache-dir -e /app/browser_automation/
 
 # --- Playwright browser ------------------------------------------------------
 # Install the Chromium build that matches the Playwright Python package.
@@ -94,7 +96,6 @@ RUN python -m playwright install chromium
 RUN python -m playwright --version
 
 # --- Application code --------------------------------------------------------
-COPY browser_automation/ /app/browser_automation/
 # The monitor file name contains spaces.  It MUST be copied using the JSON
 # (exec) form: in the shell form, BuildKit splits the source on whitespace
 # before the quotes are honoured, so `"work-order-monitor 22 1.html"` is

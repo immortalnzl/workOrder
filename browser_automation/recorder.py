@@ -60,25 +60,19 @@ except ImportError:  # pragma: no cover - playwright is a hard dependency
     async_playwright = None  # type: ignore[assignment]
     Page = Any  # type: ignore[misc,assignment]
 
-
-__all__ = ["RecorderEngine"]
-
-# Microsoft Entra ID hosts that indicate an SSO login page.
-MICROSOFT_LOGIN_HOSTS = (
-    "login.microsoftonline.com",
-    "login.microsoft.com",
-    "login.live.com",
-    "sts.microsoft.com",
+from browser_automation.sso import (
+    MICROSOFT_LOGIN_HOSTS,
+    SSO_USERNAME_SELECTOR,
+    SSO_PASSWORD_SELECTOR,
+    SSO_NEXT_SELECTOR,
+    SSO_SIGNIN_SELECTOR,
+    SSO_STAY_SIGNED_IN_SELECTOR,
+    is_sso_url,
+    handle_sso_login,
 )
 
-# Selectors for the Microsoft SSO login flow.  These mirror the stable
-# selectors used by eam_locators.COMMON_LOCATORS but are defined here so
-# that recorder.py stays independent of the EAM exporter modules.
-SSO_USERNAME_SELECTOR = "input[name='loginfmt']"
-SSO_PASSWORD_SELECTOR = "input[name='passwd']"
-SSO_NEXT_SELECTOR = "input[type='submit'][value='Next']"
-SSO_SIGNIN_SELECTOR = "input[type='submit'][value='Sign in']"
-SSO_STAY_SIGNED_IN_SELECTOR = "input[id='idSIButton9']"
+
+__all__ = ["RecorderEngine"]
 
 VALID_ACTIONS = {
     "navigate",
@@ -290,31 +284,17 @@ class RecorderEngine:
                 pass
 
     # ------------------------------------------------------------------ #
-    # SSO
+    # SSO (delegated to shared sso.py)
     # ------------------------------------------------------------------ #
-    @staticmethod
-    def _is_sso_url(url: Optional[str]) -> bool:
-        lowered = (url or "").lower()
-        return any(host in lowered for host in MICROSOFT_LOGIN_HOSTS)
+    _is_sso_url = staticmethod(is_sso_url)
 
     async def _handle_sso_login(self, page: Page, username: str, password: str,
-                                timeout: int) -> None:
-        """Sign in through Microsoft Entra ID after landing on an SSO page."""
-        await page.wait_for_selector(SSO_USERNAME_SELECTOR, timeout=timeout)
-        await page.fill(SSO_USERNAME_SELECTOR, username)
-        await page.click(SSO_NEXT_SELECTOR, timeout=timeout)
+                                timeout: int, base_url: str) -> None:
+        """Sign in through Microsoft Entra ID after landing on an SSO page.
 
-        await page.wait_for_selector(SSO_PASSWORD_SELECTOR, timeout=timeout)
-        await page.fill(SSO_PASSWORD_SELECTOR, password)
-        await page.click(SSO_SIGNIN_SELECTOR, timeout=timeout)
-
-        # "Stay signed in?" prompt - tolerated when it does not appear.
-        try:
-            await page.wait_for_selector(SSO_STAY_SIGNED_IN_SELECTOR,
-                                         timeout=STAY_SIGNED_IN_TIMEOUT)
-            await page.click(SSO_STAY_SIGNED_IN_SELECTOR, timeout=timeout)
-        except Exception:
-            pass
+        Delegates to the shared implementation in browser_automation.sso.
+        """
+        await handle_sso_login(page, username, password, base_url, timeout)
 
     # ------------------------------------------------------------------ #
     # Downloads
@@ -350,7 +330,7 @@ class RecorderEngine:
     # ------------------------------------------------------------------ #
     async def _run_step(self, page: Page, step: dict, index: int,
                         username: Optional[str], password: Optional[str],
-                        download_dir: Path) -> dict:
+                        download_dir: Path, base_url: str) -> dict:
         action = step.get("action")
         timeout = int(step.get("timeout", DEFAULT_STEP_TIMEOUT))
 
@@ -368,7 +348,7 @@ class RecorderEngine:
                 await page.wait_for_timeout(1000)
             if self._is_sso_url(page.url or ""):
                 if username and password:
-                    await self._handle_sso_login(page, username, password, timeout)
+                    await self._handle_sso_login(page, username, password, timeout, base_url)
                 else:
                     raise RuntimeError(
                         "Navigated to a Microsoft SSO login page but no "
@@ -462,11 +442,12 @@ class RecorderEngine:
             download_dir = self.storage_dir / "downloads"
             download_dir.mkdir(parents=True, exist_ok=True)
 
+            base_url = recording.get("base_url", "")
             for index, step in enumerate(steps):
                 action = step.get("action")
                 try:
                     result = await self._run_step(
-                        page, step, index, username, password, download_dir)
+                        page, step, index, username, password, download_dir, base_url)
                     if isinstance(result, dict) and result.get("download"):
                         downloads.append(result["download"])
                     results.append({

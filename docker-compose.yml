@@ -50,8 +50,8 @@ services:
       # Optional password for the noVNC console.
       VNC_PASSWORD: "${VNC_PASSWORD:-}"
       # Open the EAM login page on start-up so the noVNC console shows the
-      # sign-in form straight away.
-      EAM_LOGIN_URL: "${EAM_BASE_URL:-https://se2.eam.hxgnsmartcloud.com}/web/base/logindisp?tenant=${EAM_TENANT:-QVMKX1703101517_TST}"
+      # sign-in form straight away. Empty by default - user chooses env via noVNC.
+      EAM_LOGIN_URL: "${EAM_LOGIN_URL:-}"
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9223/json/version"]
       interval: 15s
